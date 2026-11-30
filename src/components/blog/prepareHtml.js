@@ -1,9 +1,12 @@
 // Prepares a CMS post's HTML for the new blog template.
 // The HTML comes from our own CMS (same source the old page rendered with dangerouslySetInnerHTML).
 //  - drops <h1> (the template's hero already shows the title) and the in-body byline (the hero shows the author)
+//  - rewrites links to our own pages to their final address (see rewriteInternalLinks)
 //  - wraps every table so it can scroll sideways on small screens and gets the template's table look
 //  - gives every <h2> an id and returns the list for the "On this page" menu
 //  - says whether the HTML already contains its own FAQ section (so the structured FAQs are not shown twice)
+
+import { rewriteInternalLinks } from '@/lib/urlRules'
 
 const stripTags = s => s.replace(/<[^>]+>/g, '')
 const decode = s => s
@@ -39,6 +42,8 @@ export function prepareArticleHtml(raw = '', { intro = '' } = {}) {
   }
 
   html = harmonizeStyles(html)
+  // links to our own pages go straight to the final address (closing slash, renamed pages), without editing the CMS text
+  html = rewriteInternalLinks(html)
   html = html.replace(/<table\b[^>]*>/gi, '<div class="bt-tablewrap"><table class="bt-table">').replace(/<\/table>/gi, '</table></div>')
 
   const toc = []

@@ -31,6 +31,20 @@ export const TEMPLATE_CSS = `
 .bt-sidecta{margin-top:22px;background:var(--bt-answer);border:1px solid var(--orange-border);border-radius:14px;padding:16px}
 .bt-sidecta b{display:block;font-family:var(--font-display);font-size:15px;line-height:1.3;margin-bottom:6px}
 .bt-sidecta p{font-size:12.5px;color:var(--text2);margin:0 0 12px;line-height:1.5}
+/* jumping from "On this page" lands the heading below the sticky header, not under it */
+.bt [id]{scroll-margin-top:88px}
+/* phone and tablet: the sidebar is hidden, so its "On this page" list and call-to-action card appear above the article instead */
+.bt-mside{display:none}
+.bt-mtoc{background:#fff;border:1px solid var(--border2);border-radius:14px}
+.bt-mtoc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
+.bt-mtoc summary::-webkit-details-marker{display:none}
+.bt-mtoc summary span{margin-left:auto;font-weight:500;letter-spacing:.04em;color:var(--text3)}
+.bt-mtoc summary::after{content:'';flex:none;width:7px;height:7px;margin-top:-3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s}
+.bt-mtoc[open] summary::after{transform:rotate(-135deg);margin-top:3px}
+.bt-mtoc .bt-toc{padding:0 16px 14px}
+.bt-mtoc .bt-toc-h{display:none}
+.bt-mtoc .bt-toc a{font-size:14px;padding:8px 0 8px 12px}
+.bt-mside .bt-sidecta{margin-top:14px}
 .bt-btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:8px;font-weight:600;font-size:14.5px;text-decoration:none;text-align:center;border:1px solid transparent;transition:background .15s,transform .15s}
 .bt-btn:hover{transform:translateY(-1px)}
 .bt-btn-primary{background:var(--orange);color:#fff}
@@ -85,7 +99,7 @@ export const TEMPLATE_CSS = `
 .bt-pill.no{background:#fee2e2;color:#991b1b}
 .bt-pill.weak{background:#fef3c7;color:#92400e}
 
-.bt-callout{border:1.5px solid var(--orange);border-radius:14px;background:#FFFAF6;padding:20px 24px;margin:6px 0 24px}
+.bt-callout{border:1.5px solid var(--orange);border-radius:14px;background:var(--sand-soft);padding:20px 24px;margin:6px 0 24px}
 .bt-callout b{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
 .bt-callout p{margin:0 0 10px;font-size:16px;font-weight:500;color:var(--text)}
 .bt-callout small{font-size:12px;color:var(--text2)}
@@ -105,7 +119,7 @@ export const TEMPLATE_CSS = `
 
 .bt-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 24px}
 .bt-tier{border:1px solid var(--border);border-radius:14px;padding:18px;background:#fff}
-.bt-tier.hot{border:1.5px solid var(--orange);background:#FFFAF6}
+.bt-tier.hot{border:1.5px solid var(--orange);background:var(--sand-soft)}
 .bt-tier span{display:block;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin-bottom:8px}
 .bt-tier.hot span{color:var(--orange)}
 .bt-tier b{display:block;font-family:var(--font-display);font-size:17px;margin-bottom:8px}
@@ -174,7 +188,7 @@ export const TEMPLATE_CSS = `
 .bt-html .stat-callout .stat-figure{grid-row:1 / span 2;margin:0;font-family:var(--font-display);font-size:clamp(34px,4.4vw,48px);line-height:1;letter-spacing:-.03em;font-weight:700;color:var(--orange)}
 .bt-html .stat-callout .stat-source{color:var(--text2);font-size:12.5px;margin:0}
 .bt-html .stat-callout a{color:var(--orange)}
-.bt-html aside.stat{border:1.5px solid var(--orange);border-radius:14px;background:#FFFAF6;padding:20px 24px;margin:8px 0 24px}
+.bt-html aside.stat{border:1.5px solid var(--orange);border-radius:14px;background:var(--sand-soft);padding:20px 24px;margin:8px 0 24px}
 .bt-html aside.stat p{margin:0 0 10px;font-weight:500;color:var(--text)}
 .bt-html aside.stat p:last-child{margin:0;font-size:12.5px;font-weight:400;color:var(--text2)}
 .bt-html .faq-item{border-top:1px solid var(--border);padding:20px 0 6px}
@@ -193,7 +207,7 @@ export const TEMPLATE_CSS = `
 .bt-html .about-stratai{background:var(--bg2);border-radius:14px;padding:20px 24px;margin:36px 0 0}
 .bt-html .about-stratai h2{font-size:18px;margin:0 0 10px}
 .bt-html .about-stratai p{font-size:14.5px;color:var(--text2)}
-.bt-html .field-data{border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;background:#FFFAF6}
+.bt-html .field-data{border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;background:var(--sand-soft)}
 .bt-html .field-data p{margin:0 0 8px;font-size:15px}
 .bt-html .field-data .field-label{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
 .bt-table tbody th{background:var(--bg2);color:var(--text);font-weight:700}
@@ -217,7 +231,7 @@ export const TEMPLATE_CSS = `
 .bt-more-head a{color:var(--orange);font-weight:600;font-size:14px}
 .bt-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .bt-more-card{display:flex;flex-direction:column;background:var(--orange-light);border:1px solid var(--orange-border);border-radius:14px;padding:20px 22px;text-decoration:none;color:inherit;transition:border-color .15s,background .15s,transform .15s}
-.bt-more-card:hover{border-color:var(--orange);background:rgba(255,85,0,.12);transform:translateY(-2px)}
+.bt-more-card:hover{border-color:var(--orange);background:#FFEBBE;transform:translateY(-2px)}
 .bt-more-card span{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
 .bt-more-card b{font-family:var(--font-display);font-size:18px;line-height:1.3;letter-spacing:-.02em;margin-bottom:12px}
 .bt-more-card i{font-style:normal;margin-top:auto;font-size:13.5px;font-weight:700;color:var(--orange)}
@@ -225,6 +239,7 @@ export const TEMPLATE_CSS = `
 @media (max-width:1000px){
   .bt-layout{grid-template-columns:1fr;gap:0}
   .bt-aside{display:none}
+  .bt-mside{display:block;margin:0 0 26px}
   .bt-loop,.bt-tiers,.bt-roll,.bt-roll.c4,.bt-more-grid,.bt-cards.c3{grid-template-columns:1fr 1fr}
   .bt-rstep.wide{grid-column:1/-1}
 }

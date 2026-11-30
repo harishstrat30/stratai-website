@@ -16,7 +16,7 @@ export default function CaseStudiesSection({ caseStudies = [], ctas = {} }) {
     { slug:'lkn-marketplace-intelligence', client:'Lakshmi Krishna Naturals', industry:'Organic Personal Care', title:'LKN Marketplace Intelligence Agent', results:[{value:'3 platforms',metric:'simultaneously managed'},{value:'12h/wk',metric:'saved per week'}] },
     { slug:'precot-mailbox-intelligence', client:'Precot Limited', industry:'Textile Manufacturing', title:'Precot Mailbox Intelligence', results:[{value:'103,000+',metric:'emails analysed'},{value:'19 markets',metric:'covered globally'}] },
   ]
-  const cta = ctas.cases_cta || { text: 'ALL CASE STUDIES →', href: '/case-studies' }
+  const cta = ctas.cases_cta || { text: 'ALL CASE STUDIES →', href: '/case-studies/' }
 
   return (
     <section style={{ padding: '96px 0', background: 'var(--bg2)' }}>
@@ -34,7 +34,7 @@ export default function CaseStudiesSection({ caseStudies = [], ctas = {} }) {
         </div>
         <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(340px,1fr))', gap:'1px', background:'var(--border)' }}>
           {items.map((cs, i) => (
-            <Link key={cs.id||i} href={`/case-studies/${cs.slug}`} ref={el=>refs.current[i]=el} style={{ display:'block', background:'var(--bg)', padding:'40px', textDecoration:'none', color:'inherit', opacity:0, transform:'translateY(16px)', transition:`opacity 0.6s ease ${i*0.12}s, transform 0.6s ease ${i*0.12}s`, position:'relative', overflow:'hidden' }}>
+            <Link key={cs.id||i} href={`/case-studies/${cs.slug}/`} ref={el=>refs.current[i]=el} style={{ display:'block', background:'var(--bg)', padding:'40px', textDecoration:'none', color:'inherit', opacity:0, transform:'translateY(16px)', transition:`opacity 0.6s ease ${i*0.12}s, transform 0.6s ease ${i*0.12}s`, position:'relative', overflow:'hidden' }}>
               <div style={{ position:'absolute', top:0, left:0, width:'40px', height:'3px', background:'var(--orange)' }} />
               <div style={{ display:'flex', gap:'8px', marginBottom:'18px', flexWrap:'wrap' }}>
                 {[cs.industry, cs.client].filter(Boolean).map((t,j)=>(

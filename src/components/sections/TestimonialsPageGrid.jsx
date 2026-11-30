@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import YouTubeFacade from '@/components/ui/YouTubeFacade'
+import { logoFor } from '@/app/case-studies/clientLogos'
 
 const TYPE_LABEL = { video: '▶ VIDEO', audio: '♫ AUDIO', text: '" WRITTEN' }
 const TYPE_COLOR = { video: 'var(--orange)', audio: 'var(--info)', text: 'var(--text3)' }
@@ -15,10 +16,15 @@ function StarRating({ rating = 5 }) {
 
 function PersonFooter({ t }) {
   const initials = (t.client_name || '?').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()
+  const logo = logoFor(t.company)   // the client's logo (see case-studies/clientLogos.js) stands in when there is no photo of the person
   return (
     <div style={{ marginTop: 'auto', paddingTop: '16px', borderTop: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: '12px' }}>
       {t.avatar_public_url ? (
         <img src={t.avatar_public_url} alt="" width={40} height={40} style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
+      ) : logo ? (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, minWidth: 48, height: 48, padding: '0 10px', background: '#fff', border: '1px solid var(--border2)', borderRadius: '10px' }}>
+          <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} loading="lazy" decoding="async" style={{ width: 'auto', height: 'auto', maxWidth: 92, maxHeight: 32, objectFit: 'contain', display: 'block' }} />
+        </div>
       ) : (
         <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'var(--bg3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, color: 'var(--text3)', flexShrink: 0 }}>
           {initials}

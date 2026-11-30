@@ -1,3 +1,4 @@
+import { canonicalUrl } from '@/lib/seo'
 import { ogImages } from '@/lib/og'
 import { serviceSchema, breadcrumbSchema, faqSchema, serializeSchema } from '@/lib/schema'
 import { getServices, getContentImages, getCTAButtons } from '@/lib/supabase'
@@ -5,14 +6,17 @@ import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import ContactForm from '@/components/ui/ContactForm'
+import { SERVICES as MENU_SERVICES } from '@/lib/nav'
+import { serviceDbSlug, servicePublicSlug } from '@/lib/serviceSlugs'
+import { rewriteInternalLinks, finalInternalHref } from '@/lib/urlRules'
 const sb = createClient('https://cinlfqmiiabwmeunowol.supabase.co','sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo')
 async function getService(slug) {
-  const { data } = await sb.from('services').select('*').eq('slug',slug).eq('status','published').single()
+  const { data } = await sb.from('services').select('*').eq('slug',serviceDbSlug(slug)).eq('status','published').single()
   return data
 }
 export async function generateStaticParams() {
   const { data } = await sb.from('services').select('slug').eq('status','published')
-  return (data || []).map(r => ({ slug: r.slug }))
+  return (data || []).map(r => ({ slug: servicePublicSlug(r.slug) }))
 }
 
 const SERVICES_SEO = {
@@ -41,8 +45,8 @@ const SERVICES_SEO = {
 export async function generateMetadata({ params }) {
   const svc = await getService(params.slug)
   if (!svc) return { title: 'Service not found — StratAI' }
-  const base = 'https://stratai.io'
-  const url  = svc.canonical_url || `${base}/services/${svc.slug}`
+  // Renamed pages use their new URL as canonical, whatever the row's stored canonical says.
+  const url  = canonicalUrl(`/services/${servicePublicSlug(svc.slug)}/`)
   const seoOverride = SERVICES_SEO[params.slug]
   return {
     title:       seoOverride?.title       || svc.meta_title    || svc.title,
@@ -69,17 +73,20 @@ export default async function ServicePage({ params }) {
     getServices().catch(() => []),
     getCTAButtons().catch(() => ({})),
   ])
-  const startCta = ctas.services_start || { text: 'START THIS ENGAGEMENT →', href: '/contact' }
+  const startCta = ctas.services_start || { text: 'START THIS ENGAGEMENT →', href: '/contact/' }
   if(!svc) notFound()
   const images = svc.id ? await getContentImages('service',svc.id).catch(()=>[]) : []
-  const related = allSvcs.filter(s=>s.slug!==svc.slug).slice(0,3)
+  // Related: the other services in the menu (same four pages the header links to)
+  const menuSlugs = new Set(MENU_SERVICES.map(m => m.slug))
+  const related = allSvcs.filter(s => s.slug !== svc.slug && menuSlugs.has(servicePublicSlug(s.slug))).slice(0,3)
+  const pubSlug = servicePublicSlug(svc.slug)
   const faqs = Array.isArray(svc.faqs) ? svc.faqs : []
     const schemas = [
-    serviceSchema(svc),
+    serviceSchema({ ...svc, slug: pubSlug }),
     breadcrumbSchema([
       { name: 'Home', url: '/' },
-      { name: 'Services', url: '/services' },
-      { name: svc.title, url: `/services/${svc.slug}` },
+      { name: 'Services', url: '/services/' },
+      { name: svc.title, url: `/services/${pubSlug}/` },
     ]),
     ...(faqs.length > 0 ? [faqSchema(faqs)] : []),
   ].filter(Boolean)
@@ -93,11 +100,11 @@ export default async function ServicePage({ params }) {
       {/* Hero */}
       <div style={{borderBottom:'1px solid var(--border)',padding:'80px 24px 64px',background:'var(--bg2)'}}>
         <div style={{maxWidth:'1280px',margin:'0 auto'}}>
-          <Link href="/services" style={{fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--orange)',textDecoration:'none',letterSpacing:'0.08em',display:'inline-flex',alignItems:'center',gap:'6px',marginBottom:'28px'}}>← ALL SERVICES</Link>
+          <Link href="/services/" style={{fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--orange)',textDecoration:'none',letterSpacing:'0.08em',display:'inline-flex',alignItems:'center',gap:'6px',marginBottom:'28px'}}>← ALL SERVICES</Link>
           {svc.icon && <div style={{fontSize:'44px',marginBottom:'18px'}}>{svc.icon}</div>}
           <h1 style={{fontFamily:'var(--font-display)',fontSize:'clamp(32px,6vw,76px)',fontWeight:600,letterSpacing:'-0.04em',lineHeight:1.0,color:'var(--text)',marginBottom:'18px'}}>{svc.title.toUpperCase()}</h1>
           {svc.short_description && <p style={{fontSize:'18px',color:'var(--text2)',maxWidth:'560px',lineHeight:'1.65',marginBottom:'28px'}}>{svc.short_description}</p>}
-          <Link href={startCta.href} style={{display:'inline-flex',padding:'12px 28px',borderRadius:'9999px',background:'var(--orange)',fontFamily:'var(--font-mono)',fontSize:'11px',fontWeight:700,letterSpacing:'0.08em',color:'#fff',textDecoration:'none'}}>{startCta.text}</Link>
+          <Link href={finalInternalHref(startCta.href)} style={{display:'inline-flex',padding:'12px 28px',borderRadius:'9999px',background:'var(--orange)',fontFamily:'var(--font-mono)',fontSize:'11px',fontWeight:700,letterSpacing:'0.08em',color:'#fff',textDecoration:'none'}}>{startCta.text}</Link>
         </div>
       </div>
       {/* Main image */}
@@ -107,7 +114,7 @@ export default async function ServicePage({ params }) {
         </div>
       )}
       {/* Content */}
-      {svc.content?.html && <div style={{maxWidth:'780px',margin:'0 auto',padding:'64px 24px 0'}}><div className="prose" dangerouslySetInnerHTML={{__html:svc.content.html}} /></div>}
+      {svc.content?.html && <div style={{maxWidth:'780px',margin:'0 auto',padding:'64px 24px 0'}}><div className="prose" dangerouslySetInnerHTML={{__html:rewriteInternalLinks(svc.content.html)}} /></div>}
       {/* Additional images */}
       {images.length>1 && (
         <div style={{maxWidth:'1280px',margin:'0 auto',padding:'48px 24px 0'}}>
@@ -147,7 +154,7 @@ export default async function ServicePage({ params }) {
           <div style={{fontFamily:'var(--font-mono)',fontSize:'10px',color:'var(--text3)',letterSpacing:'0.1em',marginBottom:'18px'}}>OTHER SERVICES</div>
           <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1px',background:'var(--border)'}}>
             {related.map(r=>(
-              <Link key={r.id} href={`/services/${r.slug}`} style={{display:'flex',gap:'12px',padding:'22px',background:'var(--bg)',textDecoration:'none',color:'inherit',alignItems:'flex-start'}}>
+              <Link key={r.id} href={`/services/${servicePublicSlug(r.slug)}/`} style={{display:'flex',gap:'12px',padding:'22px',background:'var(--bg)',textDecoration:'none',color:'inherit',alignItems:'flex-start'}}>
                 {r.icon && <span style={{fontSize:'20px',flexShrink:0}}>{r.icon}</span>}
                 <div>
                   <div style={{fontFamily:'var(--font-display)',fontSize:'14px',fontWeight:600,letterSpacing:'-0.02em',color:'var(--text)',marginBottom:'5px'}}>{r.title}</div>
@@ -166,7 +173,7 @@ export default async function ServicePage({ params }) {
             <h2 style={{fontFamily:'var(--font-display)',fontSize:'clamp(24px,4vw,44px)',fontWeight:600,letterSpacing:'-0.04em',lineHeight:1.05,color:'var(--text)',marginBottom:'14px'}}>READY TO ENGAGE?</h2>
             <p style={{color:'var(--text2)',fontSize:'15px',lineHeight:'1.7'}}>Tell us about your business and we&#39;ll design the right engagement.</p>
           </div>
-          <ContactForm source={`service-${svc.slug}`} />
+          <ContactForm sourcePage={`service-${pubSlug}`} />
         </div>
       </div>
     </div>

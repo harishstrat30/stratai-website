@@ -1,10 +1,10 @@
+import { withSocial } from '@/lib/seo'
 import { DEFAULT_OG_IMAGE } from '@/lib/og'
 
 import { getTeam } from '@/lib/supabase'
 import Link from 'next/link'
 
-export const metadata = {
-  alternates: { canonical: 'https://stratai.io/about' },
+export const metadata = withSocial({
   title: { absolute: 'About StratAI™ | AI Consulting Partner for Mid-Market Manufacturers in India' },
   description: "StratAI is India's specialist AI consulting partner for mid-market manufacturing companies. We design, build and implement AI Advantage Systems that show up in your P&L within 6 months.",
   keywords: [
@@ -14,10 +14,9 @@ export const metadata = {
   openGraph: {
     title: 'About StratAI™ | AI Consulting Partner for Mid-Market Manufacturers in India',
     description: "StratAI is India's specialist AI consulting partner for mid-market manufacturing companies. We design, build and implement AI Advantage Systems that show up in your P&L within 6 months.",
-    url: 'https://stratai.io/about',
     images: [DEFAULT_OG_IMAGE],
   },
-}
+}, '/about-us/')
 
 const AVATAR_COLORS = ['#FF5500', '#1A1917', '#2563EB', '#16A34A']
 
@@ -142,6 +141,9 @@ export default async function AboutPage() {
             <p style={{ fontSize: '16px', color: 'var(--text)', lineHeight: '1.7' }}>
               <strong>Our 90%+ client retention rate</strong> is not a marketing claim. It is the result of building relationships at every level of the business, delivering systems that people actually use, and staying embedded long enough for the results to show up in the P&L. Clients who stay are clients who are winning.
             </p>
+            <Link href="/testimonials/" style={{ display: 'inline-block', marginTop: '14px', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none' }}>
+              READ WHAT OUR CLIENTS SAY →
+            </Link>
           </div>
         </div>
       </div>
@@ -185,10 +187,10 @@ export default async function AboutPage() {
             We spend the first half-day understanding your business. No fee. No commitment. If we are not the right fit, we will tell you — and tell you who is.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/free-ai-audit/" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               → Book Free Half-Day Audit
             </Link>
-            <Link href="/engagement-model" style={{ padding: '12px 24px', borderRadius: '9999px', border: '1px solid var(--border2)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text2)', textDecoration: 'none' }}>
+            <Link href="/engagement-model/" style={{ padding: '12px 24px', borderRadius: '9999px', border: '1px solid var(--border2)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text2)', textDecoration: 'none' }}>
               How We Engage →
             </Link>
           </div>

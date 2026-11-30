@@ -1,11 +1,15 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 
+// The server HTML (and crawlers) show the final number. The count-up only runs for stats that start below the fold,
+// so nothing visible flashes from 0.
 function CountUp({ target, suffix }) {
-  const [val, setVal] = useState(0)
+  const [val, setVal] = useState(target)
   const ref     = useRef()
   const started = useRef(false)
   useEffect(() => {
+    if (ref.current && ref.current.getBoundingClientRect().top < window.innerHeight) { started.current = true; return }
+    setVal(0)
     const obs = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || started.current) return
       started.current = true; obs.disconnect()

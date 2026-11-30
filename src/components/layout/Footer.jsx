@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getSettings } from '@/lib/supabase'
 import StratAILogo from '@/components/ui/StratAILogo'
+import { SOLUTIONS, INDUSTRIES, SERVICES } from '@/lib/nav'
 
 export default async function Footer() {
   const s = await getSettings().catch(() => ({}))
@@ -20,14 +21,14 @@ export default async function Footer() {
               AI advantage right now.
             </span>
           </h2>
-          <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.50)', maxWidth: '480px', margin: '0 auto 36px', lineHeight: '1.7' }}>
+          <p style={{ fontSize: '16px', color: 'rgba(255,255,255,0.85)', maxWidth: '480px', margin: '0 auto 36px', lineHeight: '1.7' }}>
             Start your free half-day audit. We identify 3–5 high-value AI use cases specific to your business — no fee, no commitment.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" style={{ padding: '13px 30px', borderRadius: '9999px', background: 'var(--orange)', border: '1px solid var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/free-ai-audit/" style={{ padding: '13px 30px', borderRadius: '9999px', background: 'var(--orange)', border: '1px solid var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               → Book Free Half-Day Audit
             </Link>
-            <Link href="/engagement-model" style={{ padding: '13px 30px', borderRadius: '9999px', background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>
+            <Link href="/engagement-model/" style={{ padding: '13px 30px', borderRadius: '9999px', background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.95)', textDecoration: 'none' }}>
               How We Work →
             </Link>
           </div>
@@ -36,23 +37,23 @@ export default async function Footer() {
 
       {/* ── Footer columns ── */}
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(28px,4vw,48px) clamp(16px,4vw,24px) clamp(24px,4vw,40px)' }}>
-        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: '48px', marginBottom: '40px' }}>
+        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr 1fr', gap: '36px', marginBottom: '40px' }}>
           <div>
             {/* Logo with ™ */}
             <div style={{ marginBottom: '14px' }}>
               <StratAILogo size={36} dark={true} animated={false} showText={true} showTM={true} />
             </div>
-            <p style={{ color: 'rgba(255,255,255,0.40)', fontSize: '13px', lineHeight: '1.7', maxWidth: '260px', marginBottom: '18px' }}>
+            <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '13px', lineHeight: '1.7', maxWidth: '260px', marginBottom: '18px' }}>
               Building AI Advantage Systems for mid-market manufacturing companies. Measurable in your P&L within 6 months.
             </p>
             <a href="mailto:harish@stratai.io" style={{ color: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '12px', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
               harish@stratai.io
             </a>
-            <a href="tel:+919600971045" style={{ color: 'rgba(255,255,255,0.5)', fontFamily: 'var(--font-mono)', fontSize: '12px', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
+            <a href="tel:+919600971045" style={{ color: 'rgba(255,255,255,0.92)', fontFamily: 'var(--font-mono)', fontSize: '12px', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
               +91 96009 71045
             </a>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgba(255,255,255,0.3)', lineHeight: '1.6', marginBottom: '10px' }}>
-              Code Base, SMM Apartments,<br />NRI Gardens, Saravanampatti,<br />Coimbatore 641035
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgba(255,255,255,0.85)', lineHeight: '1.6', marginBottom: '10px' }}>
+              Suite #P3A - 025, Viya Workspace Phase 3,<br />No.4-5/2, Shri Maharishi Tech Park,<br />Om Namasivaya Nagar, Thudiyalur Road,<br />Saravanampatti, Coimbatore - 641 035.
             </div>
             <a
               href="https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems."
@@ -66,40 +67,35 @@ export default async function Footer() {
 
           {[
             {
-              label: 'WHAT WE BUILD',
-              links: [
-                ['/advantage-systems', 'AI Advantage Systems'],
-                ['/advantage-systems#qas', 'Quality Advantage (QAS)'],
-                ['/advantage-systems#tas', 'Throughput Advantage (TAS)'],
-                ['/advantage-systems#ras', 'Revenue Advantage (RAS)'],
-                ['/engagement-model', 'Engagement Model'],
-              ],
+              label: 'SOLUTIONS',
+              links: [['/solutions/', 'All Solutions'], ...SOLUTIONS.map(s => [`/solutions/${s.slug}/`, `${s.name} (${s.abbr})`])],
+            },
+            {
+              label: 'INDUSTRIES',
+              links: [['/industries/', 'All Industries'], ...INDUSTRIES.map(i => [`/industries/${i.slug}/`, i.name])],
             },
             {
               label: 'SERVICES',
-              links: [
-                ['/services', 'All Services'],
-                ['/services/ai-transformation-strategy', 'AI Strategy Consulting'],
-                ['/services/autonomous-agent-systems', 'AI Systems Architecture'],
-                ['/services/marketing-automation', 'AI Technical Configuration'],
-                ['/services/ecommerce-ai', 'AI Implementation'],
-              ],
+              links: [['/services/', 'All Services'], ...SERVICES.map(s => [`/services/${s.slug}/`, s.name])],
             },
             {
               label: 'COMPANY',
               links: [
-                ['/about', 'About Us'],
-                ['/case-studies', 'Case Studies'],
-                ['/knowledge-hub', 'Knowledge Hub'],
-                ['/contact', 'Contact'],
+                ['/about-us/', 'About Us'],
+                ['/case-studies/', 'Case Studies'],
+                ['/testimonials/', 'Testimonials'],
+                ['/engagement-model/', 'How We Work'],
+                ['/claude-solutions/', 'Claude Zone'],
+                ['/knowledge-hub/', 'Knowledge Hub'],
+                ['/contact/', 'Contact'],
               ],
             },
           ].map(col => (
             <div key={col.label}>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.3)', marginBottom: '14px' }}>{col.label}</div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.7)', marginBottom: '14px' }}>{col.label}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
                 {col.links.map(([href, label]) => (
-                  <Link key={href} href={href} style={{ color: 'rgba(255,255,255,0.45)', fontSize: '13px', textDecoration: 'none', transition: 'color 0.15s' }}>
+                  <Link key={href} href={href} style={{ color: 'rgba(255,255,255,0.9)', fontSize: '13px', textDecoration: 'none', transition: 'color 0.15s' }}>
                     {label}
                   </Link>
                 ))}
@@ -109,10 +105,10 @@ export default async function Footer() {
         </div>
 
         <div style={{ borderTop: '1px solid #1f1f1e', paddingTop: '20px', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'rgba(255,255,255,0.2)' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'rgba(255,255,255,0.65)' }}>
             © {year} STRATWORKS CONSULTING LLP · ALL RIGHTS RESERVED.
           </span>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'rgba(255,255,255,0.2)' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'rgba(255,255,255,0.65)' }}>
             COIMBATORE, INDIA · AI ADVANTAGE SYSTEMS FOR MANUFACTURING
           </span>
         </div>

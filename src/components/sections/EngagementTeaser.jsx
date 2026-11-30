@@ -22,14 +22,14 @@ export default function EngagementTeaser() {
                 Four Services. One Outcome.
               </h2>
             </div>
-            <Link href="/services" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+            <Link href="/services/" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
               → View All Services
             </Link>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', background: 'var(--border)' }} className="services-4-grid">
             {SERVICES_4.map((svc, i) => (
-              <Link key={svc.title} href="/services"
+              <Link key={svc.title} href="/services/"
                 style={{ display: 'block', background: 'var(--bg)', padding: '32px 28px', textDecoration: 'none', color: 'inherit', position: 'relative', transition: 'background 0.15s' }}
                 onMouseEnter={e => e.currentTarget.style.background = 'var(--bg2)'}
                 onMouseLeave={e => e.currentTarget.style.background = 'var(--bg)'}>
@@ -55,7 +55,7 @@ export default function EngagementTeaser() {
                 How We Engage
               </h2>
             </div>
-            <Link href="/engagement-model" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+            <Link href="/engagement-model/" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
               → How We Work
             </Link>
           </div>
@@ -80,7 +80,7 @@ export default function EngagementTeaser() {
           </div>
 
           <div style={{ marginTop: '32px', textAlign: 'center' }}>
-            <Link href="/contact" style={{ display: 'inline-flex', padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/free-ai-audit/" style={{ display: 'inline-flex', padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               → Book Your Free Half-Day Audit
             </Link>
           </div>

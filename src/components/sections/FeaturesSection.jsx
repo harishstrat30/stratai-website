@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { servicePublicSlug } from '@/lib/serviceSlugs'
 
 const FEATURES = [
   {
@@ -250,7 +251,7 @@ export default function FeaturesSection({ services = [] }) {
                   </div>
                 )}
                 <Link
-                  href={`/services/${f.slug}`}
+                  href={`/services/${servicePublicSlug(f.slug)}/`}
                   style={{
                     fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600,
                     letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none',

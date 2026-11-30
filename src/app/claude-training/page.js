@@ -1,11 +1,11 @@
+import { withSocial } from '@/lib/seo'
 import Link from 'next/link'
 import TrainingSyllabus from '@/components/sections/TrainingSyllabus'
 
-export const metadata = {
+export const metadata = withSocial({
   title: { absolute: 'Claude AI Training for Corporate Teams — India | StratAI™' },
   description: 'Instructor-led Claude AI training for teams across any industry in India. Six modules, principles-first, practice throughout. Minimum 20% productivity gain guaranteed.',
-  alternates: { canonical: 'https://stratai.io/claude-training' },
-}
+}, '/claude-training/')
 
 const MODULES = [
   {
@@ -164,7 +164,7 @@ export default function ClaudeTrainingPage() {
             Minimum guaranteed productivity improvement: 20%.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <Link href="/contact" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/contact/" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               Get Training for Your Team →
             </Link>
             <a href="#syllabus" style={{ padding: '12px 24px', borderRadius: '9999px', border: '1px solid var(--border)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text2)', textDecoration: 'none' }}>
@@ -369,7 +369,7 @@ export default function ClaudeTrainingPage() {
           <p style={{ fontSize: '15px', color: 'var(--text2)', marginBottom: '32px', lineHeight: 1.7 }}>
             Reach out with your team size, industry, and goals. We'll send a customised proposal within 24 hours.
           </p>
-          <Link href="/contact" style={{ padding: '14px 36px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+          <Link href="/contact/" style={{ padding: '14px 36px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
             Get Training for Your Team →
           </Link>
         </div>

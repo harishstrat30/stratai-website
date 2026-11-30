@@ -282,7 +282,7 @@ function MeetingList() {
           ))}
         </div>
         <p style={{ fontSize: '14px', color: 'var(--text2)', margin: '22px 0 0' }}>
-          Read the full reasoning in <Link href="/blog/ai-vendor-selection-manufacturing-domain-expertise" style={{ color: 'var(--orange)', fontWeight: 600 }}>Your AI vendor knows technology. Do they know your business?</Link>
+          Read the full reasoning in <Link href="/blog/ai-vendor-selection-manufacturing-domain-expertise/" style={{ color: 'var(--orange)', fontWeight: 600 }}>Your AI vendor knows technology. Do they know your business?</Link>
         </p>
       </div>
     </section>
@@ -297,7 +297,7 @@ function ClosingCta() {
         <p style={{ fontSize: '17px', lineHeight: 1.7, color: 'rgba(255,255,255,0.72)', margin: '0 0 26px' }}>
           StratAI works inside your business before proposing anything. Bring your scores to a 30-minute conversation: no pitch deck, just clarity on where AI can move your P&amp;L.
         </p>
-        <Link href="/contact" className="vt-btn" style={{ display: 'inline-block', background: 'var(--orange)', color: '#fff', textDecoration: 'none' }}>Book a conversation</Link>
+        <Link href="/contact/" className="vt-btn" style={{ display: 'inline-block', background: 'var(--orange)', color: '#fff', textDecoration: 'none' }}>Book a conversation</Link>
       </div>
     </section>
   )

@@ -104,7 +104,7 @@ export default function SystemsAccordion({ systems }) {
             {sys.plOutcome}
           </div>
           <p style={{ fontSize: '13px', color: 'var(--text2)', lineHeight: '1.7', marginBottom: '28px' }}>{sys.plSub}</p>
-          <Link href="/contact" style={{ display: 'inline-flex', padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+          <Link href="/contact/" style={{ display: 'inline-flex', padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
             Get Started →
           </Link>
         </div>

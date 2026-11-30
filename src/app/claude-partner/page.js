@@ -1,10 +1,10 @@
+import { withSocial } from '@/lib/seo'
 import { DEFAULT_OG_IMAGE } from '@/lib/og'
 import Link from 'next/link'
 
-export const metadata = {
+export const metadata = withSocial({
   title: { absolute: 'Anthropic Claude Partner — AI Consulting Services for Manufacturing | StratAI™' },
   description: 'StratAI is an official Anthropic Claude Partner Network member, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India.',
-  alternates: { canonical: 'https://stratai.io/claude-partner' },
   keywords: [
     'ai consulting services', 'ai implementation partner', 'manufacturer ai partner',
     'ai integration for manufacturers', 'ai managed services manufacturing',
@@ -13,10 +13,9 @@ export const metadata = {
   openGraph: {
     title: 'Anthropic Claude Partner — AI Consulting Services for Manufacturing | StratAI™',
     description: 'StratAI is an official Anthropic Claude Partner Network member, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India.',
-    url: 'https://stratai.io/claude-partner',
     images: [DEFAULT_OG_IMAGE],
   },
-}
+}, '/claude-partner/')
 
 const REQUIREMENTS = [
   { num: '01', label: '10+ Certified Practitioners', desc: 'All active Anthropic Claude certifications through the Partner Academy' },
@@ -95,7 +94,7 @@ export default function ClaudePartnerPage() {
           </p>
 
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <Link href="/contact" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/free-ai-audit/" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               → Book Your Free Half-Day Audit
             </Link>
             <a href="https://www.anthropic.com/news/services-track-partner-hub" target="_blank" rel="noopener noreferrer" style={{ padding: '12px 24px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.18)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>
@@ -188,10 +187,10 @@ export default function ClaudePartnerPage() {
             Start with a free half-day audit. We identify 3–5 high-value AI use cases specific to your manufacturing business — no fee, no commitment.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/free-ai-audit/" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               → Book Your Free Half-Day Audit
             </Link>
-            <Link href="/advantage-systems" style={{ padding: '12px 24px', borderRadius: '9999px', border: '1px solid var(--border)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text2)', textDecoration: 'none' }}>
+            <Link href="/solutions/" style={{ padding: '12px 24px', borderRadius: '9999px', border: '1px solid var(--border)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text2)', textDecoration: 'none' }}>
               Our AI Advantage Systems →
             </Link>
           </div>

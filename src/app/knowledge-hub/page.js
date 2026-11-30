@@ -1,10 +1,12 @@
+import { withSocial } from '@/lib/seo'
 import Link from 'next/link'
 import { createClient } from '@supabase/supabase-js'
 import { withPostOverrides } from '@/components/blog/registry'
+import { CaseCard, CS_CSS } from '../case-studies/shared'
+import { attachCovers } from '../case-studies/covers'
 
 
-export const metadata = {
-  alternates: { canonical: 'https://stratai.io/knowledge-hub' },
+export const metadata = withSocial({
   title: { absolute: 'AI for Manufacturing Knowledge Hub — Guides, Case Studies & Templates | StratAI™' },
   description: "StratAI's Knowledge Hub — practical guides, case studies and templates on AI for manufacturing companies. From AI lean manufacturing to generative AI — built for Indian mid-market manufacturers.",
   keywords: [
@@ -12,7 +14,7 @@ export const metadata = {
     'generative ai for manufacturers', 'ai digital twin manufacturing', 'ai roi for manufacturers',
     'ai adoption for manufacturers', 'ai production planning', 'manufacturing ai knowledge hub',
   ],
-}
+}, '/knowledge-hub/')
 
 const sb = createClient(
   'https://cinlfqmiiabwmeunowol.supabase.co',
@@ -53,15 +55,16 @@ async function getBlogPosts() {
   }))
 }
 
+// Same rows, order and cards as the /case-studies page: each card shows its cover, a strip of figures and its result status.
 async function getCaseStudies() {
-  // v_published_case_studies has: id,title,slug,client,industry,challenge,solution,results,published_at
-  // no excerpt column — use challenge as the card excerpt
   const { data } = await sb
-    .from('v_published_case_studies')
-    .select('id,title,slug,client,industry,challenge,published_at')
+    .from('case_studies')
+    .select('id,title,slug,client,industry,challenge,solution,kpis,tags,sort_order,published_at')
+    .eq('status', 'published')
+    .order('sort_order', { ascending: true })
     .order('published_at', { ascending: false })
-    .limit(20)
-  return (data ?? []).map(cs => ({
+  const rows = await attachCovers(data ?? [])
+  return rows.map(cs => ({
     ...cs,
     type: 'case-study',
     excerpt: cs.challenge,
@@ -84,7 +87,15 @@ async function getTemplates() {
   }))
 }
 
-export default async function KnowledgeHubPage({ searchParams }) {
+// Where each content type lives. Blog and Case Studies have their own pages, so the type chips link straight to them.
+function typeHref(key) {
+  if (key === 'blog') return '/blog/'
+  if (key === 'case-study') return '/case-studies/'
+  return `/knowledge-hub/?type=${key}`
+}
+
+// `blogPage` is set by /blog/, which shows this page's blog view under its own address and heading.
+export default async function KnowledgeHubPage({ searchParams, blogPage = false }) {
   const activeType     = searchParams?.type || null
   const activeCategory = searchParams?.category || null
 
@@ -113,18 +124,21 @@ export default async function KnowledgeHubPage({ searchParams }) {
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+      {content.some(c => c.type === 'case-study') && <style dangerouslySetInnerHTML={{ __html: CS_CSS }} />}
 
       {/* Hero */}
       <div style={{ background: 'var(--bg-dark)', borderBottom: '1px solid #222', padding: 'clamp(44px,6vw,80px) clamp(16px,4vw,24px) clamp(36px,5vw,64px)', position: 'relative', overflow: 'hidden' }}>
         <div className="dot-grid" style={{ position: 'absolute', inset: 0, opacity: 0.12 }} />
         <div style={{ maxWidth: '1280px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '14px' }}>KNOWLEDGE HUB</div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '14px' }}>{blogPage ? 'BLOG' : 'KNOWLEDGE HUB'}</div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(40px,6vw,80px)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.0, color: '#fff', marginBottom: '20px' }}>
             AI FOR MANUFACTURING —<br />
-            <span style={{ color: 'var(--orange)' }}>KNOWLEDGE HUB.</span>
+            <span style={{ color: 'var(--orange)' }}>{blogPage ? 'BLOG & INSIGHTS.' : 'KNOWLEDGE HUB.'}</span>
           </h1>
           <p style={{ fontSize: '17px', color: 'rgba(255,255,255,0.5)', maxWidth: '500px', lineHeight: '1.65' }}>
-            Practical resources on AI Advantage Systems — from blog posts and case studies to strategy templates.
+            {blogPage
+              ? 'AI in manufacturing, explained plainly. Real deployments, implementation guides and P&L-impact stories for Indian mid-market manufacturers.'
+              : 'Practical resources on AI Advantage Systems — from blog posts and case studies to strategy templates.'}
           </p>
         </div>
       </div>
@@ -132,7 +146,7 @@ export default async function KnowledgeHubPage({ searchParams }) {
       {/* Filter bar — active types only */}
       <div style={{ borderBottom: '1px solid var(--border)', background: 'var(--bg)', position: 'sticky', top: '67px', zIndex: 100 }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '12px 24px', display: 'flex', gap: '4px', overflowX: 'auto' }}>
-          <Link href="/knowledge-hub" style={{
+          <Link href="/knowledge-hub/" style={{
             padding: '7px 16px', borderRadius: '9999px', fontFamily: 'var(--font-mono)', fontSize: '10px',
             fontWeight: 600, letterSpacing: '0.07em', textDecoration: 'none', whiteSpace: 'nowrap',
             background: !activeType ? 'var(--text)' : 'transparent',
@@ -141,7 +155,7 @@ export default async function KnowledgeHubPage({ searchParams }) {
           }}>ALL</Link>
 
           {activeHubTypes.map(t => (
-            <Link key={t.key} href={`/knowledge-hub?type=${t.key}`} style={{
+            <Link key={t.key} href={typeHref(t.key)} style={{
               display: 'inline-flex', alignItems: 'center', gap: '6px',
               padding: '7px 14px', borderRadius: '9999px', fontFamily: 'var(--font-mono)', fontSize: '10px',
               fontWeight: 600, letterSpacing: '0.07em', textDecoration: 'none', whiteSpace: 'nowrap',
@@ -164,7 +178,7 @@ export default async function KnowledgeHubPage({ searchParams }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1px', background: 'var(--border)' }}>
               {/* Active types */}
               {activeHubTypes.map(t => (
-                <Link key={t.key} href={`/knowledge-hub?type=${t.key}`} style={{
+                <Link key={t.key} href={typeHref(t.key)} style={{
                   display: 'block', padding: '28px 24px', background: 'var(--bg)',
                   textDecoration: 'none', color: 'inherit', position: 'relative', overflow: 'hidden',
                 }}>
@@ -188,7 +202,7 @@ export default async function KnowledgeHubPage({ searchParams }) {
             <p style={{ fontSize: '15px', color: 'var(--text2)', maxWidth: '420px', margin: '0 auto 28px', lineHeight: 1.7 }}>
               Our team is working on {currentType?.label.toLowerCase()} content. Check back soon — or follow us on LinkedIn for updates.
             </p>
-            <Link href="/knowledge-hub" style={{ display: 'inline-flex', padding: '10px 24px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/knowledge-hub/" style={{ display: 'inline-flex', padding: '10px 24px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               ← Back to All Content
             </Link>
           </div>
@@ -209,7 +223,7 @@ export default async function KnowledgeHubPage({ searchParams }) {
 
                 {/* Category chips */}
                 <div style={{ display: 'flex', gap: '4px', overflowX: 'auto', marginBottom: '40px' }}>
-                  <Link href="/knowledge-hub?type=blog" style={{
+                  <Link href="/blog/" style={{
                     padding: '7px 16px', borderRadius: '9999px', fontFamily: 'var(--font-mono)', fontSize: '10px',
                     fontWeight: 600, letterSpacing: '0.07em', textDecoration: 'none', whiteSpace: 'nowrap',
                     background: !activeCategory ? 'var(--orange)' : 'transparent',
@@ -217,7 +231,7 @@ export default async function KnowledgeHubPage({ searchParams }) {
                     border: !activeCategory ? '1px solid var(--orange)' : '1px solid var(--border)',
                   }}>ALL CATEGORIES</Link>
                   {blogCategories.map(cat => (
-                    <Link key={cat.slug} href={`/knowledge-hub?type=blog&category=${cat.slug}`} style={{
+                    <Link key={cat.slug} href={`/blog/?category=${cat.slug}`} style={{
                       padding: '7px 16px', borderRadius: '9999px', fontFamily: 'var(--font-mono)', fontSize: '10px',
                       fontWeight: 600, letterSpacing: '0.07em', textDecoration: 'none', whiteSpace: 'nowrap',
                       background: activeCategory === cat.slug ? 'var(--orange)' : 'transparent',
@@ -257,9 +271,17 @@ export default async function KnowledgeHubPage({ searchParams }) {
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text3)', letterSpacing: '0.1em', marginBottom: '20px' }}>
                   {activeType ? `${currentType?.label?.toUpperCase()} · ${content.length} ITEMS` : `ALL CONTENT · ${content.length} ITEMS`}
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1px', background: 'var(--border)' }}>
-                  {content.map(item => <HubCard key={`${item.type}-${item.id}`} item={item} />)}
-                </div>
+                {activeType === 'case-study' ? (
+                  <div className="cs-grid">
+                    {content.map(item => <CaseCard key={`${item.type}-${item.id}`} item={item} />)}
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1px', background: 'var(--border)' }}>
+                    {content.map(item => item.type === 'case-study'
+                      ? <div key={`${item.type}-${item.id}`} style={{ background: 'var(--bg)', padding: '14px' }}><CaseCard item={item} /></div>
+                      : <HubCard key={`${item.type}-${item.id}`} item={item} />)}
+                  </div>
+                )}
               </>
             )}
           </div>
@@ -273,10 +295,10 @@ function HubCard({ item }) {
   const color    = TYPE_COLORS[item.type] || 'var(--orange)'
   const typeInfo = HUB_TYPES.find(t => t.key === item.type)
   const href     = item.type === 'blog'
-    ? `/blog/${item.slug}`
+    ? `/blog/${item.slug}/`
     : item.type === 'case-study'
-      ? `/case-studies/${item.slug}`
-      : `/knowledge-hub/${item.slug}`
+      ? `/case-studies/${item.slug}/`
+      : `/knowledge-hub/${item.slug}/`
 
   return (
     <Link href={href} style={{ display: 'block', background: 'var(--bg)', textDecoration: 'none', color: 'inherit', position: 'relative', overflow: 'hidden' }}>

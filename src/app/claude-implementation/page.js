@@ -1,10 +1,10 @@
+import { withSocial } from '@/lib/seo'
 import Link from 'next/link'
 
-export const metadata = {
+export const metadata = withSocial({
   title: { absolute: 'Claude AI Implementation for Organisations — Enterprise & Team Deployments | StratAI™' },
   description: 'Claude AI implementation for organisations that want AI embedded into how work actually gets done — not just available to use. Custom agents, shared project libraries, automated pipelines.',
-  alternates: { canonical: 'https://stratai.io/claude-implementation' },
-}
+}, '/claude-implementation/')
 
 const BENEFITS = [
   {
@@ -130,10 +130,10 @@ export default function ClaudeImplementationPage() {
             Custom Claude agents. Shared project libraries. Automated pipelines. Knowledge systems. AI review workflows. Built and embedded by practitioners who run Claude across 12+ organisations today.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <Link href="/contact" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/contact/" style={{ padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               → Talk to Us About Implementation
             </Link>
-            <Link href="/claude-training" style={{ padding: '12px 24px', borderRadius: '9999px', border: '1px solid var(--border)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text2)', textDecoration: 'none' }}>
+            <Link href="/claude-training/" style={{ padding: '12px 24px', borderRadius: '9999px', border: '1px solid var(--border)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text2)', textDecoration: 'none' }}>
               Explore Claude Training First →
             </Link>
           </div>
@@ -235,7 +235,7 @@ export default function ClaudeImplementationPage() {
               </div>
             ))}
           </div>
-          <Link href="/claude-partner" style={{ display: 'inline-flex', padding: '11px 28px', borderRadius: '9999px', border: '1px solid var(--border)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text2)', textDecoration: 'none' }}>
+          <Link href="/claude-partner/" style={{ display: 'inline-flex', padding: '11px 28px', borderRadius: '9999px', border: '1px solid var(--border)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'var(--text2)', textDecoration: 'none' }}>
             View Full Partner Profile →
           </Link>
         </div>
@@ -256,10 +256,10 @@ export default function ClaudeImplementationPage() {
             Whether you want to start with training or move directly to implementation — we begin with a conversation, not a pitch deck.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" style={{ padding: '13px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/contact/" style={{ padding: '13px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               → Talk to Us
             </Link>
-            <Link href="/claude-training" style={{ padding: '13px 24px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.22)', background: 'rgba(255,255,255,0.06)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>
+            <Link href="/claude-training/" style={{ padding: '13px 24px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.22)', background: 'rgba(255,255,255,0.06)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>
               Explore Claude Training →
             </Link>
           </div>

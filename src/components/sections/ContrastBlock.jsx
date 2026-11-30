@@ -3,11 +3,11 @@ import Link from 'next/link'
 
 // CLA-145: Core Contrast Block + 5 AI Advantage Systems strip
 const SYSTEMS = [
-  { abbr: 'QAS', name: 'Quality Advantage System',     desc: 'Reduce rejection rates, protect margins', anchor: '#qas' },
-  { abbr: 'TAS', name: 'Throughput Advantage System',  desc: 'Increase output without proportional cost', anchor: '#tas' },
-  { abbr: 'DAS', name: 'Delivery Advantage System',    desc: 'Reduce delays, improve on-time delivery', anchor: '#das' },
-  { abbr: 'RAS', name: 'Revenue Advantage System',     desc: 'Increase leads, conversions, revenue', anchor: '#ras' },
-  { abbr: 'PAS', name: 'Procurement Advantage System', desc: 'Reduce purchase cost, improve sourcing', anchor: '#pas' },
+  { abbr: 'QAS', name: 'Quality Advantage System',     desc: 'Reduce rejection rates, protect margins', href: '/solutions/quality-ai/' },
+  { abbr: 'TAS', name: 'Throughput Advantage System',  desc: 'Increase output without proportional cost', href: '/solutions/throughput-ai/' },
+  { abbr: 'DAS', name: 'Delivery Advantage System',    desc: 'Reduce delays, improve on-time delivery', href: '/solutions/delivery-ai/' },
+  { abbr: 'RAS', name: 'Revenue Advantage System',     desc: 'Increase leads, conversions, revenue', href: '/solutions/revenue-ai/' },
+  { abbr: 'PAS', name: 'Procurement Advantage System', desc: 'Reduce purchase cost, improve sourcing', href: '/solutions/procurement-ai/' },
 ]
 
 export default function ContrastBlock() {
@@ -73,14 +73,14 @@ export default function ContrastBlock() {
                 AI Advantage Systems
               </h2>
             </div>
-            <Link href="/advantage-systems" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+            <Link href="/solutions/" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
               → Explore All Advantage Systems
             </Link>
           </div>
 
           <div className="systems-strip" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '1px', background: 'var(--border)' }}>
             {SYSTEMS.map((sys) => (
-              <Link key={sys.abbr} href={`/advantage-systems${sys.anchor}`}
+              <Link key={sys.abbr} href={sys.href}
                 style={{ display: 'block', background: 'var(--bg)', padding: '28px 24px', textDecoration: 'none', color: 'inherit', transition: 'background 0.15s' }}
                 onMouseEnter={e => e.currentTarget.style.background = 'var(--bg2)'}
                 onMouseLeave={e => e.currentTarget.style.background = 'var(--bg)'}>

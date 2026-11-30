@@ -33,7 +33,7 @@ export const POST = {
     'AI inspection suits visible defects where rework is expensive: castings, machined parts, incoming fabric. It is weak for final garment inspection.',
     'Measure in rupees: rejection rate, first-pass yield and the time from defect to corrective action.',
   ],
-  sidebarCta: { h: 'Where do defects cost your plant most?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book the audit', href: '/contact' },
+  sidebarCta: { h: 'Where do defects cost your plant most?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book the audit', href: '/free-ai-audit/' },
   related: [
     { slug: 'ai-aluminium-die-casting-india', tag: 'Shop Floor & Operations', title: 'Why Your Die Casting Plant Is Losing Money Every Month, and Your ERP Won’t Tell You' },
     { slug: 'manufacturing-data-strategy-capture-convert-compound', tag: 'Data & ERP', title: 'AI Transformation for Manufacturing: All You Need to Understand About Data' },
@@ -138,7 +138,7 @@ export const BLOCKS = [
   { t: 'p', text: 'Connect the sources you already have: part records, machine parameters, FMEA, your standards book and ERP. The common gap is traceability, meaning each defect can be tied to the part, machine and shift that made it. Fix that first. Messy data is normal. It does not block a pilot, but it shapes the scope.' },
   { t: 'h3', text: 'Production-line integration' },
   { t: 'p', text: 'Integration with PLC, MES and ERP comes after the loop works, not before. A common mistake is to commit to heavy integration and hardware before the plant has proved that defects, causes and fixes can be connected. Our view is that proving the loop on one line and one defect type is cheaper than designing the perfect system on paper.' },
-  { t: 'p', text: 'Our [AI consulting and implementation services](/services) cover each of these stages, and the [AI implementation roadmap](/blog/ai-implementation-manufacturing-cxo-guide) shows how they fit together.' },
+  { t: 'p', text: 'Our [AI consulting and implementation services](/services/) cover each of these stages, and the [AI implementation roadmap](/blog/ai-implementation-manufacturing-cxo-guide/) shows how they fit together.' },
 
   { t: 'h2', id: 'cost', toc: 'What it costs and how we engage', text: 'How much does AI defect detection cost, and how do we engage?' },
   { t: 'p', text: 'We reduce your risk at every step. The engagement runs in three stages, and you can stop after the first one with nothing owed.' },
@@ -147,7 +147,7 @@ export const BLOCKS = [
     { tag: 'From ₹1,50,000 + GST', h: 'AI Discovery', p: 'A one-month paid engagement to detail the problem and freeze the scope. Scope confirmed after conversation.' },
     { tag: 'Scoped', h: 'Monthly retainer', p: 'Fixed after Discovery, against a specific scope and KPIs. The fee depends on the complexity of the work and the resources it needs from our side.' },
   ] },
-  { t: 'p', text: 'We work this way because AI should not be an experiment. It should be an advantage. See our [manufacturing AI case studies](/case-studies) for how we approach real plants.' },
+  { t: 'p', text: 'We work this way because AI should not be an experiment. It should be an advantage. See our [manufacturing AI case studies](/case-studies/) for how we approach real plants.' },
 
   { t: 'h2', id: 'rollout', toc: 'A 4-step rollout plan', text: 'What does a 4-step rollout of AI defect detection look like?' },
   { t: 'rollout', items: [
@@ -156,7 +156,7 @@ export const BLOCKS = [
     { tag: 'Step 3', h: 'Pilot the closed loop on one line', p: 'Capture on mobile, diagnose, question the root cause, document and send the action plan to the worker in their language.' },
     { tag: 'Step 4', h: 'Scale on a scoped retainer', p: 'Extend to more lines and defect types. Add fixed cameras where the loop has earned them.', wide: true },
   ] },
-  { t: 'cta', h: 'See where defects cost your plant the most', p: 'In a free half-day audit, we show you your top quality loss areas and which data you already have to fix them. No fee, no commitment.', primary: { label: 'Book your free half-day plant audit', href: '/contact' }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true } },
+  { t: 'cta', h: 'See where defects cost your plant the most', p: 'In a free half-day audit, we show you your top quality loss areas and which data you already have to fix them. No fee, no commitment.', primary: { label: 'Book your free half-day plant audit', href: '/free-ai-audit/' }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true } },
 
   { t: 'h2', id: 'measure', toc: 'How to measure results', text: 'How do you measure the results of AI defect detection?' },
   { t: 'answer', text: 'Measure results in rupees against a baseline set before the pilot starts, not in model accuracy.' },
@@ -174,7 +174,7 @@ export const BLOCKS = [
     { h: 'Months 4–5', p: 'Adoption and early signals' },
     { h: 'Month 6 onward', p: 'Impact shows in the P&L' },
   ] },
-  { t: 'p', text: 'Anyone promising visible P&L results in a few weeks is selling a demo, not a system. For the wider picture, see how our [implementation approach](/engagement-model) ties each system to a measurable outcome.' },
+  { t: 'p', text: 'Anyone promising visible P&L results in a few weeks is selling a demo, not a system. For the wider picture, see how our [implementation approach](/engagement-model/) ties each system to a measurable outcome.' },
 ]
 
 export const FAQ_HEADING = 'FAQs: AI defect detection in manufacturing'

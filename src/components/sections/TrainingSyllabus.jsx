@@ -76,7 +76,7 @@ export default function TrainingSyllabus({ modules }) {
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--orange)', marginBottom: '16px' }}>WHAT YOUR TEAM LEAVES WITH</div>
           <p style={{ fontSize: '15px', color: 'var(--text)', lineHeight: '1.75', fontWeight: 500, marginBottom: '24px' }}>{mod.outcome}</p>
           {mod.cta && (
-            <Link href="/contact" style={{ display: 'inline-flex', padding: '11px 24px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+            <Link href="/contact/" style={{ display: 'inline-flex', padding: '11px 24px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
               Tell us your industry →
             </Link>
           )}

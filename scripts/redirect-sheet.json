@@ -1,0 +1,671 @@
+{
+ "redirects": [
+  {
+   "old": "/",
+   "new": "/",
+   "type": "No redirect",
+   "section": "Core page",
+   "notes": "Homepage stays as it is."
+  },
+  {
+   "old": "/about",
+   "new": "/about-us/",
+   "type": "301",
+   "section": "Core page",
+   "notes": "Renamed. Use a hyphen, never a space, in URLs."
+  },
+  {
+   "old": "/contact",
+   "new": "/contact/",
+   "type": "301",
+   "section": "Core page",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/engagement-model",
+   "new": "/engagement-model/",
+   "type": "301",
+   "section": "Core page",
+   "notes": "Menu label becomes “How We Work”; URL kept. H1: “How We Work: Our AI Engagement Model”."
+  },
+  {
+   "old": "/testimonials",
+   "new": "/testimonials/",
+   "type": "301",
+   "section": "Core page",
+   "notes": "Removed from top menu; keep the page and link it from the footer and About."
+  },
+  {
+   "old": "/advantage-systems",
+   "new": "/solutions/",
+   "type": "301",
+   "section": "Solutions",
+   "notes": "Renamed to Solutions hub."
+  },
+  {
+   "old": "/advantage-systems#qas",
+   "new": "/solutions/quality-ai/",
+   "type": "Link update",
+   "section": "Solutions",
+   "notes": "Anything after # never reaches the server, so it cannot be 301’d. Change every internal link; optionally add a small script on /solutions/ that sends #qas to the new page."
+  },
+  {
+   "old": "/advantage-systems#tas",
+   "new": "/solutions/throughput-ai/",
+   "type": "Link update",
+   "section": "Solutions",
+   "notes": "Same as above."
+  },
+  {
+   "old": "/advantage-systems#das",
+   "new": "/solutions/delivery-ai/",
+   "type": "Link update",
+   "section": "Solutions",
+   "notes": "Same as above."
+  },
+  {
+   "old": "/advantage-systems#ras",
+   "new": "/solutions/revenue-ai/",
+   "type": "Link update",
+   "section": "Solutions",
+   "notes": "Same as above."
+  },
+  {
+   "old": "/advantage-systems#pas",
+   "new": "/solutions/procurement-ai/",
+   "type": "Link update",
+   "section": "Solutions",
+   "notes": "Same as above."
+  },
+  {
+   "old": "/services",
+   "new": "/services/",
+   "type": "301",
+   "section": "Services",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/services/ai-transformation-strategy",
+   "new": "/services/ai-strategy-consulting/",
+   "type": "301",
+   "section": "Services",
+   "notes": "Renamed to match the menu label."
+  },
+  {
+   "old": "/services/crm-sales-intelligence",
+   "new": "/services/zoho-crm-ai/",
+   "type": "301",
+   "section": "Services",
+   "notes": "Renamed to match the menu label."
+  },
+  {
+   "old": "/services/marketing-automation",
+   "new": "/services/marketing-automation/",
+   "type": "301",
+   "section": "Services",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/services/ecommerce-ai",
+   "new": "/services/ecommerce-ai/",
+   "type": "301",
+   "section": "Services",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/services/autonomous-agent-systems",
+   "new": "/services/autonomous-agent-systems/",
+   "type": "301",
+   "section": "Claude Zone",
+   "notes": "Claude agents now live in Claude Zone, to avoid duplicate pages."
+  },
+  {
+   "old": "/claude-solutions",
+   "new": "/claude-solutions/",
+   "type": "301",
+   "section": "Claude Zone",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/claude-implementation",
+   "new": "/claude-implementation/",
+   "type": "301",
+   "section": "Claude Zone",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/claude-training",
+   "new": "/claude-training/",
+   "type": "301",
+   "section": "Claude Zone",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/claude-partner",
+   "new": "/claude-partner/",
+   "type": "301",
+   "section": "Claude Zone",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/case-studies",
+   "new": "/case-studies/",
+   "type": "301",
+   "section": "Case studies",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/case-studies/tirupur-buying-house-ai-shop-floor-pl-impact",
+   "new": "/case-studies/tirupur-buying-house-ai-shop-floor-pl-impact/",
+   "type": "301",
+   "section": "Case studies",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/case-studies/jewellery-manufacturer-ai-catalogue-order-intelligence",
+   "new": "/case-studies/jewellery-manufacturer-ai-catalogue-order-intelligence/",
+   "type": "301",
+   "section": "Case studies",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/case-studies/domain-first-principle-ai-transformation",
+   "new": "/case-studies/domain-first-principle-ai-transformation/",
+   "type": "301",
+   "section": "Case studies",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/case-studies/ai-ecommerce-customer-intelligence-automation",
+   "new": "/case-studies/ai-ecommerce-customer-intelligence-automation/",
+   "type": "301",
+   "section": "Case studies",
+   "notes": "Slash added."
+  },
+  {
+   "old": "/knowledge-hub",
+   "new": "/knowledge-hub/",
+   "type": "301",
+   "section": "Knowledge Hub",
+   "notes": "Slash added. Menu: Resources."
+  },
+  {
+   "old": "/knowledge-hub?type=blog",
+   "new": "/blog/",
+   "type": "301",
+   "section": "Knowledge Hub",
+   "notes": "Needs a new /blog/ listing page (see New pages). Match on the query string."
+  },
+  {
+   "old": "/knowledge-hub?type=case-study",
+   "new": "/case-studies/",
+   "type": "301",
+   "section": "Knowledge Hub",
+   "notes": "Match on the query string."
+  },
+  {
+   "old": "/knowledge-hub?type=template",
+   "new": "/knowledge-hub/?type=template",
+   "type": "301",
+   "section": "Knowledge Hub",
+   "notes": "Slash added; keep the filter."
+  },
+  {
+   "old": "/knowledge-hub/sales-automation-templates",
+   "new": "/knowledge-hub/sales-automation-templates/",
+   "type": "301",
+   "section": "Knowledge Hub",
+   "notes": "Template. Slash added."
+  },
+  {
+   "old": "/knowledge-hub/content-marketing-template",
+   "new": "/knowledge-hub/content-marketing-template/",
+   "type": "301",
+   "section": "Knowledge Hub",
+   "notes": "Template. Slash added."
+  },
+  {
+   "old": "/blog/manufacturing-data-compound-ai-transformation",
+   "new": "/blog/manufacturing-data-compound-ai-transformation/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/manufacturing-data-convert-ai-transformation",
+   "new": "/blog/manufacturing-data-convert-ai-transformation/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/manufacturing-data-capture-ai-transformation",
+   "new": "/blog/manufacturing-data-capture-ai-transformation/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/manufacturing-data-strategy-capture-convert-compound",
+   "new": "/blog/manufacturing-data-strategy-capture-convert-compound/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-defect-detection-quality-control-manufacturing-india",
+   "new": "/blog/ai-defect-detection-quality-control-manufacturing-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/manufacturing-knowledge-base-ai-india",
+   "new": "/blog/manufacturing-knowledge-base-ai-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/future-ai-factory-productivity-jcurve-india",
+   "new": "/blog/future-ai-factory-productivity-jcurve-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-enabled-manufacturing-erp-india",
+   "new": "/blog/ai-enabled-manufacturing-erp-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/manufacturing-ai-data-readiness-framework",
+   "new": "/blog/manufacturing-ai-data-readiness-framework/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-aluminium-die-casting-india",
+   "new": "/blog/ai-aluminium-die-casting-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-everywhere-mindset-manufacturing-problems",
+   "new": "/blog/ai-everywhere-mindset-manufacturing-problems/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-advantage-diagnostic-manufacturing",
+   "new": "/blog/ai-advantage-diagnostic-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/problems-ai-implementation-manufacturing",
+   "new": "/blog/problems-ai-implementation-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-lean-manufacturing-nine-wastes",
+   "new": "/blog/ai-lean-manufacturing-nine-wastes/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/content-engine-manufacturing-chatgpt-framework",
+   "new": "/blog/content-engine-manufacturing-chatgpt-framework/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/geo-aeo-manufacturing-ai-search",
+   "new": "/blog/geo-aeo-manufacturing-ai-search/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/machine-knowledge-layer-ai-manufacturing",
+   "new": "/blog/machine-knowledge-layer-ai-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-shop-floor-integration-manufacturing",
+   "new": "/blog/ai-shop-floor-integration-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/erp-ai-integration-manufacturing",
+   "new": "/blog/erp-ai-integration-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/how-to-measure-ai-success-manufacturing",
+   "new": "/blog/how-to-measure-ai-success-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-implementation-strategy-manufacturing",
+   "new": "/blog/ai-implementation-strategy-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/smart-factory-ai-services-manufacturing",
+   "new": "/blog/smart-factory-ai-services-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-implementation-roadmap-manufacturing-it-teams",
+   "new": "/blog/ai-implementation-roadmap-manufacturing-it-teams/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-predictive-maintenance-in-manufacturing-explained",
+   "new": "/blog/ai-predictive-maintenance-in-manufacturing-explained/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-for-manufacturing-companies-complete-guide",
+   "new": "/blog/ai-for-manufacturing-companies-complete-guide/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-use-cases-for-manufacturing-companies-shop-floor",
+   "new": "/blog/ai-use-cases-for-manufacturing-companies-shop-floor/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-readiness-for-manufacturing-companies-5-questions",
+   "new": "/blog/ai-readiness-for-manufacturing-companies-5-questions/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-use-cases-for-manufacturing-companies-revenue-side",
+   "new": "/blog/ai-use-cases-for-manufacturing-companies-revenue-side/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-for-manufacturing-companies-7-donts",
+   "new": "/blog/ai-for-manufacturing-companies-7-donts/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-consulting-for-manufacturing-horizontal-relationships",
+   "new": "/blog/ai-consulting-for-manufacturing-horizontal-relationships/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-consulting-cost-for-manufacturing-india",
+   "new": "/blog/ai-consulting-cost-for-manufacturing-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-consulting-for-mid-market-manufacturers-india",
+   "new": "/blog/ai-consulting-for-mid-market-manufacturers-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-consulting-services-for-manufacturing-what-they-deliver",
+   "new": "/blog/ai-consulting-services-for-manufacturing-what-they-deliver/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-consulting-services-for-manufacturing-firms-in-india",
+   "new": "/blog/ai-consulting-services-for-manufacturing-firms-in-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-jewellery-manufacturing-catalogue-order-management",
+   "new": "/blog/ai-jewellery-manufacturing-catalogue-order-management/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/stratai-anthropic-claude-partner-network-india-manufacturing",
+   "new": "/blog/stratai-anthropic-claude-partner-network-india-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-implementation-manufacturing-cxo-guide",
+   "new": "/blog/ai-implementation-manufacturing-cxo-guide/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/production-black-box-manufacturing-visibility",
+   "new": "/blog/production-black-box-manufacturing-visibility/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-agentic-systems-sap-erp-manufacturing-shop-floor",
+   "new": "/blog/ai-agentic-systems-sap-erp-manufacturing-shop-floor/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-vendor-selection-manufacturing-domain-expertise",
+   "new": "/blog/ai-vendor-selection-manufacturing-domain-expertise/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-in-manufacturing-why-most-cxos-invest-and-never-see-it-in-the-pl",
+   "new": "/blog/ai-in-manufacturing-why-most-cxos-invest-and-never-see-it-in-the-pl/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/zoho-crm-ai-india",
+   "new": "/blog/zoho-crm-ai-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/shopify-ai-automation-india",
+   "new": "/blog/shopify-ai-automation-india/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-in-manufacturing-production-planning-reimagined-with-ai",
+   "new": "/blog/ai-in-manufacturing-production-planning-reimagined-with-ai/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-in-manufacturing-oems-drive-ai-adoption-tier-suppliers",
+   "new": "/blog/ai-in-manufacturing-oems-drive-ai-adoption-tier-suppliers/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-consulting-services-culture-manufacturing",
+   "new": "/blog/ai-consulting-services-culture-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-consulting-services-decision-making-manufacturing",
+   "new": "/blog/ai-consulting-services-decision-making-manufacturing/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-transformation-energy-to-value-equation",
+   "new": "/blog/ai-transformation-energy-to-value-equation/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/symphony-furnishings-ai-transformation-case-study",
+   "new": "/blog/symphony-furnishings-ai-transformation-case-study/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  },
+  {
+   "old": "/blog/ai-transformation-manufacturing-champion-selection",
+   "new": "/blog/ai-transformation-manufacturing-champion-selection/",
+   "type": "301",
+   "section": "Blog",
+   "notes": "Slash added. URL otherwise unchanged."
+  }
+ ],
+ "newPages": [
+  [
+   "/solutions/quality-ai/",
+   "Quality AI (QAS)",
+   "Solutions",
+   "Move the QAS section from /advantage-systems into its own page.",
+   false
+  ],
+  [
+   "/solutions/throughput-ai/",
+   "Throughput AI (TAS)",
+   "Solutions",
+   "Move the TAS section into its own page.",
+   false
+  ],
+  [
+   "/solutions/delivery-ai/",
+   "Delivery AI (DAS)",
+   "Solutions",
+   "Move the DAS section into its own page.",
+   false
+  ],
+  [
+   "/solutions/revenue-ai/",
+   "Revenue AI (RAS)",
+   "Solutions",
+   "Move the RAS section into its own page.",
+   false
+  ],
+  [
+   "/solutions/procurement-ai/",
+   "Procurement AI (PAS)",
+   "Solutions",
+   "Move the PAS section into its own page.",
+   false
+  ],
+  [
+   "/industries/",
+   "Industries",
+   "Industries",
+   "Hub page linking to the five industry pages.",
+   false
+  ],
+  [
+   "/industries/textile-spinning/",
+   "Textile Spinning",
+   "Industries",
+   "Link the Precot work and relevant blog posts.",
+   false
+  ],
+  [
+   "/industries/garment-manufacturing/",
+   "Garment Manufacturing",
+   "Industries",
+   "Link the Tirupur buying-house case study.",
+   false
+  ],
+  [
+   "/industries/jewellery-manufacturing/",
+   "Jewellery Manufacturing",
+   "Industries",
+   "Link the jewellery case study.",
+   false
+  ],
+  [
+   "/industries/d2c-fmcg-manufacturing/",
+   "D2C & FMCG Manufacturing",
+   "Industries",
+   "Link the Lakshmi Krishna Naturals case study.",
+   false
+  ],
+  [
+   "/industries/medical-devices/",
+   "Medical Devices",
+   "Industries",
+   "Link the domain-first case study.",
+   false
+  ],
+  [
+   "/free-ai-audit/",
+   "Free AI Audit · Book Free AI Audit button",
+   "How We Work",
+   "Every “Book audit” button points here instead of /contact/.",
+   false
+  ],
+  [
+   "/blog/",
+   "Blog",
+   "Resources",
+   "Listing page for all /blog/ posts.",
+   false
+  ]
+ ]
+}

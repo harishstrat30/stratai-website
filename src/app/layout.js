@@ -3,7 +3,7 @@ import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { getSettings } from '@/lib/supabase'
-import { orgSchema, websiteSchema, serializeSchema } from '@/lib/schema'
+import { orgSchema, localBusinessSchema, websiteSchema, serializeSchema } from '@/lib/schema'
 
 export const revalidate = 60
 
@@ -105,6 +105,11 @@ export default async function RootLayout({ children }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeSchema(orgSchema()) }}
+        />
+        {/* Local business schema — sitewide (same name, address and phone as the footer) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeSchema(localBusinessSchema()) }}
         />
         {/* Website schema — sitewide */}
         <script

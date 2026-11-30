@@ -26,10 +26,12 @@ async function submitLead(fd) {
 }
 
 const SERVICES = [
+  'Free AI Audit',
   'AI Strategy Consulting',
-  'AI Systems Architecture',
-  'AI Technical Configuration',
-  'AI Implementation',
+  'Zoho CRM AI',
+  'Marketing Automation',
+  'E-commerce AI',
+  'Claude Implementation',
   'Identify Which AI Advantage System Fits My Business',
   'Other',
 ]
@@ -38,13 +40,16 @@ export default function ContactForm({ sourcePage = null }) {
   const [state, setState] = useState('idle')
   const [err, setErr]     = useState('')
   const formRef           = useRef()
-  const pathname          = usePathname()
+  // Addresses end with a closing slash; the lead-source labels below are matched and stored without it.
+  const pathname          = (usePathname() || '').replace(/\/+$/, '') || '/'
 
   // Auto-detect source from pathname if not explicitly provided
   const resolvedSource = sourcePage || (() => {
     if (!pathname || pathname === '/') return 'home'
     if (pathname.startsWith('/services')) return 'services'
-    if (pathname.startsWith('/advantage-systems')) return 'advantage-systems'
+    if (pathname.startsWith('/advantage-systems') || pathname.startsWith('/solutions')) return 'solutions'
+    if (pathname.startsWith('/industries')) return 'industries'
+    if (pathname.startsWith('/free-ai-audit')) return 'free-ai-audit'
     if (pathname.startsWith('/engagement-model')) return 'engagement-model'
     if (pathname.startsWith('/about')) return 'about'
     if (pathname.startsWith('/case-studies')) return `case-study${pathname.replace('/case-studies', '')}`

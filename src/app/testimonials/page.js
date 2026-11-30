@@ -1,3 +1,4 @@
+import { withSocial } from '@/lib/seo'
 import Link from 'next/link'
 import { getTestimonials, getFeaturedVideoTestimonial } from '@/lib/supabase'
 import { testimonialSchema, breadcrumbSchema, serializeSchema } from '@/lib/schema'
@@ -5,15 +6,14 @@ import TestimonialsPageGrid from '@/components/sections/TestimonialsPageGrid'
 
 export const revalidate = 60
 
-export const metadata = {
-  alternates: { canonical: 'https://stratai.io/testimonials' },
+export const metadata = withSocial({
   title: { absolute: 'Client Testimonials — Video, Audio & Written Reviews | StratAI™' },
   description: "Hear directly from StratAI's manufacturing clients — video testimonials, audio interviews with transcripts, and written reviews on the AI Advantage Systems that moved their P&L.",
   keywords: [
     'stratai testimonials', 'stratai client reviews', 'ai manufacturing case studies',
     'client video testimonials', 'manufacturing ai reviews',
   ],
-}
+}, '/testimonials/')
 
 const LIMIT = 12
 const TYPE_TABS = [
@@ -28,7 +28,7 @@ function buildHref({ type, page }) {
   if (type) params.set('type', type)
   if (page && page > 1) params.set('page', String(page))
   const qs = params.toString()
-  return qs ? `/testimonials?${qs}` : '/testimonials'
+  return qs ? `/testimonials/?${qs}` : '/testimonials/'
 }
 
 export default async function TestimonialsPage({ searchParams }) {
@@ -107,7 +107,7 @@ export default async function TestimonialsPage({ searchParams }) {
       ))}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeSchema(breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Testimonials', url: '/testimonials' }])) }}
+        dangerouslySetInnerHTML={{ __html: serializeSchema(breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Testimonials', url: '/testimonials/' }])) }}
       />
     </div>
   )

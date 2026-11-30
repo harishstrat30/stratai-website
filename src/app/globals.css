@@ -21,7 +21,10 @@
   /* Brand */
   --orange:  #FF5500;
   --orange2: #FF6A1F;
-  --orange-light: rgba(255,85,0,0.08);
+  --orange-light: #FFF3D6;      /* soft sand: the light panel tint (was light pink, orange at 8%) */
+  --pink-soft:    #FDE8E5;      /* the pink of the case study covers and the menu option tiles */
+  --pink-deep:    #FAD8D2;      /* hover shade of the pink */
+  --sand-soft:    #FFF9E8;      /* a lighter sand for callouts */
   --orange-border: rgba(255,85,0,0.2);
 
   /* Semantic */

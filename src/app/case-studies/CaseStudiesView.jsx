@@ -59,9 +59,18 @@ function Filters({ goal, setGoal, counts }) {
 function Featured() {
   return (
     <article className="cs-featured">
-      <div>
-        <img src={caseCover(FEATURED)} alt="" decoding="async" width="1280" height="720" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderBottom: '1px solid var(--border)' }} />
-        <div style={{ padding: '36px 44px 40px' }}>
+      <div className="cs-feat-media">
+        <img src={caseCover(FEATURED)} alt="" decoding="async" width="1280" height="720" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover' }} />
+        <div className="cs-feat-stats">
+          {FEATURED.metrics.map((m, i) => (
+            <div key={m.label} className="cs-feat-stat">
+              <div style={{ ...display, fontSize: 'clamp(26px,2.5vw,34px)', fontWeight: 600, lineHeight: 1.05, color: i === 0 ? 'var(--orange2)' : '#fff' }}>{m.value}</div>
+              <div style={{ fontSize: '12.5px', lineHeight: 1.4, color: 'rgba(255,255,255,0.68)', marginTop: '6px' }}>{m.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="cs-feat-body">
         <div style={{ ...mono, fontSize: '12.5px', fontWeight: 700, color: 'var(--orange)', marginBottom: '16px' }}>{FEATURED.eyebrow}</div>
         <h2 style={{ ...display, fontSize: 'clamp(26px,2.4vw,33px)', fontWeight: 600, lineHeight: 1.15, margin: '0 0 18px', color: 'var(--text)' }}>{FEATURED.title}</h2>
         <p style={{ fontSize: '17px', lineHeight: 1.65, color: 'var(--text2)', margin: '0 0 20px' }}>
@@ -71,15 +80,6 @@ function Featured() {
           {FEATURED.chips.map(c => <span key={c} style={{ padding: '6px 12px', borderRadius: '9999px', background: 'var(--bg4)', fontSize: '13px', fontWeight: 500, color: 'var(--text)' }}>{c}</span>)}
         </div>
         <Link href={FEATURED.href} style={orangeLink}>Read the full case study →</Link>
-        </div>
-      </div>
-      <div style={{ background: 'var(--bg-dark)', color: '#fff', padding: '44px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '28px' }}>
-        {FEATURED.metrics.map((m, i) => (
-          <div key={m.label}>
-            <div style={{ ...display, fontSize: '44px', fontWeight: 600, lineHeight: 1.05, color: i === 0 ? 'var(--orange2)' : '#fff' }}>{m.value}</div>
-            <div style={{ fontSize: '14px', color: 'rgba(255,255,255,0.65)', marginTop: '6px' }}>{m.label}</div>
-          </div>
-        ))}
       </div>
     </article>
   )
@@ -149,6 +149,7 @@ export default function CaseStudiesView({ items, quotes }) {
             <div className="cs-four">
               {WHAT_EVERY_ONE_SHOWS.map(w => (
                 <div key={w.title} style={{ padding: '18px 20px', border: '1px solid var(--orange-border)', borderRadius: '10px', background: 'var(--orange-light)' }}>
+                  <div style={{ ...mono, fontSize: '11px', fontWeight: 700, color: 'var(--orange)', marginBottom: '6px' }}>{w.n}</div>
                   <div style={{ fontWeight: 600, fontSize: '15px', color: 'var(--text)', marginBottom: '4px' }}>{w.title}</div>
                   <div style={{ fontSize: '14px', color: 'var(--text2)' }}>{w.text}</div>
                 </div>
@@ -162,7 +163,7 @@ export default function CaseStudiesView({ items, quotes }) {
         <div className="cs-wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '16px', flexWrap: 'wrap', marginBottom: '24px' }}>
             <h2 style={{ ...display, fontSize: '34px', fontWeight: 700, margin: 0, color: 'var(--text)' }}>Get results like these in your plant</h2>
-            <Link href="/advantage-systems" style={orangeLink}>All AI solutions →</Link>
+            <Link href="/solutions/" style={orangeLink}>All AI solutions →</Link>
           </div>
           <div className="cs-solutions">
             {SOLUTIONS.map(s => (
@@ -201,7 +202,7 @@ export default function CaseStudiesView({ items, quotes }) {
             <p style={{ fontSize: '17px', lineHeight: 1.7, color: 'rgba(255,255,255,0.72)', margin: '0 0 26px', maxWidth: '460px' }}>Book a free 30-minute plant diagnostic. We will show you which result is within reach for your plant, and what it would take.</p>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" style={{ padding: '12px 20px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.28)', color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '14px' }}>Chat on WhatsApp</a>
-              <Link href="/engagement-model" style={{ padding: '12px 20px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.28)', color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '14px' }}>See pricing</Link>
+              <Link href="/engagement-model/" style={{ padding: '12px 20px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.28)', color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '14px' }}>See pricing</Link>
             </div>
           </div>
           <DiagnosticForm />

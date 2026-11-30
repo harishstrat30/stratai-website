@@ -1,3 +1,4 @@
+import { withSocial } from '@/lib/seo'
 import { DEFAULT_OG_IMAGE } from '@/lib/og'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -14,26 +15,25 @@ const HOWTO_SCHEMA = {
   ],
 }
 
-export const metadata = {
-  title: { absolute: 'AI Implementation Roadmap & Engagement Model | StratAI™' },
+export const metadata = withSocial({
+  title: { absolute: 'How We Work: Our AI Engagement Model | StratAI™' },
   description: 'Learn how StratAI delivers your AI implementation roadmap — from a free half-day audit to long-term AI build and retainer. No experiments. Only outcomes in your P&L.',
   keywords: [
     'ai implementation roadmap', 'ai pilot program manufacturing', 'ai audit support',
     'ai implementation consulting', 'ai change management manufacturing',
     'free AI audit manufacturing', 'AI engagement model manufacturing',
   ],
-  alternates: { canonical: 'https://stratai.io/engagement-model' },
   openGraph: {
-    title: 'AI Implementation Roadmap & Engagement Model | StratAI™',
+    title: 'How We Work: Our AI Engagement Model | StratAI™',
     description: 'Learn how StratAI delivers your AI implementation roadmap — from a free half-day audit to long-term AI build and retainer. No experiments. Only outcomes in your P&L.',
-    url: 'https://stratai.io/engagement-model',
     images: [DEFAULT_OG_IMAGE],
   },
-}
+}, '/engagement-model/')
 
 const STEPS = [
   {
     num: '01',
+    anchor: 'free-audit',
     title: 'Step 1: Free AI Audit Support',
     paid: false,
     desc: 'We spend half a day with your leadership and operations teams. No fee. No commitment. Our free AI audit support identifies 3–5 high-value AI use cases specific to your business and shows you which ones will move your P&L.',
@@ -47,6 +47,7 @@ const STEPS = [
   },
   {
     num: '02',
+    anchor: 'deep-dive',
     title: 'Step 2: AI Implementation Consulting — Deep Dive',
     paid: true,
     desc: 'Paid engagement. Our AI implementation consulting goes deep into your business — processes, data, systems, people. We identify exactly where AI implementation will have measurable P&L impact. At month-end, we present findings and recommendations to management.',
@@ -60,6 +61,7 @@ const STEPS = [
   },
   {
     num: '03',
+    anchor: 'prioritisation',
     title: 'Management Prioritisation',
     paid: false,
     desc: 'Based on management\'s strategic priorities, we agree on which AI Advantage Systems to build first. This decision drives the retainer scope.',
@@ -73,6 +75,7 @@ const STEPS = [
   },
   {
     num: '04',
+    anchor: 'build-retainer',
     title: 'Step 3: Long-Term AI Build & Retainer',
     paid: true,
     desc: 'We move into long-term retainer. Design the system architecture, configure the technology, integrate with existing systems, and implement with your teams through structured AI change management for manufacturers.',
@@ -86,6 +89,7 @@ const STEPS = [
   },
   {
     num: '05',
+    anchor: 'measure-expand',
     title: 'AI Change Management for Manufacturers — Measure & Expand',
     paid: true,
     desc: 'We track P&L impact against agreed metrics. Typically visible at Month 4–6. We manage AI change management for manufacturers, iterate continuously, and expand to the next Advantage System as the first delivers results.',
@@ -107,9 +111,9 @@ export default function EngagementModelPage() {
       {/* Header */}
       <div style={{ borderBottom: '1px solid var(--border)', padding: 'clamp(44px,6vw,80px) clamp(16px,4vw,24px) clamp(32px,5vw,56px)', background: 'var(--bg2)' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '12px' }}>HOW WE ENGAGE</div>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '12px' }}>FROM FIRST CONVERSATION TO P&amp;L IMPACT</div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px,6vw,76px)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.0, color: 'var(--text)', marginBottom: '20px' }}>
-            YOUR AI IMPLEMENTATION ROADMAP.<br />FROM FIRST CONVERSATION TO P&amp;L IMPACT.
+            HOW WE WORK: OUR AI<br />ENGAGEMENT MODEL.
           </h1>
           <p style={{ color: 'var(--text2)', fontSize: '17px', maxWidth: '580px', lineHeight: '1.65', marginBottom: '8px' }}>
             Free half-day audit → 1-month deep dive → long-term AI build and retainer.
@@ -117,7 +121,7 @@ export default function EngagementModelPage() {
           <p style={{ color: 'var(--text)', fontSize: '17px', fontWeight: 600, maxWidth: '580px', lineHeight: '1.65', marginBottom: '32px' }}>
             No experiments. Only outcomes.
           </p>
-          <Link href="/contact" style={{ display: 'inline-flex', padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+          <Link href="/free-ai-audit/" style={{ display: 'inline-flex', padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
             → Book Your Free Half-Day Audit
           </Link>
         </div>
@@ -129,10 +133,10 @@ export default function EngagementModelPage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: 'var(--border)' }}>
           {STEPS.map((step, i) => (
-            <div key={step.num} style={{ background: i === 0 ? 'var(--bg)' : 'var(--bg2)', padding: '0' }}>
+            <div key={step.num} id={step.anchor} style={{ background: i === 0 ? 'var(--bg)' : 'var(--bg2)', padding: '0', scrollMarginTop: '90px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '100px 1fr', gap: 0 }} className="step-grid">
                 {/* Step number */}
-                <div style={{ background: i === 0 ? 'rgba(255,85,0,0.06)' : 'var(--bg3)', padding: 'clamp(20px,4vw,36px) clamp(12px,3vw,24px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', borderRight: '1px solid var(--border)' }}>
+                <div style={{ background: i === 0 ? 'var(--orange-light)' : 'var(--bg3)', padding: 'clamp(20px,4vw,36px) clamp(12px,3vw,24px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', borderRight: '1px solid var(--border)' }}>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '28px', fontWeight: 700, color: i === 0 ? 'var(--orange)' : 'var(--text3)', lineHeight: 1 }}>{step.num}</div>
                   {!step.paid && (
                     <div style={{ marginTop: '10px', fontFamily: 'var(--font-mono)', fontSize: '8px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--ok)', background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.2)', padding: '3px 7px', borderRadius: '9999px', textAlign: 'center' }}>FREE</div>
@@ -150,7 +154,7 @@ export default function EngagementModelPage() {
                       </div>
                     ))}
                   </div>
-                  <div style={{ background: i === 0 ? 'rgba(255,85,0,0.06)' : 'var(--bg3)', border: `1px solid ${i === 0 ? 'rgba(255,85,0,0.15)' : 'var(--border)'}`, padding: '12px 16px', borderRadius: 'var(--rs)' }}>
+                  <div style={{ background: i === 0 ? 'var(--orange-light)' : 'var(--bg3)', border: `1px solid ${i === 0 ? 'var(--orange-border)' : 'var(--border)'}`, padding: '12px 16px', borderRadius: 'var(--rs)' }}>
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: 700, color: i === 0 ? 'var(--orange)' : 'var(--text3)', letterSpacing: '0.08em' }}>OUTCOME: </span>
                     <span style={{ fontSize: '13px', color: 'var(--text2)' }}>{step.outcome}</span>
                   </div>
@@ -176,13 +180,13 @@ export default function EngagementModelPage() {
       <div style={{ background: 'var(--bg2)', borderTop: '1px solid var(--border)', padding: 'clamp(28px,4vw,48px) clamp(16px,4vw,24px)' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', gap: '24px', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-            <Link href="/advantage-systems#qas" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--text2)', textDecoration: 'none' }}>→ AI defect detection for manufacturers</Link>
-            <Link href="/advantage-systems#tas" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--text2)', textDecoration: 'none' }}>→ AI predictive maintenance</Link>
-            <Link href="/advantage-systems#pas" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--text2)', textDecoration: 'none' }}>→ AI supply chain services</Link>
-            <Link href="/services" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--text2)', textDecoration: 'none' }}>→ AI consulting services for manufacturing</Link>
+            <Link href="/solutions/quality-ai/" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--text2)', textDecoration: 'none' }}>→ AI defect detection for manufacturers</Link>
+            <Link href="/solutions/throughput-ai/" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--text2)', textDecoration: 'none' }}>→ AI predictive maintenance</Link>
+            <Link href="/solutions/procurement-ai/" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--text2)', textDecoration: 'none' }}>→ AI supply chain services</Link>
+            <Link href="/services/" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--text2)', textDecoration: 'none' }}>→ AI consulting services for manufacturing</Link>
             <Link href="/" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 600, color: 'var(--text2)', textDecoration: 'none' }}>← Back to Home</Link>
           </div>
-          <Link href="/contact" style={{ padding: '10px 24px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+          <Link href="/free-ai-audit/" style={{ padding: '10px 24px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none', whiteSpace: 'nowrap' }}>
             → Book Your Free Half-Day Audit
           </Link>
         </div>

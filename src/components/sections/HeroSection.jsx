@@ -68,7 +68,7 @@ export default function HeroSection() {
         {/* Badges row */}
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', marginBottom: '32px' }}>
           {/* Partner badge */}
-          <a href="/claude-partner" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 14px', borderRadius: '9999px', border: '1px solid rgba(255,85,0,0.55)', background: 'rgba(255,85,0,0.12)', textDecoration: 'none', cursor: 'pointer' }}>
+          <a href="/claude-partner/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 14px', borderRadius: '9999px', border: '1px solid rgba(255,85,0,0.55)', background: 'rgba(255,85,0,0.12)', textDecoration: 'none', cursor: 'pointer' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
               <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#FF5500" stroke="#FF5500" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -101,10 +101,10 @@ export default function HeroSection() {
         </p>
 
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '64px' }}>
-          <Link href="/contact" style={{ padding: '13px 30px', borderRadius: '9999px', background: 'var(--orange)', border: '1px solid var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+          <Link href="/contact/" style={{ padding: '13px 30px', borderRadius: '9999px', background: 'var(--orange)', border: '1px solid var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
             → Talk to Us
           </Link>
-          <Link href="/engagement-model" style={{ padding: '13px 30px', borderRadius: '9999px', background: 'transparent', border: '1px solid rgba(255,255,255,0.18)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.8)', textDecoration: 'none' }}>
+          <Link href="/engagement-model/" style={{ padding: '13px 30px', borderRadius: '9999px', background: 'transparent', border: '1px solid rgba(255,255,255,0.18)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.8)', textDecoration: 'none' }}>
             See Our Engagement Model →
           </Link>
         </div>
