@@ -13,8 +13,6 @@ export const REDIRECTS = {
   '/advantage-systems': '/solutions/',
   '/services/ai-transformation-strategy': '/services/ai-strategy-consulting/',
   '/services/crm-sales-intelligence': '/services/zoho-crm-ai/',
-  // The Symphony case study is a blog post; its /case-studies/ address (live since Nov 2026) leads to the post.
-  '/case-studies/symphony-furnishings-ai-transformation-case-study': '/blog/symphony-furnishings-ai-transformation-case-study/',
 }
 
 // Knowledge Hub filter addresses that now have their own page. The filter parameter is dropped, any others are kept.

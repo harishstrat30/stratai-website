@@ -10,11 +10,13 @@
 
 const BASE = (process.argv[2] || 'http://localhost:3000').replace(/\/+$/, '')
 const TIMEOUT = 120_000
+// For a protected Vercel preview: CHECK_COOKIE="_vercel_jwt=..." is sent with every request
+const COOKIE = process.env.CHECK_COOKIE || ''
 const SKIP_PAGES = new Set(['/home-old/', '/home-new/']) // temporary preview routes, deleted before launch
 
 async function get(path) {
   try {
-    const res = await fetch(BASE + path, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT) })
+    const res = await fetch(BASE + path, { redirect: 'manual', headers: COOKIE ? { cookie: COOKIE } : {}, signal: AbortSignal.timeout(TIMEOUT) })
     const body = res.status === 200 ? await res.text() : (await res.arrayBuffer(), '')
     return { status: res.status, location: res.headers.get('location'), body }
   } catch (e) {

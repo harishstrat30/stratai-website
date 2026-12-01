@@ -26,11 +26,6 @@ export const CARD_EYEBROW = {
   'ai-ecommerce-customer-intelligence-automation': 'Customer intelligence',
 }
 
-// Which KPI (index into the case study's kpis) to show on its card. Default is the first.
-export const CARD_KPI_INDEX = {
-  'ai-ecommerce-customer-intelligence-automation': 2,
-}
-
 // Long-form case studies that live as blog posts (category "Case Studies") instead of a case_studies row.
 // /case-studies/[slug] renders them in the case study design. Text below is taken from the post itself.
 export const POST_CASES = {
@@ -64,7 +59,7 @@ export const FEATURED = {
   title: 'How Symphony Furnishings cut quote time by 50% with AI',
   challenge: 'Only two people in the company could price a quote, so every quote waited on them.',
   built: 'A quoting system, then a 5,000-fabric AI database and an architect portal.',
-  chips: ['AI fabric database', '2-year engagement, 5 phases'],
+  chips: ['Measured results', 'AI fabric database', '2-year engagement, 5 phases'],
   metrics: [
     { value: '50%', label: 'Faster quotes' },
     { value: '2 sec', label: 'Stitching sheet, down from 1 to 1.5 hours' },
@@ -79,13 +74,16 @@ export const FIXED_STATS = [
 export const FIRST_RESULTS = { value: 'Month 4', label: 'First results reported' }
 
 export const HERO_COPY =
-  'See how Indian manufacturers and brands used AI with StratAI to cut manual work, speed up planning and grow revenue. Every case study shows the problem, what we built, how long it took and the measured result.'
+  'See how Indian manufacturers and brands used AI with StratAI to cut manual work, speed up planning and grow revenue. Every case study follows the same six parts, from the client\'s industry and the business problem to the AI we built, how we implemented it, the measured results and the business impact.'
 
+// The six parts of every case study page (the content for each lives in structure.js).
 export const WHAT_EVERY_ONE_SHOWS = [
-  { title: 'The challenge', text: "In the client's own business terms" },
-  { title: 'What we built', text: 'The system and how it connects' },
-  { title: 'The timeline', text: 'From kickoff to go-live' },
-  { title: 'The result', text: 'Measured against a baseline' },
+  { n: '01', title: 'Client industry', text: 'Who the client is and how the business runs' },
+  { n: '02', title: 'Existing business problem', text: 'What was slowing the business down, in numbers' },
+  { n: '03', title: 'AI solution implemented', text: 'The system we built and how it connects' },
+  { n: '04', title: 'Implementation process', text: 'From first discovery to go-live, step by step' },
+  { n: '05', title: 'Measured results', text: 'Actual figures against a baseline. Projections are always labelled' },
+  { n: '06', title: 'Business impact', text: 'What it means for capacity, cost and revenue' },
 ]
 
 export const SOLUTIONS = [
@@ -105,6 +103,10 @@ export const FAQS = [
     q: 'How long does it take to see results?',
     a: 'In the case studies above, first measured results were reported around Month 4, after a discovery phase. A full AI Advantage System is measured within 6 months of deployment.',
     link: { href: '/engagement-model/', text: 'See timelines by engagement model' },
+  },
+  {
+    q: 'Are the results on these pages real?',
+    a: 'Measured results are figures recorded during the engagement, shown against the baseline. Where a project is still in progress the page says so, and any figure the client has projected is labelled as the client\'s own estimate, never as a result.',
   },
   {
     q: 'Can we speak to a past client?',

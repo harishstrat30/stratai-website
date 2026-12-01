@@ -75,7 +75,7 @@ export const TOP_MENU = [
   { key: 'claude-zone', label: 'Claude Zone', href: '/claude-solutions/', menu: true, dot: true, match: ['/claude-solutions', '/claude-implementation', '/claude-training', '/claude-partner'] },
   { key: 'case-studies', label: 'Case Studies', href: '/case-studies/', match: ['/case-studies'] },
   { key: 'how-we-work', label: 'How We Work', href: '/engagement-model/', menu: true, match: ['/engagement-model', '/free-ai-audit'] },
-  { key: 'resources',   label: 'Resources',   href: '/knowledge-hub/',   menu: true, match: ['/knowledge-hub', '/blog', '/about-us', '/contact'] },
+  { key: 'resources',   label: 'Knowledge Hub', href: '/knowledge-hub/',   menu: true, match: ['/knowledge-hub', '/blog', '/about-us', '/contact'] },
 ]
 
 // Page addresses end with a closing slash (/blog/ai-post/), the `match` prefixes do not, so compare without it.

@@ -19,6 +19,8 @@ const BASE = ((process.argv[2] && !process.argv[2].startsWith('--') ? process.ar
 const sheet = JSON.parse(readFileSync(new URL('./redirect-sheet.json', import.meta.url), 'utf8'))
 
 const TIMEOUT = 120_000
+// For a protected Vercel preview: CHECK_COOKIE="_vercel_jwt=..." is sent with every request
+const COOKIE = process.env.CHECK_COOKIE || ''
 // A local dev server compiles each page on its first visit and can fail when several requests hit a route being compiled,
 // so on localhost the pages are requested one at a time.
 const PARALLEL = /^https?:\/\/(localhost|127\.0\.0\.1)/.test(BASE) ? 1 : 4
@@ -26,7 +28,7 @@ const PARALLEL = /^https?:\/\/(localhost|127\.0\.0\.1)/.test(BASE) ? 1 : 4
 async function hit(path) {
   const started = Date.now()
   try {
-    const res = await fetch(BASE + path, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT) })
+    const res = await fetch(BASE + path, { redirect: 'manual', headers: COOKIE ? { cookie: COOKIE } : {}, signal: AbortSignal.timeout(TIMEOUT) })
     await res.arrayBuffer().catch(() => {})
     return { status: res.status, location: res.headers.get('location'), ms: Date.now() - started }
   } catch (e) {
