@@ -26,8 +26,8 @@ export const POST = {
     bio: 'Palaniappan SN is a Business Strategy Consultant who has spent his career at the intersection of business strategy and operational reality, working across management levels from the boardroom to the shop floor to understand where organisations actually win and lose. His conviction is simple: AI should never be an experiment. It should be an advantage. That belief is the foundation of StratAI’s AI Advantage Systems methodology, built not from technology-first thinking but from the ground up, with the discipline to walk away from projects where the conditions for success don’t exist.',
   },
   about: {
-    text: 'StratAI builds AI Advantage Systems for mid-market manufacturing companies across India. Official Registered Claude Partner and Anthropic Partner. 12+ retainer clients across textile, jewellery, furnishings, commodity processing and component manufacturing.',
-    links: [{ label: 'stratai.io/contact', href: '/contact' }, { label: 'palani@stratai.io', href: 'mailto:palani@stratai.io' }],
+    text: 'StratAI builds AI Advantage Systems for mid-market manufacturing companies across India. Anthropic Claude Partner Network member. 12+ retainer clients across textile, jewellery, furnishings, commodity processing and component manufacturing.',
+    links: [{ label: 'stratai.io/contact', href: '/contact/' }, { label: 'palani@stratai.io', href: 'mailto:palani@stratai.io' }],
     phone: '+91 99402 25924',
     quote: '“If AI isn’t in your P&L, it isn’t real.”',
   },
@@ -39,7 +39,7 @@ export const POST = {
     'Programmes stall for two reasons: data that is not integrated, and a team that does not yet believe AI can cut downtime.',
     'Start with one machine, the one with the highest downtime. Measure downtime against a target, then extend to a department and the plant.',
   ],
-  sidebarCta: { h: 'What does an hour of downtime cost you?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book the audit', href: '/contact' },
+  sidebarCta: { h: 'What does an hour of downtime cost you?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book your free AI audit', href: '/free-ai-audit/' },
   related: [
     { slug: 'ai-defect-detection-quality-control-manufacturing-india', tag: 'Shop Floor & Operations', title: 'AI Defect Detection in Manufacturing: How Mid-Market Plants Cut Rejection Rates' },
     { slug: 'ai-use-cases-for-manufacturing-companies-shop-floor', tag: 'Shop Floor & Operations', title: 'AI Use Cases for Manufacturing Companies on the Shop Floor' },
@@ -155,7 +155,7 @@ export const BLOCKS = [
     { h: 'A textile ring frame', p: 'Vibration and motor current drift slightly together on a ring frame. Neither crosses an alarm limit. The AI compares the pattern with the machine manual and past service history, and tells the supervisor which component to inspect before the next shift, not after a stoppage.' },
     { h: 'A die casting press', p: 'Hydraulic and process parameters on a press move away from their normal band. The AI flags the pattern, links it to the likely wear point in the manual, and schedules the check into a planned stop instead of an unplanned one.' },
   ] },
-  { t: 'cta', h: 'How much does downtime cost you?', p: 'In a free half-day plant audit, we find your highest-downtime machine, show you the cost of an hour of lost output and identify the data you already hold. No fee, no commitment. At the end of it, you can say no. We confirm your audit date within one business day.', primary: { label: 'Book your free half-day plant audit', href: '/contact' }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true } },
+  { t: 'cta', h: 'How much does downtime cost you?', p: 'In a free half-day plant audit, we find your highest-downtime machine, show you the cost of an hour of lost output and identify the data you already hold. No fee, no commitment. At the end of it, you can say no. We confirm your audit date within one business day.', primary: { label: 'Book your free AI audit', href: '/free-ai-audit/' }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true } },
 
   { t: 'h2', id: 'implementation', toc: 'Implementation costs and requirements', text: 'What are the implementation costs and requirements for AI predictive maintenance?' },
   { t: 'answer', text: 'AI predictive maintenance needs four things: machine data, a knowledge base, a mobile interface for decisions, and a first point of contact who wants to use AI. Cost depends on the number of machines, whether sensors must be added, how easily the data can be accessed and how clean your records are.' },
@@ -173,7 +173,7 @@ export const BLOCKS = [
     { tag: 'From ₹1,50,000 + GST', h: 'AI Discovery', p: 'A one-month paid engagement to detail the problem and freeze the scope. Scope confirmed after conversation.' },
     { tag: 'Scoped', h: 'Monthly retainer', p: 'Fixed after Discovery, against a specific scope and KPIs, based on the complexity of the work and the resources it needs from our side.' },
   ] },
-  { t: 'p', text: 'This builds on the Throughput work in our [Throughput Advantage System](/advantage-systems#tas), which turns machine data into throughput that is protected, not just monitored. See our [AI predictive maintenance solutions](/advantage-systems) for the full set of AI Advantage Systems, and our [AI consulting services for manufacturing](/services) for how we deliver them.' },
+  { t: 'p', text: 'This builds on the Throughput work in our [Throughput Advantage System](/solutions/throughput-ai/), which turns machine data into throughput that is protected, not just monitored. See our [AI predictive maintenance solutions](/solutions/) for the full set of AI Advantage Systems, and our [AI consulting services for manufacturing](/services/) for how we deliver them.' },
 
   { t: 'h2', id: 'rollout', toc: 'A 4-step rollout plan', text: 'What does a 4-step rollout of AI predictive maintenance look like?' },
   { t: 'rollout', cols: 4, items: [
@@ -182,7 +182,7 @@ export const BLOCKS = [
     { tag: 'Step 3', h: 'Log everything', p: 'Record every decision, diagnosis, failure and corrective action. This is what moves the downtime number.' },
     { tag: 'Step 4', h: 'Extend', p: 'Measure current against target KPIs. Extend to a department, then to the entire plant.' },
   ] },
-  { t: 'p', text: 'The first point of contact matters as much as the first machine. A person who proactively wants to use AI builds the proof that wins over the rest of the plant. A person who is passive about it stalls the programme before it starts. For the full picture of how we run engagements, see our [AI implementation roadmap](/blog/ai-implementation-manufacturing-cxo-guide).' },
+  { t: 'p', text: 'The first point of contact matters as much as the first machine. A person who proactively wants to use AI builds the proof that wins over the rest of the plant. A person who is passive about it stalls the programme before it starts. For the full picture of how we run engagements, see our [AI implementation roadmap](/blog/ai-implementation-manufacturing-cxo-guide/).' },
 
   { t: 'h2', id: 'measure', toc: 'How to measure results', text: 'How do you measure the results of AI predictive maintenance?' },
   { t: 'answer', text: 'Measure results as measured downtime against target downtime, tracked in rupees. Set the baseline before the pilot starts.' },
@@ -200,7 +200,7 @@ export const BLOCKS = [
     { h: 'Month 6 onward', p: 'Impact shows in the P&L' },
   ] },
   { t: 'p', text: 'Anyone promising visible results in weeks is selling a demo, not a system.' },
-  { t: 'p', text: 'Predictive maintenance is one part of a larger system. The same closed-loop thinking applies on the quality side: see [how AI defect detection works in manufacturing](/blog/ai-defect-detection-quality-control-manufacturing-india), and the [AI use cases we have solved on the shop floor](/blog/ai-use-cases-for-manufacturing-companies-shop-floor).' },
+  { t: 'p', text: 'Predictive maintenance is one part of a larger system. The same closed-loop thinking applies on the quality side: see [how AI defect detection works in manufacturing](/blog/ai-defect-detection-quality-control-manufacturing-india/), and the [AI use cases we have solved on the shop floor](/blog/ai-use-cases-for-manufacturing-companies-shop-floor/).' },
 ]
 
 export const FAQ_HEADING = 'FAQs: AI predictive maintenance in manufacturing'

@@ -51,7 +51,7 @@ export default function AuthorBlock({ post, authorId, author: authorProp }) {
       {/* Label */}
       <div style={{
         fontFamily: 'var(--font-mono)',
-        fontSize: '9px',
+        fontSize: '12px',
         letterSpacing: '.2em',
         textTransform: 'uppercase',
         color: 'var(--text3)',
@@ -105,7 +105,7 @@ export default function AuthorBlock({ post, authorId, author: authorProp }) {
           {/* Name */}
           <div style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '19px', fontWeight: 700,
+            fontSize: '18px', fontWeight: 700,
             letterSpacing: '-.03em',
             color: 'var(--text)',
             lineHeight: 1.2,
@@ -122,11 +122,13 @@ export default function AuthorBlock({ post, authorId, author: authorProp }) {
               rel="noopener noreferrer"
               style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '10px',
+                fontSize: '12px',
                 color: '#0077b5',
                 textDecoration: 'none',
                 letterSpacing: '.04em',
                 display: 'inline-block',
+                maxWidth: '100%',
+                overflowWrap: 'anywhere',
                 marginBottom: '8px',
                 borderBottom: '1px solid rgba(0,119,181,.22)',
                 transition: 'border-color .15s',
@@ -142,7 +144,7 @@ export default function AuthorBlock({ post, authorId, author: authorProp }) {
           {credentials && (
             <div style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '10px',
+              fontSize: '12px',
               color: 'var(--text3)',
               letterSpacing: '.05em',
               marginBottom: '12px',

@@ -1,11 +1,15 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 
+// The server HTML (and crawlers) show the final number. The count-up only runs for stats that start below the fold,
+// so nothing visible flashes from 0.
 function CountUp({ target, suffix }) {
-  const [val, setVal] = useState(0)
+  const [val, setVal] = useState(target)
   const ref     = useRef()
   const started = useRef(false)
   useEffect(() => {
+    if (ref.current && ref.current.getBoundingClientRect().top < window.innerHeight) { started.current = true; return }
+    setVal(0)
     const obs = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || started.current) return
       started.current = true; obs.disconnect()
@@ -43,8 +47,8 @@ export default function StatsSection({ stats = [] }) {
             <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px,5vw,72px)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1, color: 'var(--text)', marginBottom: '12px' }}>
               <CountUp target={Number(s.value) || 0} suffix={s.suffix || ''} />
             </div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--orange)', marginBottom: '5px', lineHeight: 1.4 }}>{s.label}</div>
-            {s.sub && <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text3)', letterSpacing: '0.03em', lineHeight: 1.4 }}>{s.sub}</div>}
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--orange-ink)', marginBottom: '5px', lineHeight: 1.4 }}>{s.label}</div>
+            {s.sub && <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text3)', letterSpacing: '0.03em', lineHeight: 1.4 }}>{s.sub}</div>}
           </div>
         ))}
       </div>

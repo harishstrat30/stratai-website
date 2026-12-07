@@ -49,7 +49,7 @@ export default function YouTubeFacade({ url, title = 'Client testimonial video' 
 
   if (playing) {
     return (
-      <div style={{ ...frameStyle, position: 'relative', background: '#000', borderRadius: 'var(--r)', overflow: 'hidden' }}>
+      <div style={{ '--orange-ink': 'var(--orange)', '--text3': '#9A9B9D', ...frameStyle, position: 'relative', background: '#000', borderRadius: 'var(--r)', overflow: 'hidden' }}>
         <iframe
           src={embedSrc}
           title={title}

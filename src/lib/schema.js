@@ -3,6 +3,8 @@
 // Generates structured data for Google, Bing, and AI engines
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { canonicalUrl } from './seo'
+
 const BASE_URL = 'https://stratai.io'
 const ORG_NAME = 'StratAI'
 
@@ -44,7 +46,7 @@ export function websiteSchema() {
     publisher: { '@id': `${BASE_URL}/#organization` },
     potentialAction: {
       '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: `${BASE_URL}/knowledge-hub?q={search_term_string}` },
+      target: { '@type': 'EntryPoint', urlTemplate: `${BASE_URL}/knowledge-hub/?q={search_term_string}` },
       'query-input': 'required name=search_term_string',
     },
   }
@@ -72,7 +74,7 @@ export function blogPostSchema(post) {
     ? {
         '@type': 'Person',
         name: post.author_name,
-        ...(post.author_linkedin_url ? { url: post.author_linkedin_url } : { url: `${BASE_URL}/about` }),
+        ...(post.author_linkedin_url ? { url: post.author_linkedin_url } : { url: `${BASE_URL}/about-us/` }),
         ...(post.author_role ? { jobTitle: post.author_role } : {}),
         worksFor: { '@type': 'Organization', name: ORG_NAME, url: BASE_URL },
         ...(post.author_credentials ? {
@@ -99,10 +101,10 @@ export function blogPostSchema(post) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    '@id': `${BASE_URL}/blog/${post.slug}#article`,
+    '@id': `${BASE_URL}/blog/${post.slug}/#article`,
     headline: post.title,
     description: post.meta_description || post.excerpt || '',
-    url: post.canonical_url || `${BASE_URL}/blog/${post.slug}`,
+    url: canonicalUrl(post.canonical_url || `/blog/${post.slug}/`),
     datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at || post.published_at,
     author: authorSchema,
@@ -115,7 +117,7 @@ export function blogPostSchema(post) {
         height: 630,
       },
     } : {}),
-    mainEntityOfPage: { '@type': 'WebPage', '@id': post.canonical_url || `${BASE_URL}/blog/${post.slug}` },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl(post.canonical_url || `/blog/${post.slug}/`) },
     keywords: keywordsArr,
     ...(post.category_name ? { articleSection: post.category_name } : {}),
     ...(wordCount ? { wordCount } : {}),
@@ -130,17 +132,17 @@ export function caseStudySchema(cs) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    '@id': `${BASE_URL}/case-studies/${cs.slug}#article`,
+    '@id': `${BASE_URL}/case-studies/${cs.slug}/#article`,
     headline: cs.title,
     description: cs.meta_description || cs.challenge?.slice(0, 200) || '',
-    url: `${BASE_URL}/case-studies/${cs.slug}`,
+    url: `${BASE_URL}/case-studies/${cs.slug}/`,
     datePublished: cs.published_at || cs.created_at,
     dateModified: cs.updated_at || cs.published_at,
     publisher: { '@id': `${BASE_URL}/#organization` },
     author: { '@id': `${BASE_URL}/#organization` },
     about: cs.client ? { '@type': 'Organization', name: cs.client } : undefined,
     keywords: cs.tags?.join(', ') || '',
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/case-studies/${cs.slug}` },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/case-studies/${cs.slug}/` },
     inLanguage: 'en-IN',
   }
   if (cs.og_image_url) {
@@ -154,16 +156,55 @@ export function serviceSchema(svc) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    '@id': `${BASE_URL}/services/${svc.slug}#service`,
+    '@id': `${BASE_URL}/services/${svc.slug}/#service`,
     name: svc.title,
     description: svc.short_description || svc.meta_description || '',
-    url: `${BASE_URL}/services/${svc.slug}`,
+    url: `${BASE_URL}/services/${svc.slug}/`,
     provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: { '@type': 'Country', name: 'India' },
     serviceType: 'AI Consulting',
     image: svc.og_image_url
       ? { '@type': 'ImageObject', url: svc.og_image_url, width: 1200, height: 630 }
       : undefined,
+  }
+}
+
+// ── Service for a page that is not a database row (solutions, industries, new services) ──
+export function pageServiceSchema({ name, description, serviceType, path }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${BASE_URL}${path}#service`,
+    name,
+    description,
+    url: `${BASE_URL}${path}`,
+    serviceType,
+    provider: { '@id': `${BASE_URL}/#organization` },
+    areaServed: { '@type': 'Country', name: 'India' },
+  }
+}
+
+// ── Local business (same name, address and phone as the footer and contact page) ──
+export function localBusinessSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['LocalBusiness', 'ProfessionalService'],
+    '@id': `${BASE_URL}/#localbusiness`,
+    name: 'StratAI (Stratworks Consulting LLP)',
+    url: BASE_URL,
+    telephone: '+91 96009 71045',
+    email: 'harish@stratai.io',
+    image: `${BASE_URL}/stratai-logo-full.png`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Suite #P3A-025, Viya Workspace Phase 3, No. 4-5/2, Shri Maharishi Tech Park, Om Namasivaya Nagar, Thudiyalur Road, Saravanampatti',
+      addressLocality: 'Coimbatore',
+      addressRegion: 'Tamil Nadu',
+      postalCode: '641035',
+      addressCountry: 'IN',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 11.0786422, longitude: 76.9995455 },
+    parentOrganization: { '@id': `${BASE_URL}/#organization` },
   }
 }
 
@@ -188,7 +229,7 @@ export function faqSchema(faqs) {
 export function hubItemSchema(item) {
   const base = {
     '@context': 'https://schema.org',
-    url: `${BASE_URL}/knowledge-hub/${item.slug}`,
+    url: `${BASE_URL}/knowledge-hub/${item.slug}/`,
     name: item.title,
     description: item.excerpt || item.meta_description || '',
     publisher: { '@id': `${BASE_URL}/#organization` },

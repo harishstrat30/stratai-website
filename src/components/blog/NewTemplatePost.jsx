@@ -13,9 +13,9 @@ export default function NewTemplatePost({ model: m }) {
     blogPostSchema(m.schemaPost),
     breadcrumbSchema([
       { name: 'Home', url: '/' },
-      { name: 'Knowledge Hub', url: '/knowledge-hub' },
-      { name: crumbCategory, url: `/blog?category=${m.categorySlug}` },
-      { name: m.title, url: `/blog/${m.slug}` },
+      { name: 'Knowledge Hub', url: '/knowledge-hub/' },
+      { name: crumbCategory, url: `/blog/?category=${m.categorySlug}` },
+      { name: m.title, url: `/blog/${m.slug}/` },
     ]),
     faqSchema(m.schemaFaqs),
   ].filter(Boolean)
@@ -26,11 +26,12 @@ export default function NewTemplatePost({ model: m }) {
       {schemas.map((s, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(s) }} />)}
 
       <header className={'bt-hero' + (m.hero ? '' : ' bt-hero-flat')}>
-        <div className="bt-wrap">
+        <div className={'bt-wrap' + (m.hero ? ' bt-hero-grid' : '')}>
+          <div className="bt-hero-text">
           <nav className="bt-crumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> › <Link href="/knowledge-hub">Knowledge Hub</Link> › <Link href={`/blog?category=${m.categorySlug}`}>{crumbCategory}</Link>
+            <Link href="/">Home</Link> › <Link href="/knowledge-hub/">Knowledge Hub</Link> › <Link href={`/blog/?category=${m.categorySlug}`}>{crumbCategory}</Link>
           </nav>
-          <Link href={`/blog?category=${m.categorySlug}`} className="bt-badge">{crumbCategory}</Link>
+          <Link href={`/blog/?category=${m.categorySlug}`} className="bt-badge">{crumbCategory}</Link>
           <h1 className="bt-h1">{m.title}</h1>
           {m.intro && <p className="bt-intro">{m.intro}</p>}
           {m.author && (
@@ -44,6 +45,7 @@ export default function NewTemplatePost({ model: m }) {
               </div>
             </div>
           )}
+          </div>
           {m.hero && (
             <figure className="bt-heroimg">
               <img src={m.hero.src} alt={m.hero.alt} fetchPriority="high" decoding="async" />
@@ -63,6 +65,21 @@ export default function NewTemplatePost({ model: m }) {
         </aside>
 
         <article className="bt-main">
+          {/* Same "On this page" list and call-to-action as the sidebar, for screens where the sidebar is hidden */}
+          <div className="bt-mside">
+            {m.toc.length > 0 && (
+              <details className="bt-mtoc" open>
+                <summary>On this page <span>{m.toc.length} sections</span></summary>
+                <Toc items={m.toc} />
+              </details>
+            )}
+            <div className="bt-sidecta">
+              <b>{m.sidebarCta.h}</b>
+              <p>{m.sidebarCta.p}</p>
+              <Link href={m.sidebarCta.href} className="bt-btn bt-btn-primary">{m.sidebarCta.button}</Link>
+            </div>
+          </div>
+
           {m.takeaways.length > 0 && (
             <section className="bt-take" aria-labelledby="bt-take-h">
               <h2 id="bt-take-h">Key takeaways</h2>
@@ -134,10 +151,10 @@ export default function NewTemplatePost({ model: m }) {
       {m.related.length > 0 && (
         <section className="bt-more" aria-labelledby="bt-more-h">
           <div className="bt-wrap">
-            <div className="bt-more-head"><h2 id="bt-more-h">Keep reading</h2><Link href="/knowledge-hub">All guides →</Link></div>
+            <div className="bt-more-head"><h2 id="bt-more-h">Keep reading</h2><Link href="/knowledge-hub/">All guides →</Link></div>
             <div className="bt-more-grid">
               {m.related.map(r => (
-                <Link key={r.slug} href={`/blog/${r.slug}`} className="bt-more-card"><span>{r.tag}</span><b>{r.title}</b><i>Read →</i></Link>
+                <Link key={r.slug} href={`/blog/${r.slug}/`} className="bt-more-card"><span>{r.tag}</span><b>{r.title}</b><i>Read →</i></Link>
               ))}
             </div>
           </div>

@@ -7,5 +7,5 @@ export async function generateStaticParams() {
 }
 
 export default function ClaudeSolutionSlug() {
-  redirect('/claude-solutions')
+  redirect('/claude-solutions/')
 }

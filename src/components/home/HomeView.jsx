@@ -1,7 +1,9 @@
 import { Fragment } from 'react'
 import Link from 'next/link'
 import AuditForm from './AuditForm'
+import { logoFor } from '@/app/case-studies/clientLogos'
 import SystemPanel from './Panels'
+import MapPin from '../ui/MapPin'
 import { HOME_CSS } from './homeStyles'
 import {
   HERO, CLIENTS, PAINS, SYSTEMS, HOW, CASES, ABOUT, TEAM, TRUST, LOCATION, HUB, FAQ, RESOURCES, FINAL,
@@ -38,9 +40,11 @@ function statValue(s) {
 function Hero() {
   return (
     <section className="hm-dark" aria-labelledby="hm-h1">
+      {/* The site header has its own partner/phone strip on wide screens, so this one only shows on phones and tablets */}
+      <style dangerouslySetInnerHTML={{ __html: '@media (min-width:1081px){.hm-strip{display:none}}' }} />
       <div className="hm-strip">
         <div className="hm-wrap">
-          <span>Official Anthropic Claude Partner Network member · <Link href="/claude-partner" className="hm-peach">Why we build on Claude →</Link></span>
+          <span>Anthropic Claude Partner Network member · <Link href="/claude-partner/" className="hm-peach">Why we build on Claude →</Link></span>
           <span>Coimbatore, India · <a href={PHONE_TEL}>{PHONE_DISPLAY}</a></span>
         </div>
       </div>
@@ -52,7 +56,7 @@ function Hero() {
             <p className="hm-hero-body">{HERO.body}</p>
             <div className="hm-btn-row">
               <a href="#audit" className="hm-btn hm-btn-primary">{HERO.primary}</a>
-              <Link href="/case-studies" className="hm-btn hm-btn-ghost">{HERO.secondary}</Link>
+              <Link href="/case-studies/" className="hm-btn hm-btn-ghost">{HERO.secondary}</Link>
             </div>
             <p className="hm-micro">{HERO.micro}</p>
             <div className="hm-quote"><p>{HERO.quote}</p><span>{HERO.quoteBy}</span></div>
@@ -123,19 +127,19 @@ function Systems() {
                 <h3>{s.h}</h3>
                 <p>{s.p}</p>
                 <p className="hm-moves">{s.moves}</p>
-                <Link href="/advantage-systems" className="hm-link">Explore →</Link>
+                <Link href="/solutions/" className="hm-link">Explore →</Link>
               </div>
             </article>
           ))}
           <div className="hm-stack">
-            <div className="hm-eyebrow" style={{ fontSize: '11px', marginBottom: '14px' }}>{SYSTEMS.stack.eyebrow}</div>
+            <div className="hm-eyebrow" style={{ fontSize: '12px', marginBottom: '14px' }}>{SYSTEMS.stack.eyebrow}</div>
             <h3>{SYSTEMS.stack.h}</h3>
             <div className="hm-chips">{SYSTEMS.stack.chips.map(c => <span className="hm-chip" key={c}>{c}</span>)}</div>
             <small>{SYSTEMS.stack.note}</small>
           </div>
         </div>
         <p className="hm-d2c">{SYSTEMS.d2c} {SYSTEMS.d2cLinks.map((l, i) => (
-          <span key={l}>{i > 0 && ' · '}<Link href="/services">{l}</Link></span>
+          <span key={l}>{i > 0 && ' · '}<Link href="/services/">{l}</Link></span>
         ))}</p>
         <div className="hm-banner hm-banner-dark">
           <div><h3>{SYSTEMS.banner.h}</h3><p>{SYSTEMS.banner.p}</p></div>
@@ -157,7 +161,7 @@ function How() {
           <p className="hm-eyebrow">{HOW.eyebrow}</p>
           <h2 className="hm-h2" id="hm-how">{HOW.h2}</h2>
           <p className="hm-lead" style={{ marginBottom: '18px' }}>{HOW.p}</p>
-          <Link href="/engagement-model" className="hm-link">{HOW.link}</Link>
+          <Link href="/engagement-model/" className="hm-link">{HOW.link}</Link>
         </div>
         <ol className="hm-steps" style={{ listStyle: 'none' }}>
           {HOW.steps.map((s, i) => (
@@ -176,7 +180,7 @@ function Cases() {
       <div className="hm-wrap">
         <div className="hm-head">
           <div><p className="hm-eyebrow">{CASES.eyebrow}</p><h2 className="hm-h2" id="hm-cases">{CASES.h2}</h2></div>
-          <Link href="/case-studies" className="hm-link" style={{ whiteSpace: 'nowrap' }}>{CASES.all}</Link>
+          <Link href="/case-studies/" className="hm-link" style={{ whiteSpace: 'nowrap' }}>{CASES.all}</Link>
         </div>
         <div className="hm-cases">
           <article className="hm-case hm-case-lead">
@@ -188,7 +192,7 @@ function Cases() {
               <p>{L.p}</p>
               <blockquote>{L.quote}</blockquote>
               <span>{L.by}</span>
-              <Link href={`/case-studies/${L.slug}`} className="hm-link">{L.link}</Link>
+              <Link href={`/case-studies/${L.slug}/`} className="hm-link">{L.link}</Link>
             </div>
           </article>
           {CASES.items.map(c => (
@@ -198,7 +202,7 @@ function Cases() {
                 <div className="hm-cmeta">{c.meta}</div>
                 <h3>{c.h}</h3>
                 <p>{c.p}</p>
-                <Link href={`/case-studies/${c.slug}`} className="hm-link">{c.link}</Link>
+                <Link href={`/case-studies/${c.slug}/`} className="hm-link">{c.link}</Link>
               </div>
             </article>
           ))}
@@ -207,7 +211,7 @@ function Cases() {
           <div><h3>{CASES.banner.h}</h3><p>{CASES.banner.p}</p></div>
           <div className="hm-btn-row">
             <a href="#audit" className="hm-btn hm-btn-dark">{CASES.banner.primary}</a>
-            <Link href="/contact" className="hm-btn hm-btn-light">{CASES.banner.secondary}</Link>
+            <Link href="/contact/" className="hm-btn hm-btn-light">{CASES.banner.secondary}</Link>
           </div>
         </div>
       </div>
@@ -227,7 +231,7 @@ function About() {
           <div className="hm-links">{ABOUT.links.map(([t, h]) => <Link key={t} href={h} className="hm-link">{t}</Link>)}</div>
         </div>
         <div>
-          <div className="hm-mission"><div className="hm-eyebrow" style={{ fontSize: '11px', color: 'var(--hm-peach, #FF9A66)' }}>{ABOUT.mission.eyebrow}</div><p>{ABOUT.mission.t}</p></div>
+          <div className="hm-mission"><div className="hm-eyebrow" style={{ fontSize: '12px', color: 'var(--hm-peach, #FF8A3D)' }}>{ABOUT.mission.eyebrow}</div><p>{ABOUT.mission.t}</p></div>
           <div className="hm-glance">
             <h3>{ABOUT.glance.h}</h3>
             <dl>{ABOUT.glance.rows.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
@@ -258,7 +262,7 @@ function Team({ team }) {
             <h2 className="hm-h2" id="hm-team">{TEAM.h2}</h2>
             <p className="hm-lead" style={{ marginTop: '14px' }}>{TEAM.sub}</p>
           </div>
-          <Link href="/about" className="hm-link" style={{ whiteSpace: 'nowrap' }}>{TEAM.link}</Link>
+          <Link href="/about-us/" className="hm-link" style={{ whiteSpace: 'nowrap' }}>{TEAM.link}</Link>
         </div>
         <div className="hm-team">
           {team.map(m => {
@@ -303,17 +307,17 @@ function Trust({ reviews }) {
             <div className="hm-signers">{TRUST.signers.map(s => <div key={s}>{s}<small>Co-Founder</small></div>)}</div>
           </div>
           <div>
-            <div className="hm-eyebrow" style={{ fontSize: '11px' }}>{TRUST.reviewsEyebrow}</div>
+            <div className="hm-eyebrow" style={{ fontSize: '12px' }}>{TRUST.reviewsEyebrow}</div>
             <div className="hm-reviews">
               {reviews.map(r => (
                 <figure className="hm-review" key={r.id} style={{ margin: 0 }}>
                   <div className="hm-stars" aria-label={`${r.rating || 5} out of 5`}>{'★'.repeat(Math.max(1, Math.min(5, Math.round(r.rating || 5))))}</div>
                   <blockquote>“{(r.quote || '').replace(/\s*\n\s*/g, ' ')}”</blockquote>
-                  <figcaption className="hm-who"><i>{initials(r.client_name)}</i><span><b>{r.client_name}</b>{[r.role, r.company].filter(Boolean).join(', ')}</span></figcaption>
+                  <figcaption className="hm-who">{logoFor(r.company) ? <em className="hm-who-logo"><img src={logoFor(r.company).src} alt={logoFor(r.company).alt} width={logoFor(r.company).w} height={logoFor(r.company).h} loading="lazy" decoding="async" /></em> : <i>{initials(r.client_name)}</i>}<span><b>{r.client_name}</b>{[r.role, r.company].filter(Boolean).join(', ')}</span></figcaption>
                 </figure>
               ))}
             </div>
-            <Link href="/testimonials" className="hm-link" style={{ display: 'inline-block', marginTop: '16px' }}>{TRUST.reviewsLink}</Link>
+            <Link href="/testimonials/" className="hm-link" style={{ display: 'inline-block', marginTop: '16px' }}>{TRUST.reviewsLink}</Link>
           </div>
         </div>
         <div className="hm-verify">
@@ -344,13 +348,14 @@ function Location() {
             <p className="hm-lead" style={{ marginBottom: '22px', fontSize: '16px' }}>{LOCATION.p}</p>
             <address className="hm-addr" style={{ fontStyle: 'normal' }}>
               <b>{LOCATION.org}</b><br />
-              {ADDRESS_LINES[0]}<br />{ADDRESS_LINES[1]}<br />
+              {ADDRESS_LINES.map(line => <span key={line}>{line}<br /></span>)}
               <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </address>
-            <Link href="/services" className="hm-link">{LOCATION.link}</Link>
+            <Link href="/services/" className="hm-link">{LOCATION.link}</Link>
           </div>
           <div className="hm-map">
             <iframe src={MAP_SRC} title="StratAI office on Google Maps" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+            <MapPin />
           </div>
         </div>
       </div>
@@ -364,11 +369,11 @@ function Hub({ posts }) {
     <section className="hm-sec hm-wrap" id="insights" aria-labelledby="hm-hub">
       <div className="hm-head">
         <div><p className="hm-eyebrow">{HUB.eyebrow}</p><h2 className="hm-h2" id="hm-hub">{HUB.h2}</h2></div>
-        <Link href="/knowledge-hub" className="hm-link" style={{ whiteSpace: 'nowrap' }}>{HUB.all}</Link>
+        <Link href="/knowledge-hub/" className="hm-link" style={{ whiteSpace: 'nowrap' }}>{HUB.all}</Link>
       </div>
       <div className="hm-hub">
         {posts.map(p => (
-          <Link href={`/blog/${p.slug}`} className="hm-post" key={p.id}>
+          <Link href={`/blog/${p.slug}/`} className="hm-post" key={p.id}>
             <span className="hm-ptag">{p.category_name}</span>
             <h3>{p.title}</h3>
             <p>{clip(p.excerpt)}</p>
@@ -398,7 +403,7 @@ function Faq() {
 function Resources() {
   return (
     <section className="hm-sec-tight hm-wrap" aria-labelledby="hm-res">
-      <h2 className="hm-h2" id="hm-res" style={{ fontSize: 'clamp(24px,2.6vw,32px)', marginBottom: 0 }}>{RESOURCES.h2}</h2>
+      <h2 className="hm-h2" id="hm-res" style={{ fontSize: 'var(--fs-h2)', marginBottom: 0 }}>{RESOURCES.h2}</h2>
       <div className="hm-res">
         {RESOURCES.items.map(r => (
           <Link href={r.href} className="hm-resc" key={r.h}><span className="hm-ptag">{r.tag}</span><h3>{r.h}</h3><p>{r.p}</p></Link>

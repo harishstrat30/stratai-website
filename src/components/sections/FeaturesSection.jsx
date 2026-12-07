@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { servicePublicSlug } from '@/lib/serviceSlugs'
 
 const FEATURES = [
   {
@@ -99,8 +100,8 @@ export default function FeaturesSection({ services = [] }) {
       {/* ── Section heading (outside the sticky grid) ── */}
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '80px 24px 48px' }}>
         <div style={{
-          fontFamily: 'var(--font-mono)', fontSize: '11px',
-          color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '12px',
+          fontFamily: 'var(--font-mono)', fontSize: '12px',
+          color: 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '12px',
         }}>
           WHAT WE BUILD
         </div>
@@ -153,7 +154,7 @@ export default function FeaturesSection({ services = [] }) {
                     gap: '10px',
                     width: '100%',
                     padding: '10px 12px',
-                    borderRadius: '6px',
+                    borderRadius: 'var(--r-sm)',
                     border: 'none',
                     cursor: 'pointer',
                     textAlign: 'left',
@@ -186,7 +187,7 @@ export default function FeaturesSection({ services = [] }) {
                   </span>
                   <span style={{
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '11px', fontWeight: 600,
+                    fontSize: '12px', fontWeight: 600,
                     letterSpacing: '0.04em', lineHeight: 1.4,
                     whiteSpace: 'pre-wrap',
                   }}>
@@ -216,8 +217,8 @@ export default function FeaturesSection({ services = [] }) {
             >
               <div style={{ width: '100%' }}>
                 <div style={{
-                  fontFamily: 'var(--font-mono)', fontSize: '10px',
-                  color: 'var(--orange)', letterSpacing: '0.12em', marginBottom: '16px',
+                  fontFamily: 'var(--font-mono)', fontSize: '12px',
+                  color: 'var(--orange-ink)', letterSpacing: '0.12em', marginBottom: '16px',
                 }}>
                   {f.num} / 0{features.length}
                 </div>
@@ -239,8 +240,8 @@ export default function FeaturesSection({ services = [] }) {
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '28px' }}>
                     {f.tags.map(tag => (
                       <span key={tag} style={{
-                        fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: 600,
-                        letterSpacing: '0.08em', padding: '4px 12px', borderRadius: '9999px',
+                        fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600,
+                        letterSpacing: '0.08em', padding: '4px 12px', borderRadius: 'var(--r-pill)',
                         border: '1px solid var(--border2)', color: 'var(--text3)',
                         background: 'var(--bg2)',
                       }}>
@@ -250,10 +251,10 @@ export default function FeaturesSection({ services = [] }) {
                   </div>
                 )}
                 <Link
-                  href={`/services/${f.slug}`}
+                  href={`/services/${servicePublicSlug(f.slug)}/`}
                   style={{
                     fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600,
-                    letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none',
+                    letterSpacing: '0.08em', color: 'var(--orange-ink)', textDecoration: 'none',
                     borderBottom: '1px solid var(--orange-border)', paddingBottom: '2px',
                   }}
                 >
@@ -278,23 +279,23 @@ export default function FeaturesSection({ services = [] }) {
           <div style={{ width: '100%' }}>
             {/* macOS window chrome */}
             <div style={{
-              background: '#0F0F0E',
-              border: '1px solid #2a2a28',
-              borderRadius: '10px',
+              background: 'var(--bg-dark)',
+              border: '1px solid #262626',
+              borderRadius: 'var(--r-btn)',
               overflow: 'hidden',
             }}>
               {/* Title bar */}
               <div style={{
                 display: 'flex', alignItems: 'center', gap: '8px',
                 padding: '12px 16px',
-                borderBottom: '1px solid #2a2a28',
-                background: '#1a1a18',
+                borderBottom: '1px solid #262626',
+                background: '#161616',
               }}>
                 {['#FF5F57', '#FEBC2E', '#28C840'].map((c, j) => (
                   <span key={j} style={{ width: '10px', height: '10px', borderRadius: '50%', background: c }} />
                 ))}
                 <span style={{
-                  fontFamily: 'var(--font-mono)', fontSize: '11px',
+                  fontFamily: 'var(--font-mono)', fontSize: '12px',
                   color: '#666', marginLeft: '8px',
                   transition: 'all 0.3s ease',
                 }}>
@@ -306,7 +307,7 @@ export default function FeaturesSection({ services = [] }) {
                 key={active}
                 style={{
                   padding: '24px 20px',
-                  fontFamily: 'var(--font-mono)', fontSize: '12.5px',
+                  fontFamily: 'var(--font-mono)', fontSize: '13px',
                   color: '#B9B9B9', lineHeight: '1.75', margin: 0,
                   overflow: 'auto',
                   maxHeight: 'calc(100vh - 180px)',

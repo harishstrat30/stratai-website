@@ -7,14 +7,14 @@ export const PHONE_TEL = 'tel:+919600971045'
 export const EMAIL = 'harish@stratai.io'
 export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
 export const LINKEDIN = 'https://www.linkedin.com/company/strataiio'
-export const ADDRESS_LINES = ['Code Base, SMM Apartments, NRI Gardens, Saravanampatti, Coimbatore', '641035']
-export const MAP_SRC = 'https://www.google.com/maps?q=' + encodeURIComponent('Code Base, SMM Apartments, NRI Gardens, Saravanampatti, Coimbatore 641035') + '&output=embed'
+export const ADDRESS_LINES = ['Suite #P3A-025, Viya Workspace Phase 3,', 'No. 4-5/2, Shri Maharishi Tech Park,', 'Om Namasivaya Nagar, Thudiyalur Road,', 'Saravanampatti, Coimbatore 641035.']
+export const MAP_SRC = 'https://www.google.com/maps?q=11.0786422,76.9995455(Viya%20Workspace%20Phase%203)&z=17&output=embed'
 
 export const HERO = {
   eyebrow: 'For manufacturers with ₹50–1,000 Cr revenue · Coimbatore-born',
   h1: 'AI for Manufacturing Companies in India — Built to Show Up in Your P&L',
   body: 'You already know where the money leaks. The lot your buyer rejected. The machine that stopped on a Saturday night. The order that left two days late. We help you plug those leaks with AI, on your own shop floor, and we measure it in rupees.',
-  primary: 'Book a free half-day AI audit',
+  primary: 'Book your free AI audit',
   secondary: 'See what we’ve built',
   micro: 'No fee · No commitment · Leave with 3–5 AI use cases ranked by rupee impact',
   quote: '“If AI isn’t in your P&L, it isn’t real.”',
@@ -32,7 +32,7 @@ export const FORM = {
     'Slow quotes and lost enquiries',
     'Not sure yet',
   ],
-  button: 'Book my free audit',
+  button: 'Book my free AI audit',
   trust: ['NDA before we see any data', 'Your data stays on your servers', 'No sales deck, no pressure'],
 }
 
@@ -84,7 +84,7 @@ export const SYSTEMS = {
   d2cLinks: ['AI agents', 'Marketing automation', 'CRM and sales intelligence', 'E-commerce AI'],
   banner: {
     h: 'Not sure which one is costing you the most?',
-    p: 'Tell us your biggest loss in one line. We’ll reply with the one system that pays back fastest in your plant. Free, and usually within a day.',
+    p: 'Tell us your biggest loss in one line. We’ll reply with the one system that pays back fastest in your plant. Free, and we reply within one working day.',
     primary: 'Get my free recommendation',
     secondary: 'WhatsApp us',
   },
@@ -126,7 +126,7 @@ export const CASES = {
   banner: {
     h: 'Want a story like this for your plant?',
     p: 'An illustrative ₹150 Cr plant gains about ₹1.5 Cr a year from fewer rejects, less downtime and leaner inventory. Let’s work out your number.',
-    primary: 'Book my free audit',
+    primary: 'Book my free AI audit',
     secondary: 'Estimate my ROI',
   },
 }
@@ -139,8 +139,8 @@ export const ABOUT = {
     'Good companies were spending real money on AI, a camera here, a dashboard there, and six months later the rejection rate hadn’t moved. The technology wasn’t the problem. Nobody had started with the plant.',
     'So we built StratAI the other way round. We learn your shop floor first. We agree a rupee target with you. And we stay until it shows up in your monthly P&L. If AI isn’t the answer to your problem, we’ll say so.',
   ],
-  sign: 'Palaniappan SN and Harish, Co-Founders',
-  links: [['Read our full story →', '/about'], ['Meet the team →', '/about']],
+  sign: 'Palaniappan SN and Harish Kumaar Anandaraj, Co-Founders',
+  links: [['Read our full story →', '/about-us/'], ['Meet the team →', '/about-us/']],
   mission: { eyebrow: 'Our mission', t: 'Help every mid-market manufacturer in India compete with AI that pays for itself.' },
   glance: {
     h: 'StratAI at a glance',
@@ -188,13 +188,13 @@ export const TRUST = {
     { h: '03 · A co-founder, every time', p: 'A co-founder joins every audit and stays on your project. You’re never handed to a junior team.', icon: 'person' },
     { h: '04 · The honest answer', p: 'If AI isn’t the right fix, we’ll tell you, even if it means no project for us.', icon: 'check' },
   ],
-  signers: ['Palaniappan SN', 'Harish'],
+  signers: ['Palaniappan SN', 'Harish Kumaar Anandaraj'],
   reviewsEyebrow: 'In our clients’ words',
   reviewsOrder: ['Arun', 'Bharath', 'Balavishnu Ranganathan'],
   reviewsLink: 'Read all client reviews →',
   verifyH: 'Don’t take our word for it. Check us out yourself:',
   verify: [
-    { h: 'Claude Partner Network', p: 'Member since June 2026', icon: 'spark', href: '/claude-partner' },
+    { h: 'Claude Partner Network', p: 'Member since June 2026', icon: 'spark', href: '/claude-partner/' },
     { h: 'LinkedIn', p: 'Team and client updates', icon: 'in', href: LINKEDIN },
     { h: 'Registered LLP', p: 'Stratworks Consulting LLP', icon: 'building' },
   ],
@@ -230,9 +230,9 @@ export const FAQ = {
 export const RESOURCES = {
   h2: 'Not ready to talk yet? Start here.',
   items: [
-    { tag: '2-minute check', h: 'AI Readiness Check for Manufacturers', p: '10 questions, an instant score and the system to start with.', href: '/contact' },
-    { tag: '60-second estimate', h: 'Manufacturing AI ROI Calculator', p: 'See what fewer rejects and less downtime could be worth to you.', href: '/contact' },
-    { tag: 'Free PDF', h: '90-Day Manufacturing AI Roadmap', p: 'Phase plan, data checklist and KPI baseline template.', href: '/contact' },
+    { tag: '2-minute check', h: 'AI Readiness Check for Manufacturers', p: '10 questions, an instant score and the system to start with.', href: '/contact/' },
+    { tag: '60-second estimate', h: 'Manufacturing AI ROI Calculator', p: 'See what fewer rejects and less downtime could be worth to you.', href: '/contact/' },
+    { tag: 'Free PDF', h: '90-Day Manufacturing AI Roadmap', p: 'Phase plan, data checklist and KPI baseline template.', href: '/contact/' },
   ],
 }
 
@@ -240,6 +240,6 @@ export const FINAL = {
   h2: 'Give us half a day. We’ll show you where your plant is losing money.',
   p: 'One co-founder, your plant, your numbers. You leave with an AI opportunity scorecard, the payback on your top use case and a 90-day plan you can run with or without us.',
   micro: 'NDA on day one · A co-founder replies within one working day',
-  primary: 'Book my free half-day audit',
+  primary: 'Book my free AI audit',
   secondary: 'WhatsApp Harish now',
 }

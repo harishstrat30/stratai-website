@@ -4,8 +4,8 @@ import path from 'node:path'
 
 export const dynamic = 'force-static'
 
-const ORANGE = '#F98903'
-const INK = '#14130F'
+const ORANGE = '#FD6907'
+const INK = '#000000'
 
 export async function GET() {
   const dir = path.join(process.cwd(), 'src/app/og/fonts')
@@ -18,10 +18,10 @@ export async function GET() {
 
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#FBF9F5' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: '#FEFEFE' }}>
         <div style={{ width: '22px', height: '100%', background: ORANGE }} />
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '70px 84px 64px' }}>
-          <img src={logoSrc} width={400} height={102} style={{ marginLeft: '-14px' }} />
+          <img src={logoSrc} width={400} height={76} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '34px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', fontFamily: 'Chakra Petch', fontSize: '62px', lineHeight: 1.08, letterSpacing: '0.5px', color: INK }}>
               <span>WE HELP MANUFACTURING</span>

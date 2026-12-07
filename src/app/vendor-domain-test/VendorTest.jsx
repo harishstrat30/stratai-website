@@ -15,20 +15,20 @@ const MAX_VENDORS = 3
 const NL = LAYERS.length
 
 const VT_CSS = `
-.vt-wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.vt-wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 .vt-hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:end}
 .vt-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .vt-layers{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .vt-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .vt-row{display:grid;grid-template-columns:130px minmax(0,1fr) 190px;gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--border)}
 .vt-range{width:100%;accent-color:var(--orange);cursor:pointer;height:28px}
-.vt-input{width:100%;padding:12px 14px;border:1px solid var(--border2);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+.vt-input{width:100%;padding:12px 14px;border:1px solid var(--border2);border-radius:var(--r-btn);background:var(--bg);color:var(--text);font:inherit;font-size:15px}
 .vt-input:focus,.vt-range:focus-visible,.vt-btn:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.vt-btn{cursor:pointer;border:0;font:inherit;font-weight:600;font-size:14px;border-radius:8px;padding:13px 22px;transition:opacity .15s,transform .15s}
+.vt-btn{cursor:pointer;border:1px solid transparent;font:inherit;font-weight:600;font-size:var(--fs-card);line-height:1.2;border-radius:var(--r-btn);padding:13px 24px;transition:opacity .15s,transform .15s}
 .vt-btn:hover:not(:disabled){transform:translateY(-1px)}
 .vt-btn:disabled{opacity:.45;cursor:not-allowed}
 .vt-vendor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-.vt-q{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--bg2)}
+.vt-q{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--border);border-radius:var(--r-btn);background:var(--bg2)}
 @media (max-width:980px){
   .vt-hero-grid{grid-template-columns:1fr;gap:32px}
   .vt-layers{grid-template-columns:1fr 1fr}
@@ -50,25 +50,25 @@ function Hero() {
     { value: '0', label: 'Data leaves your browser' },
   ]
   return (
-    <section style={{ background: 'var(--bg-dark)', color: '#fff', padding: '28px 0 76px' }}>
+    <section style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)', color: 'var(--text)', padding: '28px 0 var(--sec-y)' }}>
       <div className="vt-wrap">
-        <nav aria-label="Breadcrumb" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'rgba(255,255,255,0.6)', marginBottom: '52px' }}>
+        <nav aria-label="Breadcrumb" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text2)', marginBottom: '52px' }}>
           <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link> › <span>5-Layer Domain Test</span>
         </nav>
         <div className="vt-hero-grid">
           <div>
-            <div style={{ ...mono, fontSize: '11px', fontWeight: 600, color: 'var(--orange2)', marginBottom: '18px' }}>Free tool · AI vendor scorecard</div>
-            <h1 style={{ ...display, fontSize: 'clamp(30px,4.4vw,52px)', fontWeight: 700, lineHeight: 1.1, margin: '0 0 22px' }}>Score your AI vendors with the 5-Layer Domain Test</h1>
-            <p style={{ fontSize: '17px', lineHeight: 1.7, color: 'rgba(255,255,255,0.74)', maxWidth: '600px', margin: '0 0 28px' }}>
+            <div style={{ ...mono, fontSize: '12px', fontWeight: 600, color: 'var(--orange-ink)', marginBottom: '18px' }}>Free tool · AI vendor scorecard</div>
+            <h1 style={{ ...display, fontSize: 'var(--fs-h1)', fontWeight: 700, lineHeight: 1.1, margin: '0 0 22px' }}>Score your AI vendors with the 5-Layer Domain Test</h1>
+            <p style={{ fontSize: '17px', lineHeight: 1.7, color: 'var(--text2)', maxWidth: '600px', margin: '0 0 28px' }}>
               Most AI failures in manufacturing are domain failures, not technology failures. Rate up to three vendors on five layers of domain knowledge and get a ranked verdict, your biggest domain risk and two follow-up questions per vendor for your next meeting.
             </p>
-            <a href="#scorecard" className="vt-btn" style={{ display: 'inline-block', background: 'var(--orange)', color: '#fff', textDecoration: 'none' }}>Start scoring ↓</a>
+            <a href="#scorecard" className="vt-btn" style={{ display: 'inline-block', background: 'var(--orange)', color: 'var(--on-orange)', textDecoration: 'none' }}>Start scoring ↓</a>
           </div>
           <div className="vt-stats">
             {stats.map(s => (
-              <div key={s.label} style={{ padding: '22px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.05)' }}>
-                <div style={{ ...display, fontSize: '32px', fontWeight: 600, lineHeight: 1.1, color: 'var(--orange2)' }}>{s.value}</div>
-                <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.65)', marginTop: '6px' }}>{s.label}</div>
+              <div key={s.label} style={{ padding: '22px', borderRadius: 'var(--r-card)', border: '1px solid var(--border)', background: 'var(--bg)' }}>
+                <div style={{ ...display, fontSize: '32px', fontWeight: 600, lineHeight: 1.1, color: 'var(--orange-ink)' }}>{s.value}</div>
+                <div style={{ fontSize: '13px', color: 'var(--text2)', marginTop: '6px' }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -80,16 +80,16 @@ function Hero() {
 
 function LayersSection() {
   return (
-    <section style={{ padding: '72px 0 24px' }}>
+    <section style={{ padding: 'var(--sec-y) 0 24px' }}>
       <div className="vt-wrap">
-        <h2 style={{ ...display, fontSize: '34px', fontWeight: 700, margin: '0 0 10px', color: 'var(--text)' }}>The 5 layers of domain knowledge</h2>
+        <h2 style={{ ...display, fontSize: 'var(--fs-h2)', fontWeight: 700, margin: '0 0 10px', color: 'var(--text)' }}>The 5 layers of domain knowledge</h2>
         <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--text2)', maxWidth: '720px', margin: '0 0 28px' }}>
           Industry knowledge is only layer 1. The other four are where the real difference between a vendor and a partner lives.
         </p>
         <div className="vt-layers">
           {LAYERS.map(l => (
-            <div key={l.key} style={{ padding: '22px 20px', border: '1px solid var(--border)', borderRadius: '12px', background: 'var(--bg)' }}>
-              <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange)', marginBottom: '10px' }}>Layer {l.num}</div>
+            <div key={l.key} style={{ padding: '22px 20px', border: '1px solid var(--border)', borderRadius: 'var(--r-card)', background: 'var(--bg)' }}>
+              <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', marginBottom: '10px' }}>Layer {l.num}</div>
               <div style={{ fontWeight: 600, fontSize: '16px', lineHeight: 1.3, color: 'var(--text)', marginBottom: '10px' }}>{l.name}</div>
               <p style={{ fontSize: '14px', lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 10px' }}>{l.meaning}</p>
               <p style={{ fontSize: '13px', lineHeight: 1.55, color: 'var(--text3)', margin: 0 }}><strong style={{ color: 'var(--text2)' }}>Where vendors fail:</strong> {l.vendorsFail}</p>
@@ -109,10 +109,10 @@ function Scorecard({ vendors, setVendors, scored, total, onShow, onReset }) {
   return (
     <section id="scorecard" style={{ background: 'var(--bg2)', padding: '80px 0', marginTop: '48px', scrollMarginTop: '70px' }}>
       <div className="vt-wrap">
-        <div style={{ ...mono, fontSize: '12px', fontWeight: 600, color: 'var(--orange)', marginBottom: '12px' }}>Scorecard</div>
-        <h2 style={{ ...display, fontSize: '34px', fontWeight: 700, margin: '0 0 28px', color: 'var(--text)' }}>Score each vendor on every layer</h2>
+        <div style={{ ...mono, fontSize: '12px', fontWeight: 600, color: 'var(--orange-ink)', marginBottom: '12px' }}>Scorecard</div>
+        <h2 style={{ ...display, fontSize: 'var(--fs-h2)', fontWeight: 700, margin: '0 0 28px', color: 'var(--text)' }}>Score each vendor on every layer</h2>
 
-        <div style={{ padding: '26px', border: '1px solid var(--border)', borderRadius: '14px', background: 'var(--bg)', marginBottom: '20px' }}>
+        <div style={{ padding: '26px', border: '1px solid var(--border)', borderRadius: 'var(--r-card)', background: 'var(--bg)', marginBottom: '20px' }}>
           <div style={{ fontWeight: 600, fontSize: '16px', color: 'var(--text)', marginBottom: '4px' }}>1. Who are you comparing?</div>
           <p style={{ fontSize: '14px', color: 'var(--text2)', margin: '0 0 16px' }}>Name up to three vendors. You can leave the names blank.</p>
           <div className="vt-two" style={{ gridTemplateColumns: `repeat(${Math.min(vendors.length + (vendors.length < MAX_VENDORS ? 1 : 0), 3)}, minmax(0,1fr))` }}>
@@ -125,15 +125,15 @@ function Scorecard({ vendors, setVendors, scored, total, onShow, onReset }) {
               </div>
             ))}
             {vendors.length < MAX_VENDORS && (
-              <button type="button" className="vt-btn" onClick={() => setVendors(vs => [...vs, { id: Date.now(), name: '', scores: Array(NL).fill(null) }])} style={{ background: 'var(--orange-light)', color: 'var(--orange)', border: '1px dashed var(--orange-border)' }}>+ Add a vendor</button>
+              <button type="button" className="vt-btn" onClick={() => setVendors(vs => [...vs, { id: Date.now(), name: '', scores: Array(NL).fill(null) }])} style={{ background: 'var(--orange-light)', color: 'var(--orange-ink)', border: '1px dashed var(--orange-border)' }}>+ Add a vendor</button>
             )}
           </div>
         </div>
 
         {LAYERS.map((l, li) => (
-          <div key={l.key} style={{ padding: '26px', border: '1px solid var(--border)', borderRadius: '14px', background: 'var(--bg)', marginBottom: '16px' }}>
-            <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange)', marginBottom: '8px' }}>Layer {l.num} of 05</div>
-            <h3 style={{ ...display, fontSize: '22px', fontWeight: 700, margin: '0 0 12px', color: 'var(--text)' }}>{l.name}</h3>
+          <div key={l.key} style={{ padding: '26px', border: '1px solid var(--border)', borderRadius: 'var(--r-card)', background: 'var(--bg)', marginBottom: '16px' }}>
+            <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', marginBottom: '8px' }}>Layer {l.num} of 05</div>
+            <h3 style={{ ...display, fontSize: 'var(--fs-h3)', fontWeight: 700, margin: '0 0 12px', color: 'var(--text)' }}>{l.name}</h3>
             <p style={{ fontSize: '15px', lineHeight: 1.6, color: 'var(--text)', margin: '0 0 8px' }}><strong>Ask:</strong> {l.ask}</p>
             <p style={{ fontSize: '14px', lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 4px' }}><strong style={{ color: '#166B38' }}>Strong answer:</strong> {l.strong}</p>
             <p style={{ fontSize: '14px', lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 16px' }}><strong style={{ color: '#A32619' }}>Weak answer:</strong> {l.weak}</p>
@@ -161,7 +161,7 @@ function Scorecard({ vendors, setVendors, scored, total, onShow, onReset }) {
         ))}
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', marginTop: '26px' }}>
-          <button type="button" className="vt-btn" disabled={!complete} onClick={onShow} style={{ background: 'var(--orange)', color: '#fff' }}>Show my verdict →</button>
+          <button type="button" className="vt-btn" disabled={!complete} onClick={onShow} style={{ background: 'var(--orange)', color: 'var(--on-orange)' }}>Show my verdict →</button>
           <button type="button" className="vt-btn" onClick={onReset} style={{ background: 'var(--bg3)', color: 'var(--text2)' }}>Reset</button>
           <span style={{ fontSize: '14px', color: 'var(--text2)' }} aria-live="polite">{scored} of {total} scores set{complete ? '' : ' · score every layer to see the verdict'}</span>
         </div>
@@ -177,8 +177,8 @@ function Results({ vendors, ranked, risk, onCopy, copied }) {
   return (
     <section id="results" style={{ padding: '80px 0 40px', scrollMarginTop: '70px' }}>
       <div className="vt-wrap">
-        <div style={{ ...mono, fontSize: '12px', fontWeight: 600, color: 'var(--orange)', marginBottom: '12px' }}>Your verdict</div>
-        <h2 style={{ ...display, fontSize: '34px', fontWeight: 700, lineHeight: 1.15, margin: '0 0 12px', color: 'var(--text)' }}>
+        <div style={{ ...mono, fontSize: '12px', fontWeight: 600, color: 'var(--orange-ink)', marginBottom: '12px' }}>Your verdict</div>
+        <h2 style={{ ...display, fontSize: 'var(--fs-h2)', fontWeight: 700, lineHeight: 1.15, margin: '0 0 12px', color: 'var(--text)' }}>
           {anyStrong ? `${top.name} ranks first with a ${VERDICTS[top.verdict].label.toLowerCase()}` : 'No vendor clears the bar yet'}
         </h2>
         <p style={{ fontSize: '16px', lineHeight: 1.7, color: 'var(--text2)', maxWidth: '760px', margin: '0 0 28px' }}>
@@ -187,8 +187,8 @@ function Results({ vendors, ranked, risk, onCopy, copied }) {
             : `${top.name} scored highest at ${top.total} out of 50, but none of the vendors you scored shows enough domain knowledge to sign with yet. Use the questions below at your next meeting.`}
         </p>
 
-        <div style={{ padding: '24px 26px', border: '1px solid var(--orange-border)', borderRadius: '14px', background: 'var(--orange-light)', marginBottom: '28px' }}>
-          <div style={{ ...mono, fontSize: '11px', fontWeight: 700, color: 'var(--orange)', marginBottom: '8px' }}>Your biggest domain risk</div>
+        <div style={{ padding: '24px 26px', border: '1px solid var(--orange-border)', borderRadius: 'var(--r-card)', background: 'var(--orange-light)', marginBottom: '28px' }}>
+          <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', marginBottom: '8px' }}>Your biggest domain risk</div>
           <div style={{ ...display, fontSize: '22px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>Layer {riskLayer.num}: {riskLayer.name}</div>
           <p style={{ fontSize: '15px', lineHeight: 1.65, color: 'var(--text2)', margin: '0 0 8px' }}>
             Your vendors average {risk.average.toFixed(1)} out of 10 here, the lowest of the five layers. {riskLayer.vendorsFail}
@@ -200,24 +200,24 @@ function Results({ vendors, ranked, risk, onCopy, copied }) {
           {ranked.map(v => {
             const st = VERDICT_STYLE[v.verdict]
             return (
-              <article key={v.id} style={{ padding: '28px', border: '1px solid var(--border)', borderRadius: '14px', background: 'var(--bg)' }}>
+              <article key={v.id} style={{ padding: '28px', border: '1px solid var(--border)', borderRadius: 'var(--r-card)', background: 'var(--bg)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', marginBottom: '8px' }}>
                   <span style={{ width: '40px', height: '40px', borderRadius: '50%', background: v.rank === 1 ? 'var(--orange)' : 'var(--bg4)', color: v.rank === 1 ? '#fff' : 'var(--text2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, flexShrink: 0 }}>{v.rank}</span>
-                  <h3 style={{ ...display, fontSize: '24px', fontWeight: 700, margin: 0, color: 'var(--text)', overflowWrap: 'anywhere' }}>{v.name}</h3>
-                  <span style={{ padding: '5px 12px', borderRadius: '9999px', border: `1px solid ${st.bd}`, background: st.bg, color: st.fg, fontWeight: 700, fontSize: '13px' }}>{VERDICTS[v.verdict].label}</span>
+                  <h3 style={{ ...display, fontSize: 'var(--fs-h3)', fontWeight: 700, margin: 0, color: 'var(--text)', overflowWrap: 'anywhere' }}>{v.name}</h3>
+                  <span style={{ padding: '5px 12px', borderRadius: 'var(--r-pill)', border: `1px solid ${st.bd}`, background: st.bg, color: st.fg, fontWeight: 700, fontSize: '13px' }}>{VERDICTS[v.verdict].label}</span>
                   <span style={{ marginLeft: 'auto', ...display, fontSize: '28px', fontWeight: 700, color: 'var(--text)' }}>{v.total}<span style={{ fontSize: '16px', color: 'var(--text3)' }}>/50</span></span>
                 </div>
-                <p style={{ fontSize: '14.5px', lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 22px' }}>{VERDICTS[v.verdict].summary}</p>
+                <p style={{ fontSize: '15px', lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 22px' }}>{VERDICTS[v.verdict].summary}</p>
                 <div className="vt-vendor">
                   <div>
-                    <div style={{ ...mono, fontSize: '11px', fontWeight: 700, color: 'var(--text3)', marginBottom: '12px' }}>Score by layer</div>
+                    <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--text3)', marginBottom: '12px' }}>Score by layer</div>
                     {LAYERS.map((l, i) => {
                       const weak = v.weakest.includes(i)
                       return (
                         <div key={l.key} style={{ display: 'grid', gridTemplateColumns: '124px minmax(0,1fr) 40px', gap: '10px', alignItems: 'center', marginBottom: '9px' }}>
                           <span style={{ fontSize: '13px', color: weak ? 'var(--text)' : 'var(--text2)', fontWeight: weak ? 600 : 400 }}>{l.short}</span>
-                          <span style={{ height: '9px', borderRadius: '9999px', background: 'var(--bg4)', overflow: 'hidden' }}>
-                            <span style={{ display: 'block', height: '100%', width: `${v.scores[i] * 10}%`, borderRadius: '9999px', background: weak ? 'var(--orange)' : 'var(--text2)' }} />
+                          <span style={{ height: '9px', borderRadius: 'var(--r-pill)', background: 'var(--bg4)', overflow: 'hidden' }}>
+                            <span style={{ display: 'block', height: '100%', width: `${v.scores[i] * 10}%`, borderRadius: 'var(--r-pill)', background: weak ? 'var(--orange)' : 'var(--text2)' }} />
                           </span>
                           <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', textAlign: 'right' }}>{v.scores[i]}/10</span>
                         </div>
@@ -226,14 +226,14 @@ function Results({ vendors, ranked, risk, onCopy, copied }) {
                     <div style={{ fontSize: '12px', color: 'var(--text3)', marginTop: '10px' }}>Orange bars are the two weakest layers.</div>
                   </div>
                   <div>
-                    <div style={{ ...mono, fontSize: '11px', fontWeight: 700, color: 'var(--text3)', marginBottom: '12px' }}>Two questions for your next meeting</div>
+                    <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--text3)', marginBottom: '12px' }}>Two questions for your next meeting</div>
                     <div style={{ display: 'grid', gap: '10px' }}>
                       {v.followUps.map((f, k) => (
                         <div key={f.layer} className="vt-q">
-                          <span style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange)', marginTop: '2px' }}>{String(k + 1).padStart(2, '0')}</span>
+                          <span style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', marginTop: '2px' }}>{String(k + 1).padStart(2, '0')}</span>
                           <div>
-                            <div style={{ ...mono, fontSize: '10px', fontWeight: 700, color: 'var(--text3)', marginBottom: '4px' }}>Layer {LAYERS[f.layer].num} · {LAYERS[f.layer].short}</div>
-                            <div style={{ fontSize: '14.5px', lineHeight: 1.55, color: 'var(--text)' }}>{f.question}</div>
+                            <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--text3)', marginBottom: '4px' }}>Layer {LAYERS[f.layer].num} · {LAYERS[f.layer].short}</div>
+                            <div style={{ fontSize: '15px', lineHeight: 1.55, color: 'var(--text)' }}>{f.question}</div>
                           </div>
                         </div>
                       ))}
@@ -250,9 +250,9 @@ function Results({ vendors, ranked, risk, onCopy, copied }) {
           <a href="#scorecard" className="vt-btn" style={{ background: 'var(--bg3)', color: 'var(--text2)', textDecoration: 'none' }}>Change my scores</a>
         </div>
 
-        <details style={{ marginTop: '28px', padding: '16px 20px', border: '1px solid var(--border)', borderRadius: '10px', background: 'var(--bg2)' }}>
+        <details style={{ marginTop: '28px', padding: '16px 20px', border: '1px solid var(--border)', borderRadius: 'var(--r-btn)', background: 'var(--bg2)' }}>
           <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '15px', color: 'var(--text)' }}>How the verdict works</summary>
-          <ul style={{ margin: '12px 0 0', paddingLeft: '20px', color: 'var(--text2)', fontSize: '14.5px', lineHeight: 1.8 }}>
+          <ul style={{ margin: '12px 0 0', paddingLeft: '20px', color: 'var(--text2)', fontSize: '15px', lineHeight: 1.8 }}>
             {RULES.map(r => <li key={r}>{r}</li>)}
             <li>The verdict follows these rules on your scores. It is not an AI judgement, so it is only as good as the answers you scored.</li>
           </ul>
@@ -264,25 +264,25 @@ function Results({ vendors, ranked, risk, onCopy, copied }) {
 
 function MeetingList() {
   return (
-    <section style={{ padding: '40px 0 72px' }}>
+    <section style={{ padding: '40px 0 var(--sec-y)' }}>
       <div className="vt-wrap">
-        <h2 style={{ ...display, fontSize: '28px', fontWeight: 700, margin: '0 0 8px', color: 'var(--text)' }}>Five questions to ask in the room</h2>
+        <h2 style={{ ...display, fontSize: 'var(--fs-h2)', fontWeight: 700, margin: '0 0 8px', color: 'var(--text)' }}>Five questions to ask in the room</h2>
         <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'var(--text2)', maxWidth: '720px', margin: '0 0 22px' }}>
           Run these in your next vendor meeting, then come back and score what you heard.
         </p>
         <div style={{ display: 'grid', gap: '10px' }}>
           {MEETING_QUESTIONS.map((m, i) => (
             <div key={m.q} className="vt-q" style={{ background: 'var(--bg)' }}>
-              <span style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange)', marginTop: '3px' }}>{String(i + 1).padStart(2, '0')}</span>
+              <span style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', marginTop: '3px' }}>{String(i + 1).padStart(2, '0')}</span>
               <div>
-                <div style={{ fontWeight: 600, fontSize: '15.5px', color: 'var(--text)', marginBottom: '4px' }}>{m.q}</div>
+                <div style={{ fontWeight: 600, fontSize: '16px', color: 'var(--text)', marginBottom: '4px' }}>{m.q}</div>
                 <div style={{ fontSize: '14px', lineHeight: 1.6, color: 'var(--text2)' }}>{m.why}</div>
               </div>
             </div>
           ))}
         </div>
         <p style={{ fontSize: '14px', color: 'var(--text2)', margin: '22px 0 0' }}>
-          Read the full reasoning in <Link href="/blog/ai-vendor-selection-manufacturing-domain-expertise" style={{ color: 'var(--orange)', fontWeight: 600 }}>Your AI vendor knows technology. Do they know your business?</Link>
+          Read the full reasoning in <Link href="/blog/ai-vendor-selection-manufacturing-domain-expertise/" style={{ color: 'var(--orange-ink)', fontWeight: 600 }}>Your AI vendor knows technology. Do they know your business?</Link>
         </p>
       </div>
     </section>
@@ -291,13 +291,13 @@ function MeetingList() {
 
 function ClosingCta() {
   return (
-    <section style={{ background: 'var(--bg-dark)', color: '#fff', padding: '72px 0' }}>
+    <section className="own-cta" style={{ '--orange-ink': 'var(--orange)', '--text3': '#9A9B9D', background: 'var(--bg-dark)', color: '#fff', padding: 'var(--sec-y) 0' }}>
       <div className="vt-wrap" style={{ maxWidth: '820px' }}>
-        <h2 style={{ ...display, fontSize: 'clamp(26px,3.4vw,38px)', fontWeight: 700, lineHeight: 1.15, margin: '0 0 16px' }}>Want a second opinion on your shortlist?</h2>
+        <h2 style={{ ...display, fontSize: 'var(--fs-h2)', fontWeight: 700, lineHeight: 1.15, margin: '0 0 16px' }}>Want a second opinion on your shortlist?</h2>
         <p style={{ fontSize: '17px', lineHeight: 1.7, color: 'rgba(255,255,255,0.72)', margin: '0 0 26px' }}>
           StratAI works inside your business before proposing anything. Bring your scores to a 30-minute conversation: no pitch deck, just clarity on where AI can move your P&amp;L.
         </p>
-        <Link href="/contact" className="vt-btn" style={{ display: 'inline-block', background: 'var(--orange)', color: '#fff', textDecoration: 'none' }}>Book a conversation</Link>
+        <Link href="/contact/" className="vt-btn" style={{ display: 'inline-block', background: 'var(--orange)', color: 'var(--on-orange)', textDecoration: 'none' }}>Book a conversation</Link>
       </div>
     </section>
   )

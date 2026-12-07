@@ -1,7 +1,9 @@
+import { withSocial } from '@/lib/seo'
 import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import AuthorBlock from '@/components/ui/AuthorBlock'
+import { rewriteInternalLinks } from '@/lib/urlRules'
 
 const sb = createClient('https://cinlfqmiiabwmeunowol.supabase.co','sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo')
 
@@ -13,17 +15,17 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { data } = await sb.from('resources').select('title,excerpt,resource_type').eq('slug', params.slug).eq('status','published').single()
   if (!data) return {}
-  return {
+  return withSocial({
     title: { absolute: `${data.title} | StratAI™` },
     description: data.excerpt || '',
-  }
+  }, `/knowledge-hub/${params.slug}/`)
 }
 
 
 
 const TYPE_COLORS = {
-  blog:'#FF5500', checklist:'#16A34A', ebook:'#2563EB', podcast:'#7C3AED',
-  template:'#D97706', video:'#DC2626', webinar:'#0891B2', whitepaper:'#475569',
+  blog:'#FD6907', checklist:'#16A34A', ebook:'#2563EB', podcast:'#7C3AED',
+  template:'#5D5E60', video:'#DC2626', webinar:'#0891B2', whitepaper:'#475569',
 }
 
 export default async function HubItemPage({ params }) {
@@ -43,6 +45,8 @@ export default async function HubItemPage({ params }) {
   }
 
   const color = TYPE_COLORS[item.type] || 'var(--orange)'
+  // Small text uses the darker ink orange for blog items; fills and borders keep the brand orange.
+  const ink = item.type === 'blog' || !TYPE_COLORS[item.type] ? 'var(--orange-ink)' : color
   const { data: relatedRaw } = await sb
     .from('resources')
     .select('id,title,slug,resource_type,read_time_minutes,excerpt')
@@ -61,16 +65,16 @@ export default async function HubItemPage({ params }) {
       {/* Hero */}
       <div style={{ borderBottom:'1px solid var(--border)', padding:'80px 24px 56px', background:'var(--bg2)' }}>
         <div style={{ maxWidth:'900px', margin:'0 auto' }}>
-          <Link href="/knowledge-hub" style={{ fontFamily:'var(--font-mono)', fontSize:'11px', color:'var(--orange)', textDecoration:'none', letterSpacing:'0.08em', display:'inline-flex', gap:'6px', alignItems:'center', marginBottom:'28px' }}>← KNOWLEDGE HUB</Link>
+          <Link href="/knowledge-hub/" style={{ fontFamily:'var(--font-mono)', fontSize:'12px', color:'var(--orange-ink)', textDecoration:'none', letterSpacing:'0.08em', display:'inline-flex', gap:'6px', alignItems:'center', marginBottom:'28px' }}>← KNOWLEDGE HUB</Link>
           <div style={{ display:'flex', gap:'8px', marginBottom:'18px' }}>
-            <span style={{ fontFamily:'var(--font-mono)', fontSize:'10px', fontWeight:600, letterSpacing:'0.08em', color, background:`${color}15`, padding:'4px 12px', borderRadius:'9999px', border:`1px solid ${color}30` }}>
+            <span style={{ fontFamily:'var(--font-mono)', fontSize:'12px', fontWeight:600, letterSpacing:'0.08em', color:ink, background:`${color}15`, padding:'4px 12px', borderRadius:'var(--r-pill)', border:`1px solid ${color}30` }}>
               {item.type?.toUpperCase()}
             </span>
-            {item.is_gated && <span style={{ fontFamily:'var(--font-mono)', fontSize:'9px', fontWeight:600, color:'var(--text3)', background:'var(--bg3)', padding:'4px 10px', borderRadius:'9999px', border:'1px solid var(--border)' }}>REQUIRES SIGN-UP</span>}
+            {item.is_gated && <span style={{ fontFamily:'var(--font-mono)', fontSize:'12px', fontWeight:600, color:'var(--text3)', background:'var(--bg3)', padding:'4px 10px', borderRadius:'var(--r-pill)', border:'1px solid var(--border)' }}>REQUIRES SIGN-UP</span>}
           </div>
-          <h1 style={{ fontFamily:'var(--font-display)', fontSize:'clamp(28px,5vw,60px)', fontWeight:600, letterSpacing:'-0.04em', lineHeight:1.05, color:'var(--text)', marginBottom:'16px' }}>{item.title}</h1>
+          <h1 style={{ fontFamily:'var(--font-display)', fontSize:'var(--fs-h1-article)', fontWeight:600, letterSpacing:'-0.04em', lineHeight:1.1, color:'var(--text)', marginBottom:'16px' }}>{item.title}</h1>
           {item.excerpt && <p style={{ fontSize:'18px', color:'var(--text2)', lineHeight:'1.7', borderLeft:`3px solid ${color}`, paddingLeft:'20px', marginBottom:'24px' }}>{item.excerpt}</p>}
-          <div style={{ display:'flex', gap:'20px', fontFamily:'var(--font-mono)', fontSize:'11px', color:'var(--text3)', letterSpacing:'0.06em', flexWrap:'wrap' }}>
+          <div style={{ display:'flex', gap:'20px', fontFamily:'var(--font-mono)', fontSize:'12px', color:'var(--text3)', letterSpacing:'0.06em', flexWrap:'wrap' }}>
             {item.author_name && <span>BY {item.author_name.toUpperCase()}</span>}
             {item.duration && <span>{item.duration.toUpperCase()}</span>}
             {item.published_at && <span>{new Date(item.published_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}).toUpperCase()}</span>}
@@ -88,7 +92,7 @@ export default async function HubItemPage({ params }) {
       {/* Video embed */}
       {item.video_url && (
         <div style={{ maxWidth:'900px', margin:'32px auto 0', padding:'0 24px' }}>
-          <div style={{ position:'relative', paddingBottom:'56.25%', background:'#000', borderRadius:'8px', overflow:'hidden', border:'1px solid var(--border)' }}>
+          <div style={{ '--orange-ink': 'var(--orange)', '--text3': '#9A9B9D', position:'relative', paddingBottom:'56.25%', background:'#000', borderRadius:'var(--r-btn)', overflow:'hidden', border:'1px solid var(--border)' }}>
             <iframe src={item.video_url} style={{ position:'absolute', inset:0, width:'100%', height:'100%', border:'none' }} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
           </div>
         </div>
@@ -97,10 +101,10 @@ export default async function HubItemPage({ params }) {
       {/* Podcast player */}
       {item.podcast_url && (
         <div style={{ maxWidth:'900px', margin:'32px auto 0', padding:'0 24px' }}>
-          <div style={{ background:'var(--bg2)', border:'1px solid var(--border)', borderRadius:'8px', padding:'20px', display:'flex', alignItems:'center', gap:'16px' }}>
-            <span style={{ fontSize:'32px' }}>🎙️</span>
+          <div style={{ background:'var(--bg2)', border:'1px solid var(--border)', borderRadius:'var(--r-btn)', padding:'20px', display:'flex', alignItems:'center', gap:'16px' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '13px', fontWeight: 700, letterSpacing: '0.1em' }}>PODCAST</span>
             <div>
-              <div style={{ fontFamily:'var(--font-mono)', fontSize:'11px', color:'var(--text3)', marginBottom:'6px' }}>LISTEN NOW</div>
+              <div style={{ fontFamily:'var(--font-mono)', fontSize:'12px', color:'var(--text3)', marginBottom:'6px' }}>LISTEN NOW</div>
               <a href={item.podcast_url} target="_blank" rel="noreferrer" style={{ fontFamily:'var(--font-display)', fontSize:'16px', fontWeight:600, color:color, textDecoration:'none' }}>Open in Podcast App →</a>
             </div>
           </div>
@@ -110,7 +114,7 @@ export default async function HubItemPage({ params }) {
       {/* Download asset */}
       {item.file_url && (
         <div style={{ maxWidth:'900px', margin:'32px auto 0', padding:'0 24px' }}>
-          <a href={item.file_url} target="_blank" rel="noreferrer" style={{ display:'inline-flex', alignItems:'center', gap:'10px', padding:'14px 24px', background:color, borderRadius:'9999px', fontFamily:'var(--font-mono)', fontSize:'12px', fontWeight:700, letterSpacing:'0.08em', color:'#fff', textDecoration:'none' }}>
+          <a href={item.file_url} target="_blank" rel="noreferrer" style={{ display:'inline-flex', alignItems:'center', gap:'10px', padding: '13px 24px', lineHeight: 1.2, background:color, borderRadius: 'var(--r-btn)', fontSize: 'var(--fs-card)', fontWeight: 600, color:'#fff', textDecoration:'none' }}>
             ↓ DOWNLOAD {item.type?.toUpperCase()}
           </a>
         </div>
@@ -119,7 +123,7 @@ export default async function HubItemPage({ params }) {
       {/* Content */}
       {item.content?.html && (
         <div style={{ maxWidth:'780px', margin:'0 auto', padding:'56px 24px' }}>
-          <div className="prose" dangerouslySetInnerHTML={{ __html: item.content.html }} />
+          <div className="prose" dangerouslySetInnerHTML={{ __html: rewriteInternalLinks(item.content.html) }} />
         </div>
       )}
 
@@ -133,12 +137,12 @@ export default async function HubItemPage({ params }) {
       {/* Related */}
       {related && related.length > 0 && (
         <div style={{ maxWidth:'900px', margin:'0 auto', padding:'0 24px 80px' }}>
-          <div style={{ fontFamily:'var(--font-mono)', fontSize:'10px', color:'var(--text3)', letterSpacing:'0.1em', marginBottom:'20px', borderTop:'1px solid var(--border)', paddingTop:'32px' }}>MORE {item.type?.toUpperCase()}S</div>
+          <div style={{ fontFamily:'var(--font-mono)', fontSize:'12px', color:'var(--text3)', letterSpacing:'0.1em', marginBottom:'20px', borderTop:'1px solid var(--border)', paddingTop:'32px' }}>MORE {item.type?.toUpperCase()}S</div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'1px', background:'var(--border)' }}>
             {related.map(r => (
-              <Link key={r.id} href={`/knowledge-hub/${r.slug}`} style={{ display:'block', padding:'24px', background:'var(--bg)', textDecoration:'none', color:'inherit' }}>
+              <Link key={r.id} href={`/knowledge-hub/${r.slug}/`} style={{ display:'block', padding:'24px', background:'var(--bg)', textDecoration:'none', color:'inherit' }}>
                 <div style={{ fontFamily:'var(--font-display)', fontSize:'15px', fontWeight:600, letterSpacing:'-0.02em', color:'var(--text)', marginBottom:'8px', lineHeight:1.3 }}>{r.title}</div>
-                {r.duration && <div style={{ fontFamily:'var(--font-mono)', fontSize:'10px', color:'var(--text3)' }}>{r.duration.toUpperCase()}</div>}
+                {r.duration && <div style={{ fontFamily:'var(--font-mono)', fontSize:'12px', color:'var(--text3)' }}>{r.duration.toUpperCase()}</div>}
               </Link>
             ))}
           </div>

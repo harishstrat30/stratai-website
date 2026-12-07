@@ -54,7 +54,7 @@ export default function QuoteSlider({ quotes }) {
       onTouchStart={e => { touchX.current = e.touches[0].clientX }}
       onTouchEnd={onTouchEnd}
     >
-      <div style={{ ...mono, fontSize: '12px', fontWeight: 600, color: 'var(--orange)', marginBottom: '18px' }}>Client reviews</div>
+      <div style={{ ...mono, fontSize: '12px', fontWeight: 600, color: 'var(--orange-ink)', marginBottom: '18px' }}>Client reviews</div>
 
       <div className="cs-slides" aria-live={paused ? 'polite' : 'off'}>
         {list.map((q, k) => {
@@ -66,7 +66,7 @@ export default function QuoteSlider({ quotes }) {
           return (
             <figure key={q.id ?? k} className={'cs-slide' + (k === i ? ' on' : '')} role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}`} aria-hidden={k !== i} style={{ margin: 0 }}>
               {stars > 0 && (
-                <div aria-label={`${stars} out of 5`} style={{ color: 'var(--orange)', fontSize: '17px', letterSpacing: '3px', marginBottom: '14px' }}>
+                <div aria-label={`${stars} out of 5`} style={{ color: 'var(--orange-ink)', fontSize: '17px', letterSpacing: '3px', marginBottom: '14px' }}>
                   {'★'.repeat(stars)}<span style={{ color: 'var(--border2)' }}>{'★'.repeat(5 - stars)}</span>
                 </div>
               )}

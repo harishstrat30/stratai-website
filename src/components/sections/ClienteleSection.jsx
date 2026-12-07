@@ -18,11 +18,11 @@ const CLIENTS = [
 export default function ClienteleSection() {
   return (
     <section style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)' }}>
-      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(40px,6vw,72px) clamp(16px,4vw,24px)' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '12px' }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: 'var(--sec-y) clamp(16px,4vw,24px)' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '12px' }}>
           CLIENTELE
         </div>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px,4vw,44px)', fontWeight: 600, letterSpacing: '-0.04em', color: 'var(--text)', marginBottom: '12px', lineHeight: 1.05 }}>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h2)', fontWeight: 600, letterSpacing: '-0.04em', color: 'var(--text)', marginBottom: '12px', lineHeight: 1.15 }}>
           Companies we build for.
         </h2>
         <p style={{ fontSize: '15px', color: 'var(--text2)', marginBottom: '48px', maxWidth: '480px', lineHeight: 1.7 }}>
@@ -37,10 +37,10 @@ export default function ClienteleSection() {
               <div style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--text)', marginBottom: '6px' }}>
                 {client.name}
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--orange)', letterSpacing: '0.06em', marginBottom: '4px', lineHeight: 1.4 }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.06em', marginBottom: '4px', lineHeight: 1.4 }}>
                 {client.type}
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text3)', lineHeight: 1.5 }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text3)', lineHeight: 1.5 }}>
                 {client.detail}
               </div>
             </div>

@@ -1,0 +1,101 @@
+// URL rules from "StratAI 301 Redirect Sheet.xlsx" (tabs: Redirects, New pages, Rules for developer).
+//
+// How the site handles addresses:
+//   - every page address ends with a closing slash (/contact/), see the middleware;
+//   - an old address goes straight to its final address in ONE hop, with a 301;
+//   - query strings are kept (/knowledge-hub?type=template -> /knowledge-hub/?type=template).
+//
+// Only the rows that MOVE a page are listed here. The sheet's "slash added" rows need no entry: the closing-slash
+// rule in the middleware covers them. Keys are lowercase addresses without the closing slash; targets are final.
+
+export const REDIRECTS = {
+  '/about': '/about-us/',
+  '/advantage-systems': '/solutions/',
+  '/services/ai-transformation-strategy': '/services/ai-strategy-consulting/',
+  '/services/crm-sales-intelligence': '/services/zoho-crm-ai/',
+  // Removed from the site on 2026-12-02 (no longer a service we show). The CMS rows are untouched, so these two pages are simply not reachable.
+  '/services/autonomous-agent-systems': '/services/',
+  '/services/knowledge-architecture': '/services/',
+}
+
+// Knowledge Hub filter addresses that now have their own page. The filter parameter is dropped, any others are kept.
+export const QUERY_REDIRECTS = [
+  { path: '/knowledge-hub', key: 'type', value: 'blog', to: '/blog/' },
+  { path: '/knowledge-hub', key: 'type', value: 'case-study', to: '/case-studies/' },
+]
+
+// Individual Claude Zone solution addresses are not pages of their own; they lead to the Claude Zone list.
+export const CLAUDE_SOLUTION_PATH = /^\/claude-solutions\/[^/]+$/
+
+// Addresses the slash rule must leave alone: files (sitemap.xml, robots.txt, images, manifest...), Next.js internals,
+// API routes and the share-image route /og.
+export function isExempt(pathname) {
+  if (pathname.startsWith('/_next/') || pathname.startsWith('/api/')) return true
+  if (pathname === '/og' || pathname === '/og/') return true
+  return /\.[a-z0-9]+$/i.test(pathname.split('/').pop() || '')
+}
+
+export const stripSlash = p => (p === '/' ? '/' : String(p).replace(/\/+$/, ''))
+
+// The five sections of the old /advantage-systems page now have pages of their own. An address with # never reaches the
+// server, so it cannot be redirected: links that carry one are rewritten where they are written (the sheet's "Link update" rows).
+export const HASH_REDIRECTS = {
+  '/advantage-systems': {
+    qas: '/solutions/quality-ai/',
+    tas: '/solutions/throughput-ai/',
+    das: '/solutions/delivery-ai/',
+    ras: '/solutions/revenue-ai/',
+    pas: '/solutions/procurement-ai/',
+  },
+}
+
+const SITE_ORIGIN = /^https?:\/\/(?:www\.)?stratai\.io(?=[/?#]|$)/i
+
+// The final address for a link to one of our own pages, so a visitor never goes through a redirect:
+// closing slash, lowercase, renamed pages at their new address, #qas-style links on their new pages.
+// Links to other sites, mailto:/tel:, plain #anchors and files (images, PDFs) are returned unchanged.
+export function finalInternalHref(href) {
+  if (typeof href !== 'string') return href
+  const origin = (href.match(SITE_ORIGIN) || [''])[0]
+  const rest = href.slice(origin.length)
+  if (!origin && (!rest.startsWith('/') || rest.startsWith('//'))) return href
+  const parts = rest.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/)
+  if (!parts) return href
+  const path = parts[1] || '/'
+  const query = parts[2] || ''
+  const hash = parts[3] || ''
+  if (isExempt(path)) return href
+  const base = origin ? 'https://stratai.io' : ''
+  const key = stripSlash(path).toLowerCase()
+
+  const toHash = HASH_REDIRECTS[key]?.[hash.slice(1).toLowerCase()]
+  if (toHash) return base + toHash
+
+  const params = new URLSearchParams(query)
+  for (const r of QUERY_REDIRECTS) {
+    if (key === r.path && params.get(r.key) === r.value) {
+      params.delete(r.key)
+      const qs = params.toString()
+      return base + r.to + (qs ? '?' + qs : '') + hash
+    }
+  }
+
+  if (CLAUDE_SOLUTION_PATH.test(key)) return base + '/claude-solutions/' + query + hash
+  const target = REDIRECTS[key] || (key === '/' ? '/' : key + '/')
+  return base + target + query + hash
+}
+
+// Every <a href> in a piece of HTML from the CMS goes through finalInternalHref. The CMS text itself is not edited.
+export function rewriteInternalLinks(html) {
+  if (!html) return html
+  return String(html).replace(/(<a\b[^>]*?\shref\s*=\s*)(["'])(.*?)\2/gi, (m, pre, quote, url) => pre + quote + finalInternalHref(url.trim()) + quote)
+}
+
+// A target from the database redirects table: make it a final address (closing slash, no second hop).
+export function finalTarget(to) {
+  if (/^https?:\/\//i.test(to)) return to
+  const [pathAndQuery, hash = ''] = String(to).split('#')
+  const [path, query = ''] = pathAndQuery.split('?')
+  const slashed = path === '' || /\.[a-z0-9]+$/i.test(path.split('/').pop() || '') || path.endsWith('/') ? path || '/' : path + '/'
+  return slashed.toLowerCase() + (query ? '?' + query : '') + (hash ? '#' + hash : '')
+}

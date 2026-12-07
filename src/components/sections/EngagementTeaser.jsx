@@ -14,22 +14,22 @@ export default function EngagementTeaser() {
     <>
       {/* ── Services 4-grid ── */}
       <section style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(40px,6vw,72px) clamp(16px,4vw,24px)' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: 'var(--sec-y) clamp(16px,4vw,24px)' }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '36px' }}>
             <div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '8px' }}>HOW WE WORK</div>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px,3.5vw,44px)', fontWeight: 600, letterSpacing: '-0.04em', color: 'var(--text)', lineHeight: 1.05 }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '8px' }}>HOW WE WORK</div>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h2)', fontWeight: 600, letterSpacing: '-0.04em', color: 'var(--text)', lineHeight: 1.15 }}>
                 Four Services. One Outcome.
               </h2>
             </div>
-            <Link href="/services" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+            <Link href="/services/" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange-ink)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
               → View All Services
             </Link>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', background: 'var(--border)' }} className="services-4-grid">
             {SERVICES_4.map((svc, i) => (
-              <Link key={svc.title} href="/services"
+              <Link key={svc.title} href="/services/"
                 style={{ display: 'block', background: 'var(--bg)', padding: '32px 28px', textDecoration: 'none', color: 'inherit', position: 'relative', transition: 'background 0.15s' }}
                 onMouseEnter={e => e.currentTarget.style.background = 'var(--bg2)'}
                 onMouseLeave={e => e.currentTarget.style.background = 'var(--bg)'}>
@@ -47,15 +47,15 @@ export default function EngagementTeaser() {
 
       {/* ── Engagement Model 3-step teaser ── */}
       <section style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)' }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: 'clamp(40px,6vw,72px) clamp(16px,4vw,24px)' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: 'var(--sec-y) clamp(16px,4vw,24px)' }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '40px' }}>
             <div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '8px' }}>THE JOURNEY</div>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px,3.5vw,44px)', fontWeight: 600, letterSpacing: '-0.04em', color: 'var(--text)', lineHeight: 1.05 }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '8px' }}>THE JOURNEY</div>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h2)', fontWeight: 600, letterSpacing: '-0.04em', color: 'var(--text)', lineHeight: 1.15 }}>
                 How We Engage
               </h2>
             </div>
-            <Link href="/engagement-model" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+            <Link href="/engagement-model/" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--orange-ink)', textDecoration: 'none', whiteSpace: 'nowrap' }}>
               → How We Work
             </Link>
           </div>
@@ -68,7 +68,7 @@ export default function EngagementTeaser() {
             ].map((s, i) => (
               <div key={s.step} style={{ background: 'var(--bg)', padding: '36px 32px', position: 'relative' }}>
                 {i === 0 && <div style={{ position: 'absolute', top: 0, left: 0, width: '3px', height: '100%', background: 'var(--orange)' }} />}
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '28px', fontWeight: 700, color: i === 0 ? 'var(--orange)' : 'var(--text3)', marginBottom: '14px', letterSpacing: '-0.02em' }}>
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '28px', fontWeight: 700, color: i === 0 ? 'var(--orange-ink)' : 'var(--text3)', marginBottom: '14px', letterSpacing: '-0.02em' }}>
                   {s.step}
                 </div>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: 600, color: 'var(--text)', marginBottom: '10px', letterSpacing: '-0.02em' }}>
@@ -80,8 +80,8 @@ export default function EngagementTeaser() {
           </div>
 
           <div style={{ marginTop: '32px', textAlign: 'center' }}>
-            <Link href="/contact" style={{ display: 'inline-flex', padding: '12px 28px', borderRadius: '9999px', background: 'var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
-              → Book Your Free Half-Day Audit
+            <Link href="/free-ai-audit/" style={{ display: 'inline-flex', padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', background: 'var(--orange)', fontSize: 'var(--fs-card)', fontWeight: 600, color: 'var(--on-orange)', textDecoration: 'none' }}>
+              → Book your free AI audit
             </Link>
           </div>
         </div>

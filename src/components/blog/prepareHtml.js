@@ -1,9 +1,14 @@
 // Prepares a CMS post's HTML for the new blog template.
 // The HTML comes from our own CMS (same source the old page rendered with dangerouslySetInnerHTML).
 //  - drops <h1> (the template's hero already shows the title) and the in-body byline (the hero shows the author)
+//  - rewrites links to our own pages to their final address (see rewriteInternalLinks)
 //  - wraps every table so it can scroll sideways on small screens and gets the template's table look
 //  - gives every <h2> an id and returns the list for the "On this page" menu
 //  - says whether the HTML already contains its own FAQ section (so the structured FAQs are not shown twice)
+//  - repairs text faults stored in the CMS without editing the CMS (src/lib/textFixes.js)
+
+import { rewriteInternalLinks } from '@/lib/urlRules'
+import { repairEscapedHtml, polishHtml } from '@/lib/textFixes'
 
 const stripTags = s => s.replace(/<[^>]+>/g, '')
 const decode = s => s
@@ -24,10 +29,23 @@ const STYLE_MAP = [
   [/#c0392b/gi, 'var(--danger)'],
   [/var\(--text1\)/g, 'var(--text)'],
 ]
-const harmonizeStyles = html => html.replace(/\sstyle="([^"]*)"/gi, (m, s) => ` style="${STYLE_MAP.reduce((acc, [re, to]) => acc.replace(re, to), s)}"`)
+// No text in an article is smaller than 12px: some posts were saved with labels at 9, 10 or 11px (or 0.7rem), too small to read on a phone.
+const FONT_FLOOR = s => s
+  .replace(/font-size:\s*(\d+(?:\.\d+)?)px/gi, (m, n) => (parseFloat(n) < 12 ? 'font-size:12px' : m))
+  .replace(/font-size:\s*(\d*\.?\d+)rem/gi, (m, n) => (parseFloat(n) < 0.75 ? 'font-size:0.75rem' : m))
+export const harmonizeStyles = html => html.replace(/\sstyle="([^"]*)"/gi, (m, s) => ` style="${FONT_FLOOR(STYLE_MAP.reduce((acc, [re, to]) => acc.replace(re, to), s))}"`)
+
+// Diagrams drawn as inline <svg> shrink with the screen, so on a phone their labels became about 5px. Each one is wrapped so it keeps a readable
+// minimum width and scrolls sideways on small screens (the .bt-svgwrap rules), and labels set below 13px inside it are raised to 13px (about 12px once the diagram is scaled to the column).
+const SVG_FLOOR = svg => svg
+  .replace(/font:(\s*(?:\d+\s+)?)(\d+(?:\.\d+)?)px/gi, (m, pre, n) => (parseFloat(n) < 13 ? `font:${pre}13px` : m))
+  .replace(/font-size:\s*(\d+(?:\.\d+)?)px/gi, (m, n) => (parseFloat(n) < 13 ? 'font-size:13px' : m))
+  .replace(/font-size="(\d+(?:\.\d+)?)"/gi, (m, n) => (parseFloat(n) < 13 ? 'font-size="13"' : m))
+const wrapSvgs = html => html.replace(/<svg\b[\s\S]*?<\/svg>/gi, svg => `<div class="bt-svgwrap">${SVG_FLOOR(svg)}</div>`)
 
 export function prepareArticleHtml(raw = '', { intro = '' } = {}) {
-  let html = String(raw)
+  // a body that was saved with its tags escaped twice is turned back into markup before anything else reads it
+  let html = repairEscapedHtml(String(raw))
 
   html = html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi, '')
   html = html.replace(/<p\b[^>]*class="[^"]*\bbyline\b[^"]*"[^>]*>[\s\S]*?<\/p>/gi, '')
@@ -39,6 +57,11 @@ export function prepareArticleHtml(raw = '', { intro = '' } = {}) {
   }
 
   html = harmonizeStyles(html)
+  html = wrapSvgs(html)
+  // links to our own pages go straight to the final address (closing slash, renamed pages), without editing the CMS text
+  html = rewriteInternalLinks(html)
+  // text repairs (lower-case link sentences, "usecases", spaced hyphens, US spellings) — words only, never tags or quotes
+  html = polishHtml(html)
   html = html.replace(/<table\b[^>]*>/gi, '<div class="bt-tablewrap"><table class="bt-table">').replace(/<\/table>/gi, '</table></div>')
 
   const toc = []

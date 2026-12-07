@@ -1,3 +1,4 @@
+import { canonicalUrl } from '@/lib/seo'
 import { ogImages } from '@/lib/og'
 import { serviceSchema, breadcrumbSchema, faqSchema, serializeSchema } from '@/lib/schema'
 import { getServices, getContentImages, getCTAButtons } from '@/lib/supabase'
@@ -5,14 +6,26 @@ import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import ContactForm from '@/components/ui/ContactForm'
+import { SERVICES as MENU_SERVICES } from '@/lib/nav'
+import { serviceDbSlug, servicePublicSlug } from '@/lib/serviceSlugs'
+import { cutAtWord } from '@/lib/text'
+import { rewriteInternalLinks, finalInternalHref } from '@/lib/urlRules'
 const sb = createClient('https://cinlfqmiiabwmeunowol.supabase.co','sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo')
+// The six services show the same names as the menu, the home page and the Services page in the "other services" cards (the database rows
+// still say "CRM & Sales Intelligence", "AI Transformation Strategy" and so on).
+const SHOWN_TITLE = {
+  'ai-strategy-consulting': 'AI strategy consulting',
+  'zoho-crm-ai': 'Zoho CRM AI',
+  'marketing-automation': 'AI marketing automation',
+  'ecommerce-ai': 'E-commerce AI',
+}
 async function getService(slug) {
-  const { data } = await sb.from('services').select('*').eq('slug',slug).eq('status','published').single()
+  const { data } = await sb.from('services').select('*').eq('slug',serviceDbSlug(slug)).eq('status','published').single()
   return data
 }
 export async function generateStaticParams() {
   const { data } = await sb.from('services').select('slug').eq('status','published')
-  return (data || []).map(r => ({ slug: r.slug }))
+  return (data || []).map(r => ({ slug: servicePublicSlug(r.slug) }))
 }
 
 const SERVICES_SEO = {
@@ -41,8 +54,8 @@ const SERVICES_SEO = {
 export async function generateMetadata({ params }) {
   const svc = await getService(params.slug)
   if (!svc) return { title: 'Service not found — StratAI' }
-  const base = 'https://stratai.io'
-  const url  = svc.canonical_url || `${base}/services/${svc.slug}`
+  // Renamed pages use their new URL as canonical, whatever the row's stored canonical says.
+  const url  = canonicalUrl(`/services/${servicePublicSlug(svc.slug)}/`)
   const seoOverride = SERVICES_SEO[params.slug]
   return {
     title:       seoOverride?.title       || svc.meta_title    || svc.title,
@@ -69,17 +82,20 @@ export default async function ServicePage({ params }) {
     getServices().catch(() => []),
     getCTAButtons().catch(() => ({})),
   ])
-  const startCta = ctas.services_start || { text: 'START THIS ENGAGEMENT →', href: '/contact' }
+  const startCta = ctas.services_start || { text: 'START THIS ENGAGEMENT →', href: '/contact/' }
   if(!svc) notFound()
   const images = svc.id ? await getContentImages('service',svc.id).catch(()=>[]) : []
-  const related = allSvcs.filter(s=>s.slug!==svc.slug).slice(0,3)
+  // Related: the other services in the menu (the same six pages the header links to)
+  const menuSlugs = new Set(MENU_SERVICES.map(m => m.slug))
+  const related = allSvcs.filter(s => s.slug !== svc.slug && menuSlugs.has(servicePublicSlug(s.slug))).slice(0,3)
+  const pubSlug = servicePublicSlug(svc.slug)
   const faqs = Array.isArray(svc.faqs) ? svc.faqs : []
     const schemas = [
-    serviceSchema(svc),
+    serviceSchema({ ...svc, slug: pubSlug }),
     breadcrumbSchema([
       { name: 'Home', url: '/' },
-      { name: 'Services', url: '/services' },
-      { name: svc.title, url: `/services/${svc.slug}` },
+      { name: 'Services', url: '/services/' },
+      { name: svc.title, url: `/services/${pubSlug}/` },
     ]),
     ...(faqs.length > 0 ? [faqSchema(faqs)] : []),
   ].filter(Boolean)
@@ -91,13 +107,12 @@ export default async function ServicePage({ params }) {
       ))}
     <div style={{background:'var(--bg)',minHeight:'100vh'}}>
       {/* Hero */}
-      <div style={{borderBottom:'1px solid var(--border)',padding:'80px 24px 64px',background:'var(--bg2)'}}>
-        <div style={{maxWidth:'1280px',margin:'0 auto'}}>
-          <Link href="/services" style={{fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--orange)',textDecoration:'none',letterSpacing:'0.08em',display:'inline-flex',alignItems:'center',gap:'6px',marginBottom:'28px'}}>← ALL SERVICES</Link>
-          {svc.icon && <div style={{fontSize:'44px',marginBottom:'18px'}}>{svc.icon}</div>}
-          <h1 style={{fontFamily:'var(--font-display)',fontSize:'clamp(32px,6vw,76px)',fontWeight:600,letterSpacing:'-0.04em',lineHeight:1.0,color:'var(--text)',marginBottom:'18px'}}>{svc.title.toUpperCase()}</h1>
+      <div style={{borderBottom:'1px solid var(--border)',padding:'var(--sec-y) 0 var(--sec-y-sm)',background:'var(--bg2)'}}>
+        <div style={{maxWidth:'1280px',margin:'0 auto',padding:'0 24px'}}>
+          <Link href="/services/" style={{fontFamily:'var(--font-mono)',fontSize:'12px',color:'var(--orange-ink)',textDecoration:'none',letterSpacing:'0.08em',display:'inline-flex',alignItems:'center',gap:'6px',marginBottom:'28px'}}>← ALL SERVICES</Link>
+          <h1 style={{fontFamily:'var(--font-display)',fontSize:'var(--fs-h1)',fontWeight:600,letterSpacing:'-0.04em',lineHeight:1.1,color:'var(--text)',marginBottom:'18px'}}>{svc.title}</h1>
           {svc.short_description && <p style={{fontSize:'18px',color:'var(--text2)',maxWidth:'560px',lineHeight:'1.65',marginBottom:'28px'}}>{svc.short_description}</p>}
-          <Link href={startCta.href} style={{display:'inline-flex',padding:'12px 28px',borderRadius:'9999px',background:'var(--orange)',fontFamily:'var(--font-mono)',fontSize:'11px',fontWeight:700,letterSpacing:'0.08em',color:'#fff',textDecoration:'none'}}>{startCta.text}</Link>
+          <Link href={finalInternalHref(startCta.href)} style={{display:'inline-flex',padding: '13px 24px', lineHeight: 1.2,borderRadius: 'var(--r-btn)',border:'1px solid var(--orange)',background:'var(--orange)',fontSize: 'var(--fs-card)',fontWeight: 600,color:'var(--on-orange)',textDecoration:'none'}}>{startCta.text}</Link>
         </div>
       </div>
       {/* Main image */}
@@ -107,16 +122,16 @@ export default async function ServicePage({ params }) {
         </div>
       )}
       {/* Content */}
-      {svc.content?.html && <div style={{maxWidth:'780px',margin:'0 auto',padding:'64px 24px 0'}}><div className="prose" dangerouslySetInnerHTML={{__html:svc.content.html}} /></div>}
+      {svc.content?.html && <div style={{maxWidth:'780px',margin:'0 auto',padding:'64px 24px 0'}}><div className="prose" dangerouslySetInnerHTML={{__html:rewriteInternalLinks(svc.content.html)}} /></div>}
       {/* Additional images */}
       {images.length>1 && (
         <div style={{maxWidth:'1280px',margin:'0 auto',padding:'48px 24px 0'}}>
-          <div style={{fontFamily:'var(--font-mono)',fontSize:'10px',color:'var(--text3)',letterSpacing:'0.1em',marginBottom:'18px'}}>GALLERY</div>
+          <div style={{fontFamily:'var(--font-mono)',fontSize:'12px',color:'var(--text3)',letterSpacing:'0.1em',marginBottom:'18px'}}>GALLERY</div>
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(260px,1fr))',gap:'10px'}}>
             {images.slice(1).map(img=>(
               <div key={img.id} style={{border:'1px solid var(--border)',borderRadius:'var(--r)',overflow:'hidden'}}>
                 <img src={img.public_url} alt={img.alt_text||''} style={{width:'100%',aspectRatio:'4/3',objectFit:'cover',display:'block'}} />
-                {img.caption && <div style={{padding:'8px 12px',fontFamily:'var(--font-mono)',fontSize:'10px',color:'var(--text3)',background:'var(--bg2)'}}>{img.caption}</div>}
+                {img.caption && <div style={{padding:'8px 12px',fontFamily:'var(--font-mono)',fontSize:'12px',color:'var(--text3)',background:'var(--bg2)'}}>{img.caption}</div>}
               </div>
             ))}
           </div>
@@ -125,13 +140,13 @@ export default async function ServicePage({ params }) {
       {/* FAQ Section */}
       {faqs.length > 0 && (
         <div style={{maxWidth:'780px',margin:'0 auto',padding:'64px 24px 0'}}>
-          <div style={{fontFamily:'var(--font-mono)',fontSize:'10px',color:'var(--orange)',letterSpacing:'0.12em',fontWeight:700,marginBottom:'20px'}}>FREQUENTLY ASKED QUESTIONS</div>
+          <div style={{fontFamily:'var(--font-mono)',fontSize:'12px',color:'var(--orange-ink)',letterSpacing:'0.12em',fontWeight:700,marginBottom:'20px'}}>FREQUENTLY ASKED QUESTIONS</div>
           <div style={{display:'flex',flexDirection:'column',gap:'1px',background:'var(--border)'}}>
             {faqs.map((faq, i) => (
               <details key={i} style={{background:'var(--bg)'}}>
                 <summary style={{padding:'16px 20px',cursor:'pointer',listStyle:'none',fontFamily:'var(--font-display)',fontSize:'16px',fontWeight:600,letterSpacing:'-0.02em',color:'var(--text)',display:'flex',alignItems:'center',justifyContent:'space-between',userSelect:'none'}}>
                   <span>{faq.question}</span>
-                  <span style={{fontFamily:'var(--font-mono)',fontSize:'18px',color:'var(--orange)',flexShrink:0,marginLeft:'12px'}}>+</span>
+                  <span style={{fontFamily:'var(--font-mono)',fontSize:'18px',color:'var(--orange-ink)',flexShrink:0,marginLeft:'12px'}}>+</span>
                 </summary>
                 <div style={{padding:'14px 20px 16px',fontSize:'15px',color:'var(--text2)',lineHeight:'1.75',borderTop:'1px solid var(--border)'}}>
                   {faq.answer}
@@ -144,14 +159,13 @@ export default async function ServicePage({ params }) {
       {/* Related */}
       {related.length>0 && (
         <div style={{maxWidth:'1280px',margin:'0 auto',padding:'64px 24px 0'}}>
-          <div style={{fontFamily:'var(--font-mono)',fontSize:'10px',color:'var(--text3)',letterSpacing:'0.1em',marginBottom:'18px'}}>OTHER SERVICES</div>
-          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1px',background:'var(--border)'}}>
+          <div style={{fontFamily:'var(--font-mono)',fontSize:'12px',color:'var(--text3)',letterSpacing:'0.1em',marginBottom:'18px'}}>OTHER SERVICES</div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,240px),1fr))',gap:'1px',background:'var(--border)'}}>
             {related.map(r=>(
-              <Link key={r.id} href={`/services/${r.slug}`} style={{display:'flex',gap:'12px',padding:'22px',background:'var(--bg)',textDecoration:'none',color:'inherit',alignItems:'flex-start'}}>
-                {r.icon && <span style={{fontSize:'20px',flexShrink:0}}>{r.icon}</span>}
+              <Link key={r.id} href={`/services/${servicePublicSlug(r.slug)}/`} style={{display:'flex',gap:'12px',padding:'22px',background:'var(--bg)',textDecoration:'none',color:'inherit',alignItems:'flex-start'}}>
                 <div>
-                  <div style={{fontFamily:'var(--font-display)',fontSize:'14px',fontWeight:600,letterSpacing:'-0.02em',color:'var(--text)',marginBottom:'5px'}}>{r.title}</div>
-                  <div style={{fontSize:'13px',color:'var(--text2)',lineHeight:'1.5'}}>{r.short_description?.slice(0,70)}…</div>
+                  <div style={{fontFamily:'var(--font-display)',fontSize:'14px',fontWeight:600,letterSpacing:'-0.02em',color:'var(--text)',marginBottom:'5px'}}>{SHOWN_TITLE[servicePublicSlug(r.slug)] || r.title}</div>
+                  <div style={{fontSize:'13px',color:'var(--text2)',lineHeight:'1.5'}}>{cutAtWord(r.short_description, 70)}</div>
                 </div>
               </Link>
             ))}
@@ -159,14 +173,14 @@ export default async function ServicePage({ params }) {
         </div>
       )}
       {/* Contact */}
-      <div style={{maxWidth:'1280px',margin:'0 auto',padding:'64px 24px 80px'}}>
+      <div className="own-cta" style={{maxWidth:'1280px',margin:'0 auto',padding:'64px 24px 80px'}}>
         <div style={{background:'var(--bg2)',border:'1px solid var(--border)',padding:'48px',display:'grid',gridTemplateColumns:'1fr 1fr',gap:'56px',alignItems:'start',borderRadius:'var(--r)'}}>
           <div>
-            <div style={{fontFamily:'var(--font-mono)',fontSize:'10px',color:'var(--orange)',letterSpacing:'0.1em',marginBottom:'12px'}}>GET STARTED</div>
-            <h2 style={{fontFamily:'var(--font-display)',fontSize:'clamp(24px,4vw,44px)',fontWeight:600,letterSpacing:'-0.04em',lineHeight:1.05,color:'var(--text)',marginBottom:'14px'}}>READY TO ENGAGE?</h2>
+            <div style={{fontFamily:'var(--font-mono)',fontSize:'12px',color:'var(--orange-ink)',letterSpacing:'0.1em',marginBottom:'12px'}}>GET STARTED</div>
+            <h2 style={{fontFamily:'var(--font-display)',fontSize:'var(--fs-h2)',fontWeight:600,letterSpacing:'-0.04em',lineHeight:1.15,color:'var(--text)',marginBottom:'14px'}}>Ready to engage?</h2>
             <p style={{color:'var(--text2)',fontSize:'15px',lineHeight:'1.7'}}>Tell us about your business and we&#39;ll design the right engagement.</p>
           </div>
-          <ContactForm source={`service-${svc.slug}`} />
+          <ContactForm sourcePage={`service-${pubSlug}`} />
         </div>
       </div>
     </div>

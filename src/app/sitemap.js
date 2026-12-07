@@ -1,6 +1,10 @@
 import { supabase } from '@/lib/supabase'
+import { INDUSTRIES, HIDDEN_SERVICES } from '@/lib/nav'
+import { SOLUTION_ORDER } from '@/lib/solutionsData'
+import { servicePublicSlug } from '@/lib/serviceSlugs'
+import { canonicalUrl } from '@/lib/seo'
 
-const BASE = 'https://stratai.io'
+// Every address is listed in its final form (https, no www, closing slash), as the 301 Redirect Sheet asks.
 
 async function published(table, columns = 'slug,updated_at') {
   const { data } = await supabase.from(table).select(columns).eq('status', 'published')
@@ -8,24 +12,27 @@ async function published(table, columns = 'slug,updated_at') {
 }
 
 const entry = (path, row, changeFrequency, priority) => ({
-  url: `${BASE}${path}`,
+  url: canonicalUrl(path || '/'),
   ...(row?.updated_at ? { lastModified: new Date(row.updated_at) } : {}),
   changeFrequency,
   priority,
 })
 
 export default async function sitemap() {
-  const [posts, caseStudies, services, claudeSolutions, resources] = await Promise.all([
+  const [posts, caseStudies, services, resources] = await Promise.all([
     published('posts'),
     published('case_studies'),
     published('services'),
-    published('claude_solutions'),
     published('resources', 'slug,updated_at,content'),
   ])
 
   const staticPages = [
     ['', 'weekly', 1.0],
-    ['/advantage-systems', 'monthly', 0.95],
+    ['/solutions', 'monthly', 0.95],
+    ...SOLUTION_ORDER.map(s => [`/solutions/${s}`, 'monthly', 0.9]),
+    ['/industries', 'monthly', 0.9],
+    ...INDUSTRIES.map(i => [`/industries/${i.slug}`, 'monthly', 0.85]),
+    ['/free-ai-audit', 'monthly', 0.95],
     ['/services', 'monthly', 0.9],
     ['/engagement-model', 'monthly', 0.9],
     ['/claude-partner', 'monthly', 0.9],
@@ -36,7 +43,8 @@ export default async function sitemap() {
     ['/blog', 'weekly', 0.85],
     ['/knowledge-hub', 'weekly', 0.8],
     ['/testimonials', 'monthly', 0.75],
-    ['/about', 'monthly', 0.8],
+    ['/vendor-domain-test', 'monthly', 0.6],
+    ['/about-us', 'monthly', 0.8],
     ['/contact', 'yearly', 0.7],
   ].map(([path, freq, priority]) => entry(path, null, freq, priority))
 
@@ -44,8 +52,9 @@ export default async function sitemap() {
     ...staticPages,
     ...posts.map(r => entry(`/blog/${r.slug}`, r, 'monthly', 0.75)),
     ...caseStudies.map(r => entry(`/case-studies/${r.slug}`, r, 'monthly', 0.8)),
-    ...services.map(r => entry(`/services/${r.slug}`, r, 'monthly', 0.8)),
-    ...claudeSolutions.map(r => entry(`/claude-solutions/${r.slug}`, r, 'monthly', 0.7)),
+    // Every service page, under its final slug. (The individual Claude Zone solution addresses are not pages: they redirect to /claude-solutions/.)
+    // Services taken off the site (HIDDEN_SERVICES) redirect to /services/, so they are not listed.
+    ...services.filter(r => !HIDDEN_SERVICES.includes(servicePublicSlug(r.slug))).map(r => entry(`/services/${servicePublicSlug(r.slug)}`, r, 'monthly', 0.8)),
     // Resource pages are placeholders until they have body content; listing empty pages would invite thin-content signals.
     ...resources.filter(r => r.content).map(r => entry(`/knowledge-hub/${r.slug}`, r, 'monthly', 0.6)),
   ]

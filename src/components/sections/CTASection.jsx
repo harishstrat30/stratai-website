@@ -12,14 +12,14 @@ export default function CTASection() {
     return () => obs.disconnect()
   }, [])
   return (
-    <section style={{ padding: '100px 24px', background: 'var(--bg-dark)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+    <section style={{ '--orange-ink': 'var(--orange)', '--text3': '#9A9B9D', padding: '100px 24px', background: 'var(--bg-dark)', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
       <div className="dot-grid" style={{ position: 'absolute', inset: 0, opacity: 0.15 }} />
-      <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: '700px', height: '700px', background: 'radial-gradient(circle, rgba(255,85,0,0.08) 0%, transparent 70%)', pointerEvents: 'none' }} />
+      <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: '700px', height: '700px', background: 'radial-gradient(circle, rgba(253,105,7,0.08) 0%, transparent 70%)', pointerEvents: 'none' }} />
       <div ref={ref} style={{ position: 'relative', zIndex: 1, opacity: 0, transform: 'translateY(24px)', transition: 'all 0.7s cubic-bezier(.16,1,.3,1)' }}>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '18px' }}>THE NEXT STEP</div>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(36px,7vw,80px)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.0, color: '#fff', marginBottom: '24px' }}>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '18px' }}>THE NEXT STEP</div>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h2)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.15, color: '#fff', marginBottom: '24px' }}>
           Ready to stop doing AI activity<br />
-          <span style={{ background: 'linear-gradient(135deg,var(--orange),#FF8C00,#FFD700)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+          <span style={{ background: 'linear-gradient(135deg,var(--orange),#FF8A3D)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
             and start building AI Advantage?
           </span>
         </h2>
@@ -27,19 +27,19 @@ export default function CTASection() {
           Start with a free half-day audit. We identify 3–5 high-value AI use cases specific to your business — no fee, no commitment.
         </p>
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '32px' }}>
-          <Link href="/contact" style={{ padding: '14px 32px', borderRadius: '9999px', background: 'var(--orange)', border: '1px solid var(--orange)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.08em', color: '#fff', textDecoration: 'none' }}>
+          <Link href="/contact/" style={{ padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', background: 'var(--orange)', border: '1px solid var(--orange)', fontSize: 'var(--fs-card)', fontWeight: 600, color: 'var(--on-orange)', textDecoration: 'none' }}>
             → Talk to Us
           </Link>
-          <Link href="/engagement-model" style={{ padding: '14px 32px', borderRadius: '9999px', background: 'transparent', border: '1px solid rgba(255,255,255,0.18)', fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600, letterSpacing: '0.08em', color: 'rgba(255,255,255,0.7)', textDecoration: 'none' }}>
+          <Link href="/engagement-model/" style={{ padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', background: 'transparent', border: '1px solid rgba(255,255,255,0.18)', fontSize: 'var(--fs-card)', fontWeight: 600, color: 'rgba(255,255,255,0.7)', textDecoration: 'none' }}>
             AI implementation roadmap →
           </Link>
         </div>
         <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/advantage-systems#qas" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>AI defect detection for manufacturers</Link>
-          <Link href="/advantage-systems#tas" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>AI predictive maintenance</Link>
-          <Link href="/advantage-systems#pas" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>AI supply chain services</Link>
-          <Link href="/services" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>AI consulting services for manufacturing</Link>
-          <Link href="/knowledge-hub" style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>Knowledge Hub</Link>
+          <Link href="/solutions/quality-ai/" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>AI defect detection for manufacturers</Link>
+          <Link href="/solutions/throughput-ai/" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>AI predictive maintenance</Link>
+          <Link href="/solutions/procurement-ai/" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>AI supply chain services</Link>
+          <Link href="/services/" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>AI consulting services for manufacturing</Link>
+          <Link href="/knowledge-hub/" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none' }}>Knowledge Hub</Link>
         </div>
       </div>
     </section>

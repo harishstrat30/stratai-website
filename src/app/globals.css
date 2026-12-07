@@ -1,31 +1,39 @@
 @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
-/* ── LIGHT THEME — white base, charcoal text, orange accent ── */
+/* ── LIGHT THEME — StratAI business-card palette (3 Dec 2026):
+   white #FEFEFE, pure black #000000, grey #5D5E60, orange #FD6907 (accent orange #FD630A).
+   The light greys and orange tints below are tints of those, used only for section bands, borders and soft panels. ── */
 :root {
   /* Backgrounds */
-  --bg:      #FFFFFF;
-  --bg2:     #F8F8F7;
-  --bg3:     #F2F1EF;
-  --bg4:     #E8E7E4;
-  --bg-dark: #0F0F0E;   /* for dark-hero sections */
+  --bg:      #FEFEFE;   /* card white */
+  --bg2:     #F5F5F5;   /* alternate section band (tint of the grey) */
+  --bg3:     #EEEEEE;
+  --bg4:     #E5E5E5;
+  --bg-dark: #0D0D0D;   /* near-black (4 Dec 2026): every large dark surface (hero, footer, dark sections). Pure #000 stays for text, the logo and small details. */
 
   /* Borders */
-  --border:  #E2E1DE;
-  --border2: #D4D3CF;
+  --border:  #E4E4E4;
+  --border2: #D2D2D2;
 
   /* Text */
-  --text:    #1A1917;
-  --text2:   #6B6A66;
-  --text3:   #A09E99;
+  --text:    #000000;   /* pure black: headings and main text */
+  --text2:   #5D5E60;   /* secondary grey: supporting descriptions */
+  --text3:   #5D5E60;   /* hints, placeholders, breadcrumbs: the brand grey, 6.3:1 on white and 5.2:1 on the light bands (was #8A8B8D, 3.4:1); dark sections re-set it below */
 
   /* Brand */
-  --orange:  #FF5500;
-  --orange2: #FF6A1F;
-  --orange-light: rgba(255,85,0,0.08);
-  --orange-border: rgba(255,85,0,0.2);
+  --orange:  #FD6907;   /* StratAI orange: logo, buttons, accents */
+  --orange2: #E85F00;   /* hover / pressed shade of the orange */
+  --orange-accent: #FD630A;   /* card accent orange: dividers, icons, frames */
+  --orange-ink: #B84400;      /* the orange for SMALL TEXT on light backgrounds (4.9:1 on white, 4.6:1+ on the light tints); use var(--orange) for big type, accents and buttons */
+  --on-orange: #000000;       /* text colour on orange buttons and pills (black on #FD6907 is 7.2:1; white would be 2.9:1) */
+  --orange-light: #FFF0E6;      /* soft orange panel tint (orange at ~8% on white) */
+  --pink-soft:    #FFE9DC;      /* soft orange for the menu option tiles */
+  --pink-deep:    #FFD9C2;      /* hover shade of that tint */
+  --sand-soft:    #FFF7F1;      /* a lighter orange tint for callouts */
+  --orange-border: rgba(253,105,7,0.2);
 
   /* Semantic */
-  --ok:      #16A34A;
+  --ok:      #15803D;
   --warn:    #D97706;
   --danger:  #DC2626;
   --info:    #2563EB;
@@ -35,9 +43,49 @@
   --font-mono:    'IBM Plex Mono', monospace;
   --font-body:    'Inter', sans-serif;
 
-  /* Radius */
-  --r:  8px;
-  --rs: 5px;
+  /* Type scale (3 Dec 2026): one set of sizes for every page.
+     12 label · 13 caption · 14 small · 15 card text and buttons · 16 body · 17 lead on phones · 18 lead · 22 sub-heading · 38 section heading · 56 page heading.
+     Headings: Chakra Petch, weight 600, sentence case, spacing -0.02em. Text: Inter. The mono face is for small labels, numbers and code only. */
+  --fs-h1:         clamp(34px, 4.6vw, 56px);   /* page heading */
+  --fs-h1-hero:    clamp(40px, 5.6vw, 68px);   /* home hero only */
+  --fs-h1-article: clamp(30px, 3.6vw, 44px);   /* blog and case-study titles */
+  --fs-h2:         clamp(26px, 3vw, 38px);     /* section heading */
+  --fs-h2-article: clamp(24px, 2.4vw, 28px);   /* section heading inside an article, case study or other long read */
+  --fs-stat:       clamp(30px, 3.4vw, 38px);   /* big figures in stat strips */
+  --fs-h3:         22px;                        /* sub heading (20 on phones) */
+  --fs-h3-sm:      18px;                        /* title of a compact card in a dense grid */
+  --fs-lead:       18px;                        /* intro paragraph under a heading (17 on phones) */
+  --fs-body:       16px;
+  --fs-card:       15px;
+  --fs-small:      14px;
+  --fs-cap:        13px;
+  --fs-label:      12px;                        /* smallest size on the site */
+  --h-weight:      600;
+  --h-track:       -0.02em;
+  --h-lh:          1.1;
+
+  /* Radius (4 Dec 2026): four sizes for every component. Hairline details (bars, bullets, code) may use 2 to 4 px; circles use 50%. */
+  --r-sm:   6px;      /* tags, small chips, thumbnails, inner elements of a card */
+  --r-btn:  9px;      /* every button and form field */
+  --r-card: 14px;     /* every card, panel and image frame */
+  --r-pill: 9999px;   /* filter chips, badges and status pills */
+  --r:  var(--r-btn);
+  --rs: var(--r-sm);
+
+  /* Spacing (4 Dec 2026): one scale. Section padding top and bottom uses three sizes (smaller on phones). */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --sec-y:    80px;   /* standard section */
+  --sec-y-sm: 56px;   /* compact band: strips, CTA bars, short sections */
+  --sec-y-lg: 96px;   /* hero and closing sections */
+  --gutter:   24px;   /* page side padding (20 on phones) */
+}
+
+@media (max-width: 768px) {
+  :root { --sec-y: 56px; --sec-y-sm: 44px; --sec-y-lg: 64px; --gutter: 20px; }
+}
+
+@media (max-width: 640px) {
+  :root { --fs-h3: 20px; --fs-lead: 17px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,11 +101,58 @@ body {
   overflow-x: hidden;
 }
 
+/* ── Headings: one weight, one letter-spacing, sentence case on every page (sizes come from the --fs-* tokens above) ── */
+h1, h2 { font-weight: var(--h-weight) !important; letter-spacing: var(--h-track) !important; }
+h1 { line-height: var(--h-lh) !important; text-transform: none !important; }
+h1, h2, h3 { text-wrap: balance; }
+/* Body text avoids a single word alone on its last line. */
+p, li, dd, blockquote, figcaption { text-wrap: pretty; }
+
+/* One closing band per page. A page that ends in its own call to action (audit band, diagnostic,
+   booking form) carries the class own-cta, and the footer "Your next move" band steps aside so two
+   bands never stack in front of the footer. Pages without their own CTA keep the footer band. */
+body:has(.own-cta) .footer-cta { display: none; }
+
+/* ── .cg: a card grid that never leaves a short last row ──
+   12 tracks. The number of cards picks the span, so 5 cards become 3 + 2 (the two share the row), 7 become 3 + 4, 10 become 3 + 3 + 4.
+   Add the class to any container whose children are cards; .cg-text and .cg-wide are for text-heavy or tall cards (4 become 2 x 2). */
+.cg { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.cg > * { grid-column: span 4; }
+.cg > :first-child:nth-last-child(1) { grid-column: span 6; }
+@media (min-width: 1101px) {
+  .cg > :first-child:nth-last-child(2),
+  .cg > :first-child:nth-last-child(2) ~ * { grid-column: span 6; }
+  .cg > :first-child:nth-last-child(4),
+  .cg > :first-child:nth-last-child(4) ~ * { grid-column: span 3; }
+  .cg-text > :first-child:nth-last-child(4),
+  .cg-text > :first-child:nth-last-child(4) ~ *,
+  .cg-wide > :first-child:nth-last-child(4),
+  .cg-wide > :first-child:nth-last-child(4) ~ * { grid-column: span 6; }
+  .cg > :first-child:nth-last-child(5) ~ :nth-child(n + 4) { grid-column: span 6; }
+  .cg > :first-child:nth-last-child(7) ~ :nth-child(n + 4) { grid-column: span 3; }
+  .cg > :first-child:nth-last-child(8),
+  .cg > :first-child:nth-last-child(8) ~ * { grid-column: span 3; }
+  .cg > :first-child:nth-last-child(10) ~ :nth-child(n + 7) { grid-column: span 3; }
+  .cg > :first-child:nth-last-child(11) ~ :nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .cg > * { grid-column: span 6; }
+  .cg > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .cg > * { grid-column: 1 / -1 !important; }
+}
+
 /* ── Dot grid — light version ── */
 .dot-grid {
   background-image: radial-gradient(var(--border) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
 }
+
+/* ── Dark backgrounds: small orange text uses the brand orange (7.2:1 on black), not the darker ink used on light ── */
+footer, .section-dark, .sp-dark, .hp-dark, .hp-herodark, .sv-herodark, .hp-calc { --orange-ink: var(--orange); --text3: #9A9B9D; }
+/* ...but light cards that sit inside those dark sections go back to the darker ink */
+.sv-card, .ab-cr article { --orange-ink: #B84400; --text3: #5D5E60; }
 
 /* ── Dark section helper ── */
 .section-dark {
@@ -87,8 +182,8 @@ body {
 
 /* ── Glow ── */
 @keyframes orangeGlow {
-  0%,100% { box-shadow: 0 0 20px rgba(255,85,0,0.15); }
-  50%      { box-shadow: 0 0 40px rgba(255,85,0,0.35); }
+  0%,100% { box-shadow: 0 0 20px rgba(253,105,7,0.15); }
+  50%      { box-shadow: 0 0 40px rgba(253,105,7,0.35); }
 }
 
 @keyframes scanLine {
@@ -113,23 +208,35 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
 
 /* ── Selection ── */
-::selection { background: var(--orange); color: #fff; }
+::selection { background: var(--orange); color: var(--on-orange); }
 
 /* ── Focus ── */
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 /* ── Prose ── */
-.prose { color: var(--text2); line-height: 1.8; }
-.prose h2 { color: var(--text); font-family: var(--font-display); font-size: clamp(1.4rem,3vw,1.9rem); font-weight: 600; letter-spacing: -0.03em; margin: 2rem 0 1rem; }
-.prose h3 { color: var(--text); font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; margin: 1.5rem 0 0.7rem; }
+.prose { color: var(--text2); font-size: 17px; line-height: 1.75; }
+.prose h2 { color: var(--text); font-family: var(--font-display); font-size: var(--fs-h2-article); line-height: 1.2; font-weight: 600; letter-spacing: var(--h-track); margin: 2rem 0 1rem; }
+.prose h3 { color: var(--text); font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.25; font-weight: 600; letter-spacing: var(--h-track); margin: 1.5rem 0 0.7rem; }
 .prose p  { margin-bottom: 1.25rem; }
 .prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
 .prose li { margin-bottom: 0.4rem; }
 .prose blockquote { border-left: 3px solid var(--orange); padding-left: 1.25rem; color: var(--text3); font-style: italic; margin: 1.5rem 0; }
 .prose strong { color: var(--text); font-weight: 600; }
+/* a bold label inside a dark CMS bar (the PHASE bars) keeps the bar's white text instead of turning black on dark */
+.prose [style*="color:#fff" i] strong, .prose [style*="color: #fff" i] strong, .prose [style*="color:#ffffff" i] strong { color: inherit; }
 .prose img { max-width: 100%; border-radius: var(--r); border: 1px solid var(--border); margin: 1.5rem 0; }
-.prose a { color: var(--orange); text-decoration: none; border-bottom: 1px solid var(--orange-border); transition: border-color 0.15s; }
+.prose a { overflow-wrap: anywhere; color: var(--orange-ink); text-decoration: none; border-bottom: 1px solid var(--orange-border); transition: border-color 0.15s; }
 .prose a:hover { border-color: var(--orange); }
+/* Text written in the CMS carries inline colours. Small orange text on white would be too faint, so it uses the darker
+   ink orange, and the text on an orange button/chip is black (the same two rules as the rest of the site). */
+.prose [style^="color:var(--orange)"], .prose [style*=";color:var(--orange)"], .prose [style*="; color:var(--orange)"], .prose [style^="color: var(--orange)"], .prose [style*=";color: var(--orange)"], .prose [style*="; color: var(--orange)"] { color: var(--orange-ink) !important; }
+.prose [style^="background:var(--orange)"], .prose [style*=";background:var(--orange)"], .prose [style*="; background:var(--orange)"], .prose [style^="background: var(--orange)"], .prose [style*=";background: var(--orange)"], .prose [style*="; background: var(--orange)"] { color: var(--on-orange) !important; border-bottom-color: transparent !important; }
+
+/* Text written in the CMS also carries odd inline sizes (0.7rem is 11.2 px). Nothing in the content goes under 12 px, and the
+   in-between sizes snap to the site's scale. */
+.prose [style*="font-size:0.7rem"], .prose [style*="font-size: 0.7rem"], .prose [style*="font-size:.7rem"], .prose [style*="font-size:0.72rem"] { font-size: 12px !important; }
+.prose [style*="font-size:0.8rem"], .prose [style*="font-size: 0.8rem"], .prose [style*="font-size:.8rem"] { font-size: 13px !important; }
+.prose [style*="font-size:0.85rem"], .prose [style*="font-size: 0.85rem"], .prose [style*="font-size:0.875rem"], .prose [style*="font-size: 0.875rem"], .prose [style*="font-size:0.9rem"], .prose [style*="font-size: 0.9rem"] { font-size: 14px !important; }
 
 /* ══════════════════════════════════════════════════════
    RESPONSIVE UTILITIES
@@ -148,8 +255,8 @@ body {
 @media (max-width: 768px) {
   /* Stack hero text */
   section[style*="minHeight: '100vh'"] h1 {
-    font-size: clamp(38px, 11vw, 60px) !important;
-    letter-spacing: -0.03em !important;
+    font-size: var(--fs-h1-hero) !important;
+    letter-spacing: var(--h-track) !important;
   }
 }
 
@@ -271,10 +378,18 @@ body {
    Breakpoints: 1200 tablet-landscape | 900 tablet | 640 large-phone | 480 phone
    ════════════════════════════════════════════════════════════════════════════ */
 
+/* ── Claude training "why us" row: 5 columns → 2 → 1 (it had no phone layout and scrolled sideways) ── */
+@media (max-width: 1100px) {
+  .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 560px) {
+  .why-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
 /* ── ContrastBlock: 2-col contrast → stack ── */
 @media (max-width: 768px) {
   .contrast-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 
@@ -412,7 +527,7 @@ body {
 /* ── Global: Section padding scale on mobile ── */
 @media (max-width: 768px) {
   /* Kill excessive top/bottom padding on mobile */
-  [style*="padding: '72px 24px'"],
+  [style*="padding: 'var(--sec-y) 24px'"],
   [style*="padding: '80px 24px'"],
   [style*="padding: '64px 24px'"] {
     padding: 44px 16px !important;
@@ -423,13 +538,6 @@ body {
 @media (max-width: 480px) {
   .contrast-signature {
     font-size: 18px !important;
-  }
-}
-
-/* ── Logo on mobile: scale down slightly ── */
-@media (max-width: 380px) {
-  .logo-wordmark {
-    font-size: 17px !important;
   }
 }
 
@@ -462,6 +570,21 @@ body {
 }
 .wa-float svg { width: 28px; height: 28px; fill: #fff; }
 
+/* Phone: a smaller WhatsApp button that steps aside while someone types in a form, and room under the footer text so it never covers it. */
+@media (max-width: 640px) {
+  .wa-float { width: 48px; height: 48px; bottom: 16px; right: 14px; }
+  .wa-float svg { width: 24px; height: 24px; }
+  body:has(input:focus, textarea:focus, select:focus) .wa-float { display: none; }
+  footer { padding-bottom: 64px; }
+}
+
+/* Tables that scroll sideways (see ScrollCue.jsx): a faded edge where there is more to see, plus a short caption. */
+.csd-tablewrap, .bt-tablewrap, .bt-svgwrap, .mk-cmp-wrap, .sv-vendor-wrap, .sp-table { -webkit-overflow-scrolling: touch; }
+[data-fade-r="1"]:not([data-fade-l="1"]) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+[data-fade-l="1"]:not([data-fade-r="1"]) { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+[data-fade-l="1"][data-fade-r="1"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
+[data-fade-r="1"]::after { content: "Swipe to see more →"; display: block; position: sticky; left: 0; width: max-content; padding: 8px 14px 10px; font-size: 12px; color: var(--text2); }
+
 /* ── Contact page responsive ── */
 @media (max-width: 768px) {
   .contact-grid {
@@ -472,5 +595,15 @@ body {
     padding-left: 0 !important;
     border-top: 1px solid var(--border) !important;
     padding-top: 32px !important;
+  }
+}
+
+/* ── Reduced motion: visitors who ask for less motion get no endless pulsing, scrolling or glowing ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

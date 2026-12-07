@@ -1,4 +1,5 @@
 import { prepareArticleHtml } from './prepareHtml'
+import { polishText, polishHtml } from '@/lib/textFixes'
 
 // Turns a database post (and, for hand-built posts, an article file) into the one shape NewTemplatePost renders.
 
@@ -10,18 +11,17 @@ function avatarFor(name = '', url) {
   return key ? LOCAL_AVATARS[key] : null
 }
 const fmtDate = d => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '')
-const dayGap = (a, b) => Math.abs(new Date(a) - new Date(b)) / 86400000
 
 // Closing call to action for posts whose own text has none (this replaces the old page's "WORK WITH US" bar).
 export const CLOSING_CTA = {
   t: 'cta',
   h: 'Want results like these in your plant?',
   p: 'In a free half-day audit, we show you where your plant is losing the most money and which AI use cases pay back fastest. No fee, no commitment.',
-  primary: { label: 'Book your free half-day plant audit', href: '/contact' },
+  primary: { label: 'Book your free AI audit', href: '/free-ai-audit/' },
   secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true },
 }
 
-const SIDEBAR_CTA = { h: 'Where is your plant losing money?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book the audit', href: '/contact' }
+const SIDEBAR_CTA = { h: 'Where is your plant losing money?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book your free AI audit', href: '/free-ai-audit/' }
 
 // Hand-built article (see posts/aiDefectDetection.js): content comes from the file, the rest from the database row.
 export function modelFromEntry(post, entry) {
@@ -33,7 +33,7 @@ export function modelFromEntry(post, entry) {
     hero: P.heroImage,
     author: { name: P.author.name, role: P.author.role, credentials: P.author.credentials, linkedin: P.author.linkedin, avatar: P.author.avatar, bio: P.author.bio },
     about: P.about || null,
-    metaLine: `${P.author.credentials} · Updated ${P.updated} · ${P.readMinutes} min read`,
+    metaLine: `${P.author.credentials} · ${P.readMinutes} min read`,
     takeaways: P.takeaways,
     blocks: BLOCKS,
     toc: [...BLOCKS.filter(b => b.t === 'h2' && b.toc).map(b => ({ id: b.id, label: b.toc })), { id: 'faqs', label: 'FAQs' }],
@@ -51,35 +51,39 @@ export function modelFromPost(post, { images = [], related = [], bundledCover = 
   const cover = post.featured_image_public_url || bundledCover
   const firstImage = cover ? null : images[0]
   const hero = cover ? { src: cover, alt: post.title } : firstImage ? { src: firstImage.public_url, alt: firstImage.alt_text || post.title } : null
-  const gallery = cover ? images : images.slice(1)
+  // With the bundled cover on top, the first uploaded image (the former top image) is replaced by it, so it is not repeated
+  // in the gallery; with a CMS cover the first uploaded image is ordinary content and stays.
+  const gallery = post.featured_image_public_url ? images : images.slice(1)
 
   const prepared = prepareArticleHtml(post.content?.html || '', { intro: post.excerpt || '' })
+  // the same text repairs as the body (src/lib/textFixes.js), applied to the words shown around it
   const faqs = (Array.isArray(post.faqs) ? post.faqs : []).filter(f => f && f.question && f.answer)
+    .map(f => ({ ...f, question: polishText(f.question), answer: polishHtml(f.answer) }))
   const showFaqSection = faqs.length > 0 && !prepared.hasFaq
 
   const published = fmtDate(post.published_at)
-  const updated = post.updated_at && post.published_at && dayGap(post.updated_at, post.published_at) > 1 ? fmtDate(post.updated_at) : ''
-  const takeaways = Array.isArray(post.key_takeaways) ? post.key_takeaways.filter(Boolean) : []
+  const takeaways = (Array.isArray(post.key_takeaways) ? post.key_takeaways.filter(Boolean) : []).map(t => (typeof t === 'string' ? polishText(t) : t))
+  const relatedPolished = related.map(r => ({ ...r, title: polishText(r.title || '') }))
   const sameAsIntro = post.summary && post.excerpt && post.summary.slice(0, 60) === post.excerpt.slice(0, 60)
 
   return {
     post, slug: post.slug,
-    title: post.title, intro: post.excerpt || '',
+    title: polishText(post.title || ''), intro: polishText(post.excerpt || ''),
     category: post.category_name || 'Knowledge Hub', categorySlug: post.category_slug,
     hero,
     author: post.author_name ? {
-      name: post.author_name, role: post.author_role, credentials: post.author_credentials,
-      linkedin: post.author_linkedin_url, avatar: avatarFor(post.author_name, post.author_avatar_url), bio: post.author_bio,
+      name: polishText(post.author_name), role: polishText(post.author_role || ''), credentials: polishText(post.author_credentials || ''),
+      linkedin: post.author_linkedin_url, avatar: avatarFor(post.author_name, post.author_avatar_url), bio: polishText(post.author_bio || ''),
     } : null,
-    metaLine: [post.author_credentials, published && `Published ${published}`, updated && `Updated ${updated}`, post.read_time_minutes && `${post.read_time_minutes} min read`].filter(Boolean).join(' · '),
-    overview: post.summary && !sameAsIntro ? post.summary : '',
+    metaLine: [polishText(post.author_credentials || ''), published && `Published ${published}`, post.read_time_minutes && `${post.read_time_minutes} min read`].filter(Boolean).join(' · '),
+    overview: post.summary && !sameAsIntro ? polishText(post.summary) : '',
     takeaways,
     html: prepared.html,
-    toc: [...prepared.toc, ...(showFaqSection ? [{ id: 'faqs', label: 'FAQs' }] : [])],
+    toc: [...prepared.toc.map(e => ({ ...e, label: polishText(e.label || '') })), ...(showFaqSection ? [{ id: 'faqs', label: 'FAQs' }] : [])],
     faqs, faqHeading: 'Frequently asked questions', showFaqSection,
     closingCta: !prepared.hasCta,
     gallery,
-    related,
+    related: relatedPolished,
     sidebarCta: SIDEBAR_CTA,
     schemaPost: post,
     schemaFaqs: faqs,

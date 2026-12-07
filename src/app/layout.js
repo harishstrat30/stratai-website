@@ -2,8 +2,9 @@ import { DEFAULT_OG_IMAGE } from '@/lib/og'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import ScrollCue from '@/components/layout/ScrollCue'
 import { getSettings } from '@/lib/supabase'
-import { orgSchema, websiteSchema, serializeSchema } from '@/lib/schema'
+import { orgSchema, localBusinessSchema, websiteSchema, serializeSchema } from '@/lib/schema'
 
 export const revalidate = 60
 
@@ -106,6 +107,11 @@ export default async function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeSchema(orgSchema()) }}
         />
+        {/* Local business schema — sitewide (same name, address and phone as the footer) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeSchema(localBusinessSchema()) }}
+        />
         {/* Website schema — sitewide */}
         <script
           type="application/ld+json"
@@ -116,6 +122,7 @@ export default async function RootLayout({ children }) {
         <Header />
         <main>{children}</main>
         <Footer />
+        <ScrollCue />
         {/* WhatsApp Float Button */}
         <a
           href="https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20came%20across%20your%20website%20and%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems%20for%20my%20business."
