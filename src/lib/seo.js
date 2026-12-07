@@ -1,5 +1,6 @@
 import { DEFAULT_OG_IMAGE } from './og'
 import { finalInternalHref } from './urlRules'
+import { fitMeta } from './seoFit'
 
 // Page tags that follow the "StratAI 301 Redirect Sheet" rules: every page has a canonical address with the closing slash,
 // https and no www, and its own Open Graph / Twitter title, description and url (never the site-wide defaults).
@@ -29,6 +30,7 @@ const imageUrls = images => (images || []).map(i => (typeof i === 'string' ? i :
 // description, and the canonical and og:url are always the final address.
 export function withSocial(meta, path, { type } = {}) {
   const url = canonicalUrl(path)
+  meta = fitMeta(meta, url.slice(SITE.length))   // title and description kept within what search results show (src/lib/seoFit.js)
   const og = meta.openGraph || {}
   const tw = meta.twitter || {}
   const title = og.title || titleText(meta.title)

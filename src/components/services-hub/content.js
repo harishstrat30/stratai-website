@@ -15,7 +15,7 @@ export const META = {
 export const HERO = {
   eyebrow: 'AI consulting & implementation · Coimbatore, India',
   sub: 'AI strategy, development and implementation services for manufacturers in India.',
-  intro: 'offers four AI services — strategy, Zoho CRM AI, marketing automation and e-commerce AI — delivered by one Coimbatore team from roadmap to a system your people use every day.',
+  intro: 'offers four AI services (strategy, Zoho CRM AI, marketing automation and e-commerce AI), delivered by one Coimbatore team from roadmap to a system your people use every day.',
   askH: 'What do you need help with?',
   chips: [
     ['I need an AI roadmap', '#ai-strategy-consulting'],
@@ -76,16 +76,16 @@ export const SERVICES = {
     {
       id: 'ai-strategy-consulting', slug: 'ai-strategy-consulting', stage: '01 · Strategy', name: 'AI strategy consulting', sample: 'usecases',
       h3: 'AI strategy consulting: know where AI pays back first',
-      lead: 'AI strategy consulting gives you a ranked AI roadmap tied to P&L outcomes — which use cases to build, in what order, with what data — before you spend on technology.',
+      lead: 'AI strategy consulting gives you a ranked AI roadmap tied to P&L outcomes: which use cases to build, in what order and with what data, before you spend on technology.',
       bullets: ['Diagnostic of operations, systems and data maturity', 'Use cases ranked by P&L impact', 'Roadmap aligned to management’s goals'],
-      get: 'A ranked AI investment roadmap — not a slide deck of possibilities.',
+      get: 'A ranked AI investment roadmap, not a slide deck of possibilities.',
       powers: [SOL.all],
       read: [['AI implementation strategy for manufacturing', post('ai-implementation-strategy-manufacturing')], ['What AI consulting costs in India', post('ai-consulting-cost-for-manufacturing-india')]],
     },
     {
       id: 'autonomous-agent-systems', slug: 'autonomous-agent-systems', stage: '02 · Build', name: 'Autonomous agent systems', sample: 'agent',
       h3: 'Autonomous agent systems: AI that works inside your ERP',
-      lead: 'We build custom AI agents on Claude that read your ERP, email and shop-floor data and act on it — chasing orders, drafting buyer updates, comparing quotes.',
+      lead: 'We build custom AI agents on Claude that read your ERP, email and shop-floor data and act on it: chasing orders, drafting buyer updates, comparing quotes.',
       bullets: ['Multi-agent systems connected to ERP, MES and email', 'Human approval on every important action', 'Monitoring and improvement after go-live'],
       get: 'Agents in production on your systems, not a demo.',
       powers: [SOL.delivery, SOL.procurement],
@@ -94,7 +94,7 @@ export const SERVICES = {
     {
       id: 'knowledge-architecture', slug: 'knowledge-architecture', stage: '03 · Build', name: 'Manufacturing knowledge architecture', sample: 'kb',
       h3: 'Manufacturing knowledge architecture: answers in seconds',
-      lead: 'We turn SOPs, catalogues, machine manuals and years of email into an AI knowledge base your team can ask in plain language — with the source shown for every answer.',
+      lead: 'We turn SOPs, catalogues, machine manuals and years of email into an AI knowledge base your team can ask in plain language, with the source shown for every answer.',
       // The PDF's middle bullet, "Search in English, Tamil and other languages", is marked [CONFIRM], so it is left out until confirmed.
       bullets: ['SOP, catalogue and manual ingestion', 'Answers cite the source document'],
       get: 'One trusted place for plant knowledge that survives staff turnover.',
@@ -113,7 +113,7 @@ export const SERVICES = {
     {
       id: 'marketing-automation', slug: 'marketing-automation', stage: '05 · Grow', name: 'AI marketing automation', sample: 'whatsapp',
       h3: 'AI marketing automation: the right message, every time',
-      lead: 'We build automated customer journeys on WhatsApp, email and SMS — reorder reminders, win-backs, launches — using platforms like MoEngage, WATI and Interakt.',
+      lead: 'We build automated customer journeys on WhatsApp, email and SMS (reorder reminders, win-backs and launches) using platforms like MoEngage, WATI and Interakt.',
       bullets: ['Customer segments from your order data', 'Automated WhatsApp and email journeys', 'Campaign reporting tied to revenue'],
       get: 'Repeat orders that happen without manual follow-up.',
       powers: [SOL.revenue],
@@ -129,12 +129,6 @@ export const SERVICES = {
       read: [['Shopify AI automation in India', post('shopify-ai-automation-india')], ['E-commerce customer intelligence case study', '/case-studies/ai-ecommerce-customer-intelligence-automation/']],
     },
   ],
-}
-
-export const CLAUDE = {
-  h2: 'Claude services from an Anthropic partner',
-  p: 'As a member of the Anthropic Claude Partner Network, we implement Claude inside manufacturing workflows and train teams to use it well.',
-  links: [['Claude implementation', '/claude-implementation/'], ['Claude training', '/claude-training/'], ['Partner details', '/claude-partner/']],
 }
 
 export const VENDOR = {
@@ -170,7 +164,7 @@ export const PROOF = {
 
 export const TEAM = {
   h2: 'An AI development company in Coimbatore, serving all of India',
-  p: 'Our team works from Saravanampatti, Coimbatore — on site in Coimbatore, Tirupur and Erode, and with clients in Chennai, Bengaluru, Kochi and across India.',
+  p: 'Our team works from Saravanampatti, Coimbatore. We work on site in Coimbatore, Tirupur and Erode, and with clients in Chennai, Bengaluru, Kochi and across India.',
   visit: ['Visit or contact our Coimbatore office →', '/contact/'],
   leadsH: 'Who leads your engagement',
   about: ['About StratAI →', '/about-us/'],
@@ -206,7 +200,7 @@ export const AUDIT = {
 
 export const GUIDES = {
   h2: 'Guides on choosing AI consulting services',
-  p: 'Read before you hire any AI partner — including us.',
+  p: 'Read before you hire any AI partner, including us.',
   items: [
     { tag: 'Buyer’s guide', t: 'AI consulting services for manufacturing firms in India', slug: 'ai-consulting-services-for-manufacturing-firms-in-india' },
     { tag: 'Mid-market', t: 'AI consulting for mid-market manufacturers', slug: 'ai-consulting-for-mid-market-manufacturers-india' },

@@ -25,7 +25,7 @@ export function Crumbs({ items, dark }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', url: '/' }, ...items])} />
-      <nav aria-label="Breadcrumb" style={{ ...mono, fontSize: '12px', letterSpacing: '0.06em', color: dark ? 'rgba(255,255,255,.6)' : 'var(--text3)', marginBottom: '22px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+      <nav aria-label="Breadcrumb" className="crumbs-nav" style={{ ...mono, fontSize: '12px', letterSpacing: '0.06em', color: dark ? 'rgba(255,255,255,.6)' : 'var(--text3)', marginBottom: '22px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
         <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link>
         {items.map((c, i) => (
           <span key={c.url} style={{ display: 'inline-flex', gap: '8px' }}>
@@ -168,13 +168,18 @@ export async function PostCards({ slugs }) {
 }
 
 // A bordered card used for lists of solutions, industries and services.
-export function LinkCard({ href, kicker, title, text, cta = 'Learn more →' }) {
+// align: the cards of one grid row share their title, text and link rows (CSS subgrid), so a title that wraps to two lines
+// in one card never pushes its neighbours' text out of line. Use it on a .cg grid of LinkCards without a kicker.
+export function LinkCard({ href, kicker, title, text, cta = 'Learn more →', align = false }) {
+  const layout = align
+    ? { display: 'grid', gridRow: 'span 3', gridTemplateRows: 'subgrid', rowGap: 0 }
+    : { display: 'flex', flexDirection: 'column' }
   return (
-    <Link href={href} className="cs-card" style={{ display: 'flex', flexDirection: 'column', padding: '26px', border: '1px solid var(--border)', borderRadius: 'var(--r-card)', background: 'var(--bg)', textDecoration: 'none', color: 'inherit' }}>
+    <Link href={href} className="cs-card" style={{ ...layout, padding: '26px', border: '1px solid var(--border)', borderRadius: 'var(--r-card)', background: 'var(--bg)', textDecoration: 'none', color: 'inherit' }}>
       {kicker && <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', letterSpacing: '0.08em', marginBottom: '12px' }}>{kicker}</div>}
       <h3 style={{ ...display, fontSize: 'var(--fs-h3)', fontWeight: 600, lineHeight: 1.2, color: 'var(--text)', margin: '0 0 10px' }}>{title}</h3>
       <p style={{ fontSize: '15px', lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 18px' }}>{text}</p>
-      <span style={{ marginTop: 'auto', fontSize: '14px', fontWeight: 600, color: 'var(--orange-ink)' }}>{cta}</span>
+      <span style={{ ...(align ? { alignSelf: 'end' } : { marginTop: 'auto' }), fontSize: '14px', fontWeight: 600, color: 'var(--orange-ink)' }}>{cta}</span>
     </Link>
   )
 }

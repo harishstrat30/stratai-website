@@ -32,7 +32,7 @@ body:has(.sp) .footer-cta{display:none}
 .sp-crumb{font-size:14px;color:var(--text2);margin:0 0 36px}
 .sp-crumb a{color:var(--orange-ink);text-decoration:underline;text-underline-offset:3px}
 .sp-h1{font-family:var(--font-display);font-size:var(--fs-h1);line-height:var(--h-lh);letter-spacing:var(--h-track);font-weight:var(--h-weight);margin:0 0 24px;max-width:960px;text-wrap:balance}
-.sp-h1 em{font-style:normal;color:var(--orange)}
+.sp-h1 em{font-style:normal;color:var(--orange-lg)}
 .sp-hero .sp-lead{font-size:var(--fs-lead);color:var(--text);max-width:760px}
 .sp-hero .sp-lead b{font-weight:700}
 .sp-ask{margin:30px 0 12px;font-size:15px;font-weight:600}
@@ -75,7 +75,7 @@ body:has(.sp) .footer-cta{display:none}
 .sp-matrix td:first-child,.sp-matrix th:first-child{text-align:left}
 .sp-pill{display:inline-block;padding:4px 12px;border-radius:var(--r-pill);font-size:13px;font-weight:700;white-space:nowrap}
 .sp-pill.start{background:var(--orange);color:var(--on-orange)}
-.sp-pill.next{background:var(--orange-light);color:#A04000}
+.sp-pill.next{background:var(--orange-light);color:#B84400}
 .sp-dash{color:var(--text3)}
 
 /* systems */
@@ -188,7 +188,7 @@ body:has(.sp) .footer-cta{display:none}
 
 ${SAMPLE_CSS}
 /* the mock screens are shared with the home page, which uses warmer tints; here they follow the site's neutral greys */
-.sp .hp-sv{background:#FAFAFA}
+.sp .hp-sv{background:#F5F5F5}
 .sp .hp-r,.sp .hp-foot{border-top-color:#EEEEEE}
 .sp .hp-hb u{background:#EEEEEE}
 .sp .hp-bars i{background:#D2D2D2}

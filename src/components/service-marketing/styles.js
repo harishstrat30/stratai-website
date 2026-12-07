@@ -49,7 +49,7 @@ export const MARKETING_CSS = SERVICES_CSS + `
 .mk-ch-h span{font-weight:400;color:var(--ok);font-size:12px}
 .mk-b{margin:0;padding:8px 11px;border-radius:var(--r-btn);font-size:12px;line-height:1.4;background:#fff;max-width:92%}
 .mk-b.btn{text-align:center;color:#1E4F9C;font-weight:600;border-top:1px solid var(--line);border-radius:0 0 var(--r-btn) var(--r-btn);margin-top:-8px}
-.mk-b.me{justify-self:end;background:#DCF7C5}
+.mk-b.me{justify-self:end;background:#E7F5EC}
 .mk-b.or{background:var(--orange);color:var(--on-orange);max-width:100%}
 .mk-stats{display:grid;gap:8px}
 .mk-stats div{background:#fff;border-radius:var(--r-btn);padding:10px 12px}
@@ -67,7 +67,7 @@ export const MARKETING_CSS = SERVICES_CSS + `
 .mk-row.on{border-left-color:var(--orange)}
 .mk-row b{font-weight:700;margin-right:6px}
 .mk-auth{display:flex;gap:8px}
-.mk-auth span{padding:2px 9px;border-radius:var(--r-pill);background:#DDF3E5;color:#14683A;font-size:12px;font-weight:700}
+.mk-auth span{padding:2px 9px;border-radius:var(--r-pill);background:#E7F5EC;color:#166534;font-size:12px;font-weight:700}
 .mk-note{font-size:12px;color:var(--text2)}
 .mk-note.blue{color:#1E4F9C;font-weight:600}
 .mk-push{display:flex;gap:10px;align-items:center;background:#fff;border-radius:var(--r-btn);padding:10px 12px}

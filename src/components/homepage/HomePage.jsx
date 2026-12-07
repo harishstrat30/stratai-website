@@ -6,8 +6,8 @@ import Calculator from './Calculator'
 import HeroBackdrop from './HeroBackdrop'
 import { HeroForm, AuditForm } from './AuditForms'
 import {
-  PHONE_DISPLAY, PHONE_TEL, EMAIL, WHATSAPP, ADDRESS_LINES, MAP_SRC,
-  HERO, GLANCE, STATS, CLIENTS, DIFFERENT, SOLUTIONS, INDUSTRIES, SERVICES, CLAUDE, HOW, CASES, REVIEWS, TEAM,
+  PHONE_DISPLAY, PHONE_TEL, EMAIL, WHATSAPP, ADDRESS_LINES, MAP_SRC, MAP_LINK,
+  HERO, GLANCE, STATS, CLIENTS, DIFFERENT, SOLUTIONS, INDUSTRIES, SERVICES, HOW, CASES, REVIEWS, TEAM,
   LOCATION, HUB, FAQ, AUDIT,
 } from './content'
 
@@ -31,7 +31,7 @@ function Hero() {
       {/* The site header has its own partner/phone strip on wide screens, so this one only shows on phones and tablets */}
       <div className="hp-strip">
         <div className="hp-wrap">
-          <span>Member of the <Link href="/claude-partner/">Anthropic Claude Partner Network</Link></span>
+          <span><Link href="/claude-partner/">Anthropic Registered Partner</Link></span>
           <span><a href={PHONE_TEL}>{PHONE_DISPLAY}</a> · Coimbatore, Tamil Nadu</span>
         </div>
       </div>
@@ -196,26 +196,9 @@ function Services() {
   )
 }
 
-function ClaudeZone() {
-  return (
-    <section className="hp-dark hp-sec" id="claude-zone" aria-labelledby="hp-claude">
-      <div className="hp-wrap hp-two">
-        <div>
-          <span className="hp-eyebrow">{CLAUDE.eyebrow}</span>
-          <h2 className="hp-h2" id="hp-claude">{CLAUDE.h2}</h2>
-          <p className="hp-lead hp-claude-p">{CLAUDE.p} <Link href={CLAUDE.announce[1]}>{CLAUDE.announce[0]}</Link>.</p>
-        </div>
-        <div className="hp-links">
-          {CLAUDE.links.map(([t, h]) => <Link key={t} href={h}>{t} <span aria-hidden="true">→</span></Link>)}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function How() {
   return (
-    <section className="hp-cream hp-sec" id="how-we-work" aria-labelledby="hp-how">
+    <section className="hp-white hp-sec" id="how-we-work" aria-labelledby="hp-how">
       <div className="hp-wrap">
         <Head eyebrow={HOW.eyebrow} h2={HOW.h2} id="hp-how" />
         <div className="hp-grid hp-g3">
@@ -305,7 +288,7 @@ function Team({ team }) {
             const linkedin = row?.linkedin_url
             return (
               <article className="hp-member" key={m.key}>
-                <div className="hp-photo">{photo ? <img src={photo} alt={m.name} loading="lazy" decoding="async" /> : <span>{initials(m.name)}</span>}</div>
+                <div className="hp-photo">{photo ? <img src={photo} alt={m.name} width="200" height="200" loading="lazy" decoding="async" /> : <span>{initials(m.name)}</span>}</div>
                 <div>
                   <h3>{m.name}</h3>
                   <p>{m.role}</p>
@@ -336,6 +319,7 @@ function Location() {
           <address>{ADDRESS_LINES.map(l => <span key={l}>{l}<br /></span>)}</address>
           <div className="row"><a href={PHONE_TEL}>{PHONE_DISPLAY}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
           <div className="hp-map"><iframe src={MAP_SRC} title="StratAI office on Google Maps" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><MapPin /></div>
+          <a className="hp-a hp-maplink" href={MAP_LINK} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
         </div>
       </div>
     </section>
@@ -423,7 +407,6 @@ export default function HomePage({ team = [], covers = {} }) {
       <Solutions />
       <Industries />
       <Services />
-      <ClaudeZone />
       <How />
       <Cases />
       <Band />

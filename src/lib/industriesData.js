@@ -10,7 +10,7 @@ export const INDUSTRY_PAGES = {
     solutions: ['throughput-ai', 'quality-ai', 'procurement-ai'],
     cases: [],
     note: 'Textile spinning and cotton value-added manufacturing is on our client list (Precot).',
-    // Precot has no case study of its own yet; its deployments are described on the Claude Partner page, so that is where this links.
+    // Precot has no case study of its own yet; its deployments are described on the Registered Partner page, so that is where this links.
     work: {
       href: '/claude-partner/',
       kicker: 'PRECOT LIMITED',

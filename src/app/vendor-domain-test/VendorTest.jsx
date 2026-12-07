@@ -7,7 +7,7 @@ import { rankVendors, biggestRisk } from './scoring'
 const mono = { fontFamily: 'var(--font-mono)', letterSpacing: '0.08em', textTransform: 'uppercase' }
 const display = { fontFamily: 'var(--font-display)', letterSpacing: '-0.03em' }
 const VERDICT_STYLE = {
-  strong: { bg: '#E7F5EC', fg: '#166B38', bd: '#B9E0C7' },
+  strong: { bg: '#E7F5EC', fg: '#166534', bd: '#B9E0C7' },
   probe: { bg: '#FFF4DD', fg: '#8A5A00', bd: '#F2D9A0' },
   insufficient: { bg: '#FDE9E7', fg: '#A32619', bd: '#F3C2BC' },
 }
@@ -135,7 +135,7 @@ function Scorecard({ vendors, setVendors, scored, total, onShow, onReset }) {
             <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', marginBottom: '8px' }}>Layer {l.num} of 05</div>
             <h3 style={{ ...display, fontSize: 'var(--fs-h3)', fontWeight: 700, margin: '0 0 12px', color: 'var(--text)' }}>{l.name}</h3>
             <p style={{ fontSize: '15px', lineHeight: 1.6, color: 'var(--text)', margin: '0 0 8px' }}><strong>Ask:</strong> {l.ask}</p>
-            <p style={{ fontSize: '14px', lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 4px' }}><strong style={{ color: '#166B38' }}>Strong answer:</strong> {l.strong}</p>
+            <p style={{ fontSize: '14px', lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 4px' }}><strong style={{ color: '#166534' }}>Strong answer:</strong> {l.strong}</p>
             <p style={{ fontSize: '14px', lineHeight: 1.6, color: 'var(--text2)', margin: '0 0 16px' }}><strong style={{ color: '#A32619' }}>Weak answer:</strong> {l.weak}</p>
             {vendors.map((v, vi) => {
               const s = v.scores[li]

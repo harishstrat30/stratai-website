@@ -1,9 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
-import { createClient } from '@supabase/supabase-js'
+import { supabase as sb } from '@/lib/supabase'
 import { FORM, PHONE_DISPLAY, WHATSAPP } from './content'
-
-const sb = createClient('https://cinlfqmiiabwmeunowol.supabase.co', 'sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo')
 
 // Hero form: "Tell us where it hurts". Saves a row in `leads` (email is NOT NULL there, so the PDF's
 // four fields got a fifth: work email). `source` is saved so these leads can be told apart in the CMS.

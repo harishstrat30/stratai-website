@@ -7,12 +7,13 @@ export const PHONE_TEL = 'tel:+919600971045'
 export const EMAIL = 'harish@stratai.io'
 export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
 export const ADDRESS_LINES = ['Suite #P3A-025, Viya Workspace Phase 3,', 'No. 4-5/2, Shri Maharishi Tech Park,', 'Om Namasivaya Nagar, Thudiyalur Road,', 'Saravanampatti, Coimbatore 641035, Tamil Nadu, India']
-export const MAP_SRC = 'https://www.google.com/maps?q=11.0786422,76.9995455(Viya%20Workspace%20Phase%203)&z=17&output=embed'
+export const MAP_SRC = 'https://www.google.com/maps?q=Viya+Workspace+Phase-3+Saravanampatti+Coimbatore&ll=11.0786422,76.9995455&z=17&output=embed'
+export const MAP_LINK = 'https://www.google.com/maps?cid=11204835657350253965'   // the office's Google listing (opens in Google Maps)
 
 export const HERO = {
   eyebrow: 'AI consulting & implementation · Coimbatore, India',
-  tagline: 'StratAI — Coimbatore’s AI company for manufacturers.',
-  body: 'builds AI systems for India’s mid-market manufacturers — cutting rejections, delays and cost — and stays until results show in your P&L, typically within 6 months.',
+  tagline: 'StratAI is Coimbatore’s AI company for manufacturers.',
+  body: 'builds AI systems for India’s mid-market manufacturers to cut rejections, delays and cost, and stays until results show in your P&L, typically within 6 months.',
   reviewer: 'Harish Kumaar Anandaraj',
   reviewerRole: 'AI Tech Strategist',
   updated: '1 December 2026',
@@ -23,7 +24,7 @@ export const HERO = {
 export const GLANCE = [
   ['Legal entity', 'Stratworks Consulting LLP'],
   ['Headquarters', 'Saravanampatti, Coimbatore 641035'],
-  ['Partner status', 'Anthropic Claude Partner Network member', '/claude-partner/'],
+  ['Partner status', 'Anthropic Registered Partner', '/claude-partner/'],
   ['Focus', 'AI strategy & implementation for mid-market manufacturers'],
   ['Industries', 'Textiles, garments, jewellery, D2C/FMCG, medical devices'],
   ['Engagement', 'Free audit → 1-month deep dive → retainer'],
@@ -54,7 +55,7 @@ export const CLIENTS = [
 
 export const DIFFERENT = {
   h2: 'How is StratAI different from a typical AI consulting firm?',
-  p: 'Most AI consulting ends when the pilot is delivered. StratAI is measured on P&L impact and stays on retainer — design, build and implementation — until the system is used on the shop floor.',
+  p: 'Most AI consulting ends when the pilot is delivered. StratAI is measured on P&L impact and stays on retainer, through design, build and implementation, until the system is used on the shop floor.',
   typical: { h: 'Typical AI consulting', items: ['Experiments and pilots', 'Measured in activities delivered', 'Project ends at hand-over', 'Advice without accountability'] },
   stratai: { h: 'StratAI AI Advantage Systems', items: ['Systems with a defined business outcome', 'Measured in P&L impact', 'Long-term retainer until it works', 'Design + build + implement, board to shop floor'] },
 }
@@ -99,19 +100,6 @@ export const SERVICES = {
   ],
 }
 
-export const CLAUDE = {
-  eyebrow: 'Claude Zone',
-  h2: 'Anthropic Claude partner for manufacturers in India',
-  p: 'StratAI is a member of the Anthropic Claude Partner Network. We implement Claude inside manufacturing workflows and train teams to use it safely.',
-  announce: ['Read the announcement', '/blog/stratai-anthropic-claude-partner-network-india-manufacturing/'],
-  links: [
-    ['Claude partner programme', '/claude-partner/'],
-    ['Claude implementation', '/claude-implementation/'],
-    ['Claude training for teams', '/claude-training/'],
-    ['Claude solutions', '/claude-solutions/'],
-  ],
-}
-
 export const HOW = {
   eyebrow: 'How we work',
   h2: 'How does an AI engagement with StratAI work?',
@@ -152,7 +140,7 @@ export const REVIEWS = {
 export const TEAM = {
   eyebrow: 'Who builds your AI',
   h2: 'The team behind StratAI',
-  p: 'Strategy, technology and people-change expertise in one team — because AI in a factory fails when any of the three is missing.',
+  p: 'Strategy, technology and people-change expertise in one team, because AI in a factory fails when any of the three is missing.',
   link: 'About StratAI and how we work →',
   members: [
     { key: 'palani', name: 'Palani', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-avatar.webp' },
@@ -164,7 +152,7 @@ export const TEAM = {
 export const LOCATION = {
   eyebrow: 'Coimbatore & beyond',
   h2: 'An AI development company in Coimbatore, working on factory floors across South India',
-  p1: 'Our team is based in Saravanampatti, Coimbatore — close to the textile, garment, pump, foundry and jewellery clusters of Tamil Nadu. We work on site in Coimbatore, Tirupur and Erode, and with clients in Chennai, Bengaluru, Kochi and across India, plus buying houses in Europe and the UK.',
+  p1: 'Our team is based in Saravanampatti, Coimbatore, close to the textile, garment, pump, foundry and jewellery clusters of Tamil Nadu. We work on site in Coimbatore, Tirupur and Erode, and with clients in Chennai, Bengaluru, Kochi and across India, plus buying houses in Europe and the UK.',
   p2: 'Looking for AI consulting in Kochi or Kerala? We serve Kerala manufacturers from Coimbatore, about three hours away.',
   talk: 'Talk to us',
   org: 'StratAI — Stratworks Consulting LLP',
@@ -196,7 +184,7 @@ export const FAQ = {
     { q: 'How much does AI consulting cost for a manufacturer in India?', a: 'It depends on scope. The first half-day audit is free; the 1-month deep dive and retainer are quoted after the audit. See our', more: ['guide to AI consulting costs in India', '/blog/ai-consulting-cost-for-manufacturing-india/'] },
     { q: 'How long before AI shows results in our P&L?', a: 'StratAI targets measurable P&L impact within 6 months of the build starting.', more: ['How we measure AI success', '/blog/how-to-measure-ai-success-manufacturing/'] },
     { q: 'What happens in the free AI audit?', a: 'In half a day we review your operations and give you 3–5 AI use cases ranked by P&L impact, with no fee and no commitment.', more: ['Book your free AI audit', '/free-ai-audit/'] },
-    { q: 'Is StratAI an Anthropic Claude partner?', a: 'StratAI is a member of the Anthropic Claude Partner Network and builds Claude-based systems for manufacturers.', more: ['About our Claude partnership', '/claude-partner/'] },
+    { q: 'Is StratAI an Anthropic Registered Partner?', a: 'StratAI is an Anthropic Registered Partner and builds Claude-based systems for manufacturers.', more: ['About our partnership', '/claude-partner/'] },
     { q: 'Which industries does StratAI work with?', a: 'Textile spinning, garment manufacturing, jewellery manufacturing, D2C and FMCG manufacturing, and medical devices.', more: ['See all industries', '/industries/'] },
     { q: 'Is StratAI the same as Strats360, StratApps or Strategi?', a: 'No. StratAI (stratai.io) is operated by Stratworks Consulting LLP, Coimbatore, and is not affiliated with Strats360 Technolabs, StratApps Solutions or Strategi Automation Solutions.' },
   ],

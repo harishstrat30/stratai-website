@@ -1,11 +1,10 @@
 import { withSocial } from '@/lib/seo'
-import { createClient } from '@supabase/supabase-js'
+import { supabase as sb } from '@/lib/supabase'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import AuthorBlock from '@/components/ui/AuthorBlock'
 import { rewriteInternalLinks } from '@/lib/urlRules'
-
-const sb = createClient('https://cinlfqmiiabwmeunowol.supabase.co','sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo')
+import { TYPE_COLORS } from '@/lib/typeColors'
 
 export async function generateStaticParams() {
   const { data } = await sb.from('resources').select('slug').eq('status','published')
@@ -13,20 +12,18 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }) {
-  const { data } = await sb.from('resources').select('title,excerpt,resource_type').eq('slug', params.slug).eq('status','published').single()
+  const { data } = await sb.from('resources').select('title,excerpt,resource_type,content').eq('slug', params.slug).eq('status','published').single()
   if (!data) return {}
   return withSocial({
     title: { absolute: `${data.title} | StratAI™` },
     description: data.excerpt || '',
+    // a resource without body text is a placeholder: kept out of search results (and out of the sitemap) until it has content
+    ...(data.content ? {} : { robots: { index: false, follow: true } }),
   }, `/knowledge-hub/${params.slug}/`)
 }
 
 
 
-const TYPE_COLORS = {
-  blog:'#FD6907', checklist:'#16A34A', ebook:'#2563EB', podcast:'#7C3AED',
-  template:'#5D5E60', video:'#DC2626', webinar:'#0891B2', whitepaper:'#475569',
-}
 
 export default async function HubItemPage({ params }) {
   const { data: raw } = await sb.from('resources').select('*').eq('slug', params.slug).eq('status', 'published').single()

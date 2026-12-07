@@ -2,7 +2,7 @@ import Link from 'next/link'
 import AuditForm from '../solutions/AuditForm'
 import { ABOUT_CSS } from './styles'
 import {
-  PHONE_DISPLAY, PHONE_TEL, WHATSAPP, EMAIL, MAP_SRC, META, HERO, GLANCE, STORY, FIVE, LEVELS, NUMBERS, TEAM, CLIENTS, CREDENTIALS, WHERE, FAQ, AUDIT, EXPLORE,
+  PHONE_DISPLAY, PHONE_TEL, WHATSAPP, EMAIL, MAP_SRC, MAP_LINK, META, HERO, GLANCE, STORY, FIVE, LEVELS, NUMBERS, TEAM, CLIENTS, CREDENTIALS, WHERE, FAQ, AUDIT, EXPLORE,
 } from './content'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
@@ -143,7 +143,7 @@ function Team() {
               <div className="mk-chips">{m.tags.map(t => <span key={t} className="mk-chip">{t}</span>)}</div>
               <div className="lk">
                 <a href={m.linkedin} {...ext}>LinkedIn profile</a>
-                <Link href={m.more[1]}>{m.more[0]}</Link>
+                {m.more && <Link href={m.more[1]}>{m.more[0]}</Link>}
               </div>
             </article>
           ))}
@@ -206,7 +206,7 @@ function Where() {
           <div className="ab-addr">
             <b>{WHERE.card.name}</b>
             <address>{WHERE.card.address}</address>
-            <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <Link href="/contact/">Contact page</Link>
+            <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <Link href="/contact/">Contact page</Link> · <a href={MAP_LINK} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
           </div>
         </div>
         <div className="ab-map">

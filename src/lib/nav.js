@@ -55,7 +55,7 @@ export const CLAUDE_ZONE = [
   { href: '/claude-solutions/',      name: 'Claude Solutions',      desc: 'Ready-to-deploy Claude agents for manufacturing, sales, finance and e-commerce' },
   { href: '/claude-implementation/', name: 'Claude Implementation', desc: 'Enterprise Claude deployment on your systems and data' },
   { href: '/claude-training/',       name: 'Claude Training',       desc: 'Claude AI workshops and upskilling for your teams' },
-  { href: '/claude-partner/',        name: 'Claude Partner',        desc: "Member of Anthropic's Claude Partner Network" },
+  { href: '/claude-partner/',        name: 'Registered Partner',      desc: 'Anthropic Registered Partner' },
 ]
 
 export const HOW_WE_WORK = [

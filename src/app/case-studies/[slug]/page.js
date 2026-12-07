@@ -2,10 +2,10 @@ import { canonicalUrl } from '@/lib/seo'
 import { ogImages } from '@/lib/og'
 import { rewriteInternalLinks } from '@/lib/urlRules'
 import { polishHtml, polishText } from '@/lib/textFixes'
+import { fitMeta } from '@/lib/seoFit'
 import { harmonizeStyles } from '@/components/blog/prepareHtml'
 import { caseStudySchema, blogPostSchema, breadcrumbSchema, faqSchema, serializeSchema } from '@/lib/schema'
-import { getContentImages } from '@/lib/supabase'
-import { createClient } from '@supabase/supabase-js'
+import { getContentImages, supabase as sb } from '@/lib/supabase'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import AuthorBlock from '@/components/ui/AuthorBlock'
@@ -18,7 +18,6 @@ import { CASE_STRUCTURE, buildFallback } from '../structure'
 import { SECTIONS_CSS, CaseParts, Scoreboard, ChapterBar, visibleParts } from '../Sections'
 
 export async function generateStaticParams() {
-  const sb = createClient('https://cinlfqmiiabwmeunowol.supabase.co','sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo')
   const { data } = await sb.from('case_studies').select('slug').eq('status','published')
   return (data || []).map(r => ({ slug: r.slug }))
 }
@@ -33,11 +32,6 @@ const CASE_STUDIES_SEO = {
     description: 'StratAI case study: how a mid-market manufacturer achieved measurable P&L impact through AI implementation across quality, throughput, and procurement operations.',
   },
 }
-
-const sb = createClient(
-  'https://cinlfqmiiabwmeunowol.supabase.co',
-  'sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo'
-)
 
 async function getCaseStudyFull(slug) {
   const { data } = await sb
@@ -87,7 +81,7 @@ export async function generateMetadata({ params }) {
   // Post-backed case studies keep their blog URL as canonical so the two pages are not duplicates. Always with the closing slash.
   const url  = canonicalUrl(cs.canonical_url || `/case-studies/${cs.slug}/`)
   const seoOverride = CASE_STUDIES_SEO[params.slug]
-  return {
+  return fitMeta({
     title:       seoOverride?.title       || cs.meta_title    || cs.title,
     description: seoOverride?.description || cs.meta_description || cs.challenge?.slice(0, 160) || '',
     robots:      cs.robots        || 'index,follow',
@@ -106,7 +100,7 @@ export async function generateMetadata({ params }) {
       description: cs.og_description || cs.meta_description || '',
       images: [cs.og_image_url || '/og'],
     },
-  }
+  }, `/case-studies/${params.slug}/`)
 }
 
 // Page-specific layout (shared card/form styles come from ../shared).

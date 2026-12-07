@@ -20,7 +20,7 @@ export const HERO = {
   sub: 'AI strategy consulting & transformation roadmaps for manufacturers in India.',
   intro: 'AI strategy services tell you which AI use cases to build first, in what order and with what data — ranked by P&L impact —',
   intro2: 'then our team builds the top one with you.',
-  tags: ['Starts with a free half-day audit', 'Use cases ranked by P&L', 'Strategy + build, one team', 'Anthropic Claude partner'],
+  tags: ['Starts with a free half-day audit', 'Use cases ranked by P&L', 'Strategy + build, one team', 'Anthropic Registered Partner'],
   reviewer: 'Palani',
   reviewerRole: 'Strategy & Growth (MBA, IIM Bangalore)',
   formEyebrow: 'Free · half a day · no commitment',

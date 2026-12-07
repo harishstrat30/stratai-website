@@ -15,8 +15,8 @@ export const ENGAGE_CSS = ECOMMERCE_CSS + `
 .hw-hz-h span{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;color:var(--text3)}
 .hw-hz-bars,.hw-hz-lab{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .hw-hz-bars{align-items:end;height:178px;border-bottom:1px solid var(--line)}
-.hw-hz-bars i{display:block;border-radius:4px 4px 0 0;background:#CFCFCF}
-.hw-hz-bars i.p{background:#FFC4A3}
+.hw-hz-bars i{display:block;border-radius:4px 4px 0 0;background:#D2D2D2}
+.hw-hz-bars i.p{background:#FFD9C2}
 .hw-hz-bars i.p2{background:#FF8A3D}
 .hw-hz-bars i.o{background:var(--orange)}
 .hw-hz-lab{margin-top:10px;text-align:center}
@@ -24,8 +24,8 @@ export const ENGAGE_CSS = ECOMMERCE_CSS + `
 .hw-hz-lab small{display:block;margin-top:2px;font-size:12px;line-height:1.25;color:var(--text2)}
 .hw-hz-leg{display:grid;grid-template-columns:1.4fr 1fr .8fr;gap:8px;margin-top:18px}
 .hw-hz-leg span{padding:9px 10px;border-radius:var(--r-btn);text-align:center;font-size:12px;font-weight:600;line-height:1.3}
-.hw-hz-leg .g{background:#F0F0F0;color:var(--text2)}
-.hw-hz-leg .p{background:var(--orange-light);color:#A04000}
+.hw-hz-leg .g{background:#EEEEEE;color:var(--text2)}
+.hw-hz-leg .p{background:var(--orange-light);color:#B84400}
 .hw-hz-leg .o{background:var(--orange);color:var(--on-orange)}
 
 /* at a glance table */
@@ -33,8 +33,8 @@ export const ENGAGE_CSS = ECOMMERCE_CSS + `
 .hw-glance td:first-child i{display:inline-block;width:34px;font-style:normal;font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--orange-ink)}
 .hw-glance td:first-child b{font-weight:700}
 .hw-fee{display:inline-block;padding:3px 11px;border-radius:var(--r-pill);background:var(--bg3);font-size:12px;font-weight:700;color:var(--text2)}
-.hw-fee.free{background:#DDF3E5;color:#14683A}
-.hw-fee.retainer{background:var(--orange-light);color:#A04000}
+.hw-fee.free{background:#E7F5EC;color:#166534}
+.hw-fee.retainer{background:var(--orange-light);color:#B84400}
 
 /* roadmap card */
 .hw-rcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:28px}

@@ -6,6 +6,7 @@ import NewTemplatePost from '@/components/blog/NewTemplatePost'
 import { NEW_TEMPLATE_POSTS, withPostOverrides } from '@/components/blog/registry'
 import { modelFromEntry, modelFromPost } from '@/components/blog/models'
 import { polishText } from '@/lib/textFixes'
+import { fitMeta } from '@/lib/seoFit'
 
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs()
@@ -34,8 +35,8 @@ const BLOG_SEO = {
     description: 'Most manufacturers operate blind. Learn how AI performance monitoring and analytics eliminate the production black box — giving CXOs real-time OEE, downtime and shop floor visibility.',
   },
   'stratai-anthropic-claude-partner-network-india-manufacturing': {
-    title: 'StratAI Joins Anthropic Claude Partner Network — AI Consulting for Indian Manufacturers | StratAI™',
-    description: 'StratAI is now an Anthropic Claude Partner Network member — expanding AI consulting services and Claude-powered implementations for mid-market manufacturing companies across India.',
+    title: 'StratAI Is an Anthropic Registered Partner — AI Consulting for Indian Manufacturers | StratAI™',
+    description: 'StratAI is now an Anthropic Registered Partner — expanding AI consulting services and Claude-powered implementations for mid-market manufacturing companies across India.',
   },
   'ai-in-manufacturing-why-most-cxos-invest-and-never-see-it-in-the-pl': {
     title: 'Why Most Manufacturing CXOs Invest in AI and Never See It in the P&L | StratAI™',
@@ -47,6 +48,10 @@ const BLOG_SEO = {
 // unless a cover was uploaded in the CMS. The post's own uploaded images (the old top image) go to the gallery under the article.
 const bundledCoverFor = slug => `/blog-covers/${slug}.webp`
 
+// Three posts were saved with the small square logo as their share image; those fall back to the site's share image (/og) like posts with none.
+const shareImage = u => (u && !/logo/i.test(u) ? u : null)
+
+const fix = (s) => (s ? polishText(s) : s)   // the same word repairs as the page text (partner title, spellings) for the social cards
 const withBrandSuffix =(t) => `${t.replace(/(\s*\|\s*StratAI™?)+\s*$/i, '').trim()} | StratAI™`
 
 export async function generateMetadata({ params }) {
@@ -56,28 +61,28 @@ export async function generateMetadata({ params }) {
   const url  = canonicalUrl(p.canonical_url || `/blog/${p.slug}/`)
   const nt = NEW_TEMPLATE_POSTS[params.slug]?.POST
   const seoOverride = nt ? { title: nt.title, description: nt.metaDescription } : BLOG_SEO[params.slug]
-  return {
-    title:       { absolute: withBrandSuffix(seoOverride?.title || p.meta_title || p.title) },
-    description: seoOverride?.description || p.meta_description || p.excerpt || '',
+  return fitMeta({
+    title:       { absolute: withBrandSuffix(fix(seoOverride?.title || p.meta_title || p.title)) },
+    description: fix(seoOverride?.description || p.meta_description || p.excerpt || ''),
     robots:      p.robots        || 'index,follow',
     alternates:  { canonical: url },
     ...(p.author_name ? { authors: [{ name: polishText(p.author_name), url: p.author_linkedin_url || undefined }] } : {}),
     other: { 'content-language': 'en-IN' },
     openGraph: {
-      title:       p.og_title       || p.meta_title    || p.title,
-      description: p.og_description || p.meta_description || p.excerpt || '',
+      title:       fix(p.og_title       || p.meta_title    || p.title),
+      description: fix(p.og_description || p.meta_description || p.excerpt || ''),
       url,
       siteName: 'StratAI',
       type: 'article',
-      images: ogImages(p.og_image_url),
+      images: ogImages(shareImage(p.og_image_url)),
     },
     twitter: {
       card:        'summary_large_image',
-      title:       p.og_title       || p.meta_title    || p.title,
-      description: p.og_description || p.meta_description || '',
-      images: [p.og_image_url || '/og'],
+      title:       fix(p.og_title       || p.meta_title    || p.title),
+      description: fix(p.og_description || p.meta_description || ''),
+      images: [shareImage(p.og_image_url) || '/og'],
     },
-  }
+  }, url.replace(/^https?:\/\/[^/]+/, ''))
 }
 
 // "Keep reading": up to three other posts from the same category, topped up with the newest posts.

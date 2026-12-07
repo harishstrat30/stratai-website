@@ -122,7 +122,7 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
 
         @keyframes czpulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.55)} }
         @keyframes float { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-8px)} }
@@ -191,22 +191,20 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
         }
 
         .cz-section-label {
-          font-family:'IBM Plex Mono',monospace;
+          font-family:'Inter',sans-serif;
           font-size:12px;
-          letter-spacing:.12em;
+          font-weight:600;
+          letter-spacing:.1em;
           text-transform:uppercase;
           color:${CZT};
         }
 
         .det-open { animation: detailIn .35s cubic-bezier(.32,.72,0,1) both; }
 
-        .faq-item { border-radius:var(--r-card); overflow:hidden; margin-bottom:6px; }
-        .faq-q { padding:14px 18px; cursor:pointer; font-size:14px; font-weight:500; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#F5F5F5; transition:background .12s; }
-        .faq-q:hover { background:#EEEEEE; }
-        .faq-icon { width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #E4E4E4;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:all .2s; }
-        .faq-item.open .faq-icon { background:${CZ}; color:var(--on-orange); border-color:${CZ}; transform:rotate(45deg); }
-        .faq-a { max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease; background:#fff; }
-        .faq-item.open .faq-a { max-height:300px; padding:0 18px 14px; }
+        /* Questions are always open (same layout as the FAQ on every other page): no plus sign, and a long answer is never cut off. */
+        .faq-item { padding:16px 0; border-bottom:1px solid #EEEEEE; }
+        .faq-q { font-family:'Chakra Petch',sans-serif; font-size:var(--fs-card); font-weight:600; line-height:1.35; color:#000000; margin:0 0 6px; }
+        .faq-a { font-family:'Inter',sans-serif; font-size:var(--fs-small); line-height:1.7; color:#5D5E60; margin:0; }
 
         @media(max-width:860px){
           .cz-hero-grid { grid-template-columns:1fr!important; gap:40px!important; }
@@ -285,7 +283,7 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
             <div className="cz-hero-right" style={{ animation: 'slideUp .6s .18s ease both' }}>
               <div style={{ position: 'relative' }}>
                 {/* Main card */}
-                <div style={{ background: '#fff', borderRadius: 'var(--r-card)', padding: '32px', boxShadow: '0 8px 48px rgba(0,0,0,.10), 0 0 0 1px rgba(0,0,0,.06)', animation: 'float 6s ease-in-out infinite' }}>
+                <div style={{ '--orange-ink': '#B84400', '--text3': '#5D5E60', background: '#fff', borderRadius: 'var(--r-card)', padding: '32px', boxShadow: '0 8px 48px rgba(0,0,0,.10), 0 0 0 1px rgba(0,0,0,.06)', animation: 'float 6s ease-in-out infinite' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
                     <div style={{ width: '36px', height: '36px', borderRadius: 'var(--r-btn)', background: CZL, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px', fontFamily: "'Chakra Petch',sans-serif", fontWeight: 700, color: CZT }}>AI</div>
                     <div>
@@ -293,15 +291,15 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
                       <div style={{ fontFamily: "'Inter',sans-serif", fontSize: '12px', color: 'var(--text3)' }}>by stratai.io</div>
                     </div>
                     <div style={{ marginLeft: 'auto', display: 'flex', gap: '4px' }}>
-                      {['#ff6b6b','#ffd93d','#6bcb77'].map(c => <div key={c} style={{ width: '8px', height: '8px', borderRadius: '50%', background: c }}/>)}
+                      {['#DC2626','#D97706','#166534'].map(c => <div key={c} style={{ width: '8px', height: '8px', borderRadius: '50%', background: c }}/>)}
                     </div>
                   </div>
 
                   {/* Mock solution items */}
                   {[
                     { label: 'Shop floor Decision Mode', tag: 'Manufacturing', color: CZ, ink: CZT },
-                    { label: 'E-commerce Intelligence', tag: 'Operations', color: '#2563eb', ink: '#1D4ED8' },
-                    { label: 'Mailbox Intel Reports', tag: 'Finance', color: '#15803D', ink: '#166534' },
+                    { label: 'E-commerce Intelligence', tag: 'Operations', color: '#2563eb', ink: '#1E4F9C' },
+                    { label: 'Mailbox Intel Reports', tag: 'Finance', color: '#166534', ink: '#166534' },
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', borderRadius: 'var(--r-card)', background: i === 0 ? CZL : '#F5F5F5', marginBottom: '6px', border: i === 0 ? `1px solid ${CZB}` : '1px solid transparent', transition: 'all .15s' }}>
                       <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: item.color, flexShrink: 0 }} />
@@ -351,7 +349,7 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
       </div>
 
       {/* ════ CARDS GRID ════ */}
-      <section style={{ background: '#FAFAFA', padding: 'var(--sec-y-sm) 0 var(--sec-y)' }}>
+      <section style={{ background: '#F5F5F5', padding: 'var(--sec-y-sm) 0 var(--sec-y)' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
 
           {/* Section header */}
@@ -361,7 +359,7 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
                 {activeFilter === 'all' ? 'All solutions' : activeFilter} · {filtered.length} available
               </div>
               <h2 style={{ fontFamily: "'Chakra Petch',sans-serif", fontSize: 'var(--fs-h2)', fontWeight: 700, letterSpacing: '-.03em', color: '#000000', lineHeight: 1.15 }}>
-                Pick your deployment. <em style={{ fontStyle: 'italic', color: CZ }}>Ship fast.</em>
+                Pick your deployment. <em style={{ fontStyle: 'italic', color: CZT }}>Ship fast.</em>
               </h2>
             </div>
           </RevealBlock>
@@ -424,12 +422,12 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
                         <div style={{ marginTop: 'auto' }}>
                           {(s.tools_mentioned || []).length > 0 && (
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '14px' }}>
-                              {(s.tools_mentioned || []).slice(0, 2).map(t => <span key={t} className="cz-tag" style={{ background: 'rgba(22,163,74,.07)', color: '#15803D', border: '1px solid rgba(22,163,74,.15)' }}>{polishText(t)}</span>)}
+                              {(s.tools_mentioned || []).slice(0, 2).map(t => <span key={t} className="cz-tag" style={{ background: 'rgba(22,101,52,.07)', color: '#166534', border: '1px solid rgba(22,101,52,.15)' }}>{polishText(t)}</span>)}
                             </div>
                           )}
                           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', paddingTop: '14px', borderTop: '1px solid #EEEEEE' }}>
                             {s.claude_model && <span className="cz-tag" style={{ background: '#EEEEEE', color: 'var(--text2)', border: '1px solid #E4E4E4' }}>{polishText(s.claude_model)}</span>}
-                            {s.implementation_time && <span className="cz-tag" style={{ background: 'rgba(22,163,74,.07)', color: '#15803D', border: '1px solid rgba(22,163,74,.15)' }}>{s.implementation_time}</span>}
+                            {s.implementation_time && <span className="cz-tag" style={{ background: 'rgba(22,101,52,.07)', color: '#166534', border: '1px solid rgba(22,101,52,.15)' }}>{s.implementation_time}</span>}
                             <span style={{ marginLeft: 'auto', color: CZT, fontSize: '16px', transition: 'transform .18s', transform: isHov ? 'translateX(4px)' : '' }}>→</span>
                           </div>
                         </div>
@@ -568,8 +566,8 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
 
               {/* Short answer */}
               {detail.short_answer && (
-                <div style={{ borderLeft: '3px solid #16a34a', background: 'rgba(22,163,74,.05)', borderRadius: '0 var(--r-card) var(--r-card) 0', padding: '16px 20px', marginBottom: '20px' }}>
-                  <div style={{ fontFamily: "'Inter',sans-serif", fontSize: '13px', fontWeight: 600, color: '#15803D', marginBottom: '8px' }}>Quick answer</div>
+                <div style={{ borderLeft: '3px solid #166534', background: 'rgba(22,163,74,.05)', borderRadius: '0 var(--r-card) var(--r-card) 0', padding: '16px 20px', marginBottom: '20px' }}>
+                  <div style={{ fontFamily: "'Inter',sans-serif", fontSize: '13px', fontWeight: 600, color: '#166534', marginBottom: '8px' }}>Quick answer</div>
                   <div style={{ fontSize: '14px', lineHeight: 1.75, fontWeight: 500, color: '#000000', fontFamily: "'Inter',sans-serif" }}>{detail.short_answer}</div>
                 </div>
               )}
@@ -588,7 +586,7 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
                   <div className="cz-section-label" style={{ marginBottom: '14px', paddingBottom: '10px', borderBottom: '1px solid #E4E4E4' }}>Key takeaways</div>
                   {detail.key_takeaways.map((t, i) => (
                     <div key={i} style={{ display: 'flex', gap: '14px', padding: '12px 0', borderBottom: '1px solid #EEEEEE' }}>
-                      <span style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: '12px', color: CZT, fontWeight: 600, flexShrink: 0, marginTop: '2px', minWidth: '22px' }}>0{i + 1}</span>
+                      <span style={{ fontFamily: "'Chakra Petch',sans-serif", fontSize: '14px', color: CZT, fontWeight: 700, flexShrink: 0, minWidth: '24px' }}>0{i + 1}</span>
                       <span style={{ fontSize: '14px', lineHeight: 1.75, color: '#5D5E60', fontFamily: "'Inter',sans-serif" }}>{polishText(t)}</span>
                     </div>
                   ))}
@@ -630,7 +628,7 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
                       Book a free 30-min call.<br/><em style={{ fontStyle: 'italic', color: CZ }}>Let's make this happen.</em>
                     </div>
                     <div style={{ display: 'flex', gap: '18px', marginTop: '16px', flexWrap: 'wrap' }}>
-                      {['Production in 28 days', 'No pilots — real deployment', 'India-specific AI context'].map(p => (
+                      {['Production in 28 days', 'No pilots, real deployment', 'India-specific AI context'].map(p => (
                         <div key={p} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'rgba(255,255,255,.6)', fontFamily: "'Inter',sans-serif" }}>
                           <span style={{ color: CZ, fontSize: '12px' }}>✓</span>{p}
                         </div>
@@ -654,7 +652,7 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
                           <div key={id}>
                             <label style={{ display: 'block', fontFamily: "'Inter',sans-serif", fontSize: '13px', fontWeight: 600, color: 'var(--text2)', marginBottom: '6px' }}>{ph}</label>
                             <input type={type} placeholder={ph} value={form[id]} onChange={e => setForm(f => ({ ...f, [id]: e.target.value }))}
-                              style={{ width: '100%', border: '1px solid #E4E4E4', borderRadius: 'var(--r-btn)', padding: '10px 13px', fontSize: '13px', color: '#000000', background: '#FAFAFA', outline: 'none', fontFamily: "'Inter',sans-serif", transition: 'border-color .15s' }}
+                              style={{ width: '100%', border: '1px solid #E4E4E4', borderRadius: 'var(--r-btn)', padding: '10px 13px', fontSize: '13px', color: '#000000', background: '#F5F5F5', outline: 'none', fontFamily: "'Inter',sans-serif", transition: 'border-color .15s' }}
                               onFocus={e => e.target.style.borderColor = CZ}
                               onBlur={e => e.target.style.borderColor = '#E4E4E4'}/>
                           </div>
@@ -665,7 +663,7 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
                           <div key={id}>
                             <label style={{ display: 'block', fontFamily: "'Inter',sans-serif", fontSize: '13px', fontWeight: 600, color: 'var(--text2)', marginBottom: '6px' }}>{ph}</label>
                             <input type={type} placeholder={ph} value={form[id]} onChange={e => setForm(f => ({ ...f, [id]: e.target.value }))}
-                              style={{ width: '100%', border: '1px solid #E4E4E4', borderRadius: 'var(--r-btn)', padding: '10px 13px', fontSize: '13px', color: '#000000', background: '#FAFAFA', outline: 'none', fontFamily: "'Inter',sans-serif", transition: 'border-color .15s' }}
+                              style={{ width: '100%', border: '1px solid #E4E4E4', borderRadius: 'var(--r-btn)', padding: '10px 13px', fontSize: '13px', color: '#000000', background: '#F5F5F5', outline: 'none', fontFamily: "'Inter',sans-serif", transition: 'border-color .15s' }}
                               onFocus={e => e.target.style.borderColor = CZ}
                               onBlur={e => e.target.style.borderColor = '#E4E4E4'}/>
                           </div>
@@ -674,7 +672,7 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
                       <div style={{ marginBottom: '14px' }}>
                         <label style={{ display: 'block', fontFamily: "'Inter',sans-serif", fontSize: '13px', fontWeight: 600, color: 'var(--text2)', marginBottom: '6px' }}>What do you want to automate?</label>
                         <textarea value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))} placeholder="Briefly describe the problem or workflow…" rows={3}
-                          style={{ width: '100%', border: '1px solid #E4E4E4', borderRadius: 'var(--r-btn)', padding: '10px 13px', fontSize: '13px', color: '#000000', background: '#FAFAFA', outline: 'none', resize: 'vertical', fontFamily: "'Inter',sans-serif", lineHeight: 1.6, transition: 'border-color .15s' }}
+                          style={{ width: '100%', border: '1px solid #E4E4E4', borderRadius: 'var(--r-btn)', padding: '10px 13px', fontSize: '13px', color: '#000000', background: '#F5F5F5', outline: 'none', resize: 'vertical', fontFamily: "'Inter',sans-serif", lineHeight: 1.6, transition: 'border-color .15s' }}
                           onFocus={e => e.target.style.borderColor = CZ}
                           onBlur={e => e.target.style.borderColor = '#E4E4E4'}/>
                       </div>
@@ -696,14 +694,10 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
 }
 
 function FaqItem({ q, a }) {
-  const [open, setOpen] = useState(false)
   return (
-    <div className={`faq-item${open ? ' open' : ''}`}>
-      <div className="faq-q" onClick={() => setOpen(!open)}>
-        <span>{q}</span>
-        <span className="faq-icon">+</span>
-      </div>
-      <div className="faq-a"><p style={{ fontSize: '13px', lineHeight: 1.75, color: '#5D5E60', fontFamily: "'Inter',sans-serif" }}>{a}</p></div>
+    <div className="faq-item">
+      <h3 className="faq-q">{q}</h3>
+      <p className="faq-a">{a}</p>
     </div>
   )
 }

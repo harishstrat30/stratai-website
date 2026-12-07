@@ -65,7 +65,7 @@ export default function YouTubeFacade({ url, title = 'Client testimonial video' 
     <button
       onClick={() => setPlaying(true)}
       aria-label={`Play video: ${title}`}
-      style={{ ...frameStyle, position: 'relative', border: 'none', padding: 0, cursor: 'pointer', borderRadius: 'var(--r)', overflow: 'hidden', background: '#111', display: 'block' }}
+      style={{ ...frameStyle, position: 'relative', border: 'none', padding: 0, cursor: 'pointer', borderRadius: 'var(--r)', overflow: 'hidden', background: '#161616', display: 'block' }}
     >
       {thumbSrc && (
         <img src={thumbSrc} alt="" width={640} height={360} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} loading="lazy" />

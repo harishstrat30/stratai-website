@@ -5,7 +5,7 @@ const Pill = ({ t, tone = 'ok' }) => <em className={`hp-p ${tone}`}>{t}</em>
 
 const Frame = ({ title, children }) => (
   <div className="hp-sv" aria-hidden="true">
-    <span className="hp-sv-tag">SAMPLE VIEW</span>
+    <span className="hp-sv-tag">SAMPLE<span className="hp-sv-more"> VIEW</span></span>
     <div className="hp-sv-f">
       <div className="hp-sv-h"><i /><strong>{title}</strong></div>
       {children}
@@ -158,7 +158,7 @@ const SAMPLES = {
   ),
   meddev: () => (
     <Frame title="Service desk">
-      <Stat label="Tickets answered by AI · this month" value="71%" delta="▲ 9 pts vs last month" />
+      <Stat label="Answered by AI · this month" value="71%" delta="▲ 9 pts vs last month" />
       <Line pts={[40, 44, 47, 52, 55, 61, 66, 71]} h={26} />
       <Row2 a="TKT-1187" b="Pairing issue" pill="AI answered" tone="info" />
       <Row2 a="TKT-1190" b="Battery drain" pill="Escalated" tone="risk" />
@@ -241,7 +241,7 @@ const SAMPLES = {
   deluge: () => (
     <Frame title="Custom module · Dealer visits">
       <pre className="hp-sv-code">{`if (deal.Stage == "Quote Sent") {
-  zoho.crm.createRecord("Tasks", followUp);
+  zoho.crm.createRecord("Tasks", task);
 }`}</pre>
       <Foot>Deluge workflow · auto follow-up</Foot>
     </Frame>

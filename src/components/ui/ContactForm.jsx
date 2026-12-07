@@ -1,9 +1,7 @@
 'use client'
 import { useState, useRef } from 'react'
 import { usePathname } from 'next/navigation'
-import { createClient } from '@supabase/supabase-js'
-
-const sb = createClient('https://cinlfqmiiabwmeunowol.supabase.co','sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo')
+import { supabase as sb } from '@/lib/supabase'
 
 async function submitLead(fd) {
   const get = k => fd.get(k)?.toString().trim() || null

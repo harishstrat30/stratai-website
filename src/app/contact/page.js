@@ -11,7 +11,7 @@ export const metadata = withSocial({
   ],
 }, '/contact/')
 
-const PHONE = '+91-9600971045'
+const PHONE = '+919600971045'
 const PHONE_DISPLAY = '+91 96009 71045'
 const ADDRESS = 'Stratworks Consulting LLP, Suite #P3A-025, Viya Workspace Phase 3, No. 4-5/2, Shri Maharishi Tech Park, Om Namasivaya Nagar, Thudiyalur Road, Saravanampatti, Coimbatore 641035.'
 // Google Maps listing of the building the office is in (Viya Workspace Phase-3, Shri Maharishi Tech Park).
@@ -114,7 +114,7 @@ export default function ContactPage() {
 
           <div style={{ position: 'relative', borderRadius: 'var(--r-card)', overflow: 'hidden', border: '1px solid var(--border)' }}>
             <iframe
-              src="https://www.google.com/maps?q=11.0786422,76.9995455(Viya%20Workspace%20Phase%203)&z=17&output=embed"
+              src="https://www.google.com/maps?q=Viya+Workspace+Phase-3+Saravanampatti+Coimbatore&ll=11.0786422,76.9995455&z=17&output=embed"
               width="100%"
               height="420"
               style={{ border: 0, display: 'block', filter: MAP_GREY }}

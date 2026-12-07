@@ -31,7 +31,7 @@ export default function IndustriesPage() {
 
       <Section eyebrow="Industries" title="Choose your sector">
         <div className="cg">
-          {INDUSTRIES.map(i => <LinkCard key={i.slug} href={`/industries/${i.slug}/`} title={i.name} text={i.desc} cta={`AI for ${i.name} →`} />)}
+          {INDUSTRIES.map(i => <LinkCard key={i.slug} href={`/industries/${i.slug}/`} title={i.name} text={i.desc} cta={`AI for ${i.name} →`} align />)}
         </div>
       </Section>
 

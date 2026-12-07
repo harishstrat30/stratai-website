@@ -216,7 +216,7 @@ a.hm-vchip:hover{border-color:var(--hm-peach)}
 .hm-addr b{color:var(--text)}
 .hm-addr a{color:var(--orange-ink)}
 .hm-map{position:relative;border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden;background:var(--bg3);min-height:320px}
-.hm-map iframe{display:block;width:100%;height:100%;min-height:320px;border:0;filter:grayscale(1) contrast(.95) brightness(1.03)}
+.hm-map iframe{display:block;width:100%;height:100%;min-height:320px;border:0}
 
 /* hub */
 .hm-hub{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}

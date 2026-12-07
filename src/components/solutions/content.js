@@ -164,8 +164,8 @@ export const PROOF = {
 
 export const TEAM = {
   h2: 'Who designs these systems?',
-  p: 'Every system is scoped by people who have run strategy, technology and change in manufacturing — not by a software sales team. StratAI is a member of the',
-  partner: ['Anthropic Claude Partner Network', '/claude-partner/'],
+  p: 'Every system is scoped by people who have run strategy, technology and change in manufacturing — not by a software sales team. StratAI is an',
+  partner: ['Anthropic Registered Partner', '/claude-partner/'],
   link: ['Meet the StratAI team →', '/about-us/'],
   members: [
     { key: 'harish', name: 'Harish Kumaar Anandaraj', role: 'AI Tech Strategist · MS, University of South Wales', photo: '/team/harish-avatar.webp' },

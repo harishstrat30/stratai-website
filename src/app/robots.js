@@ -1,10 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
-
-
-const sb = createClient(
-  'https://cinlfqmiiabwmeunowol.supabase.co',
-  'sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo'
-)
+import { supabase as sb } from '@/lib/supabase'
 
 export default async function robots() {
   // Default config

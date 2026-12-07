@@ -30,7 +30,7 @@ export const CS_CSS = `
 .cs-logo-tile{display:flex;align-items:center;justify-content:center;flex-shrink:0;min-width:64px;height:64px;padding:0 14px;background:#fff;border:1px solid var(--border2);border-radius:var(--r-card)}
 .cs-arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--border2);background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,color .15s}
 .cs-arrow:hover{border-color:var(--orange);color:var(--orange-ink)}
-.cs-dot{background:none;border:0;padding:9px 5px;cursor:pointer;display:flex}
+.cs-dot{background:none;border:0;padding:9px 8px;cursor:pointer;display:flex}
 .cs-dot span{display:block;width:8px;height:8px;border-radius:var(--r-pill);background:var(--border2);transition:width .25s,background .25s}
 .cs-dot span.on{width:24px;background:var(--orange)}
 @media (prefers-reduced-motion:reduce){.cs-slide,.cs-dot span{transition:none}}

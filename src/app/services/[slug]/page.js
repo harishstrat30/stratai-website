@@ -1,16 +1,15 @@
 import { canonicalUrl } from '@/lib/seo'
 import { ogImages } from '@/lib/og'
 import { serviceSchema, breadcrumbSchema, faqSchema, serializeSchema } from '@/lib/schema'
-import { getServices, getContentImages, getCTAButtons } from '@/lib/supabase'
-import { createClient } from '@supabase/supabase-js'
+import { getServices, getContentImages, getCTAButtons, supabase as sb } from '@/lib/supabase'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import ContactForm from '@/components/ui/ContactForm'
 import { SERVICES as MENU_SERVICES } from '@/lib/nav'
 import { serviceDbSlug, servicePublicSlug } from '@/lib/serviceSlugs'
 import { cutAtWord } from '@/lib/text'
+import { fitMeta } from '@/lib/seoFit'
 import { rewriteInternalLinks, finalInternalHref } from '@/lib/urlRules'
-const sb = createClient('https://cinlfqmiiabwmeunowol.supabase.co','sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo')
 // The six services show the same names as the menu, the home page and the Services page in the "other services" cards (the database rows
 // still say "CRM & Sales Intelligence", "AI Transformation Strategy" and so on).
 const SHOWN_TITLE = {
@@ -57,7 +56,7 @@ export async function generateMetadata({ params }) {
   // Renamed pages use their new URL as canonical, whatever the row's stored canonical says.
   const url  = canonicalUrl(`/services/${servicePublicSlug(svc.slug)}/`)
   const seoOverride = SERVICES_SEO[params.slug]
-  return {
+  return fitMeta({
     title:       seoOverride?.title       || svc.meta_title    || svc.title,
     description: seoOverride?.description || svc.meta_description || svc.short_description || '',
     robots:      svc.robots        || 'index,follow',
@@ -74,7 +73,7 @@ export async function generateMetadata({ params }) {
       description: svc.og_description || svc.meta_description || '',
       images: [svc.og_image_url || '/og'],
     },
-  }
+  }, `/services/${servicePublicSlug(svc.slug)}/`)
 }
 export default async function ServicePage({ params }) {
   const [svc, allSvcs, ctas] = await Promise.all([

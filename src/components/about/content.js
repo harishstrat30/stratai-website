@@ -15,7 +15,8 @@ export const PHONE_DISPLAY = '+91 96009 71045'
 export const PHONE_TEL = 'tel:+919600971045'
 export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
 export const EMAIL = 'harish@stratai.io'
-export const MAP_SRC = 'https://www.google.com/maps?q=11.0786422,76.9995455(Viya%20Workspace%20Phase%203)&z=17&output=embed'
+export const MAP_SRC = 'https://www.google.com/maps?q=Viya+Workspace+Phase-3+Saravanampatti+Coimbatore&ll=11.0786422,76.9995455&z=17&output=embed'
+export const MAP_LINK = 'https://www.google.com/maps?cid=11204835657350253965'   // the office's Google listing (opens in Google Maps)
 
 export const META = {
   title: 'About StratAI | Stratworks Consulting LLP, Team & Story',
@@ -28,9 +29,9 @@ const post = slug => `/blog/${slug}/`
 
 export const HERO = {
   eyebrow: 'About StratAI',
-  sub: 'About StratAI — the AI implementation partner for manufacturing firms in India, based in Coimbatore.',
+  sub: 'About StratAI: the AI implementation partner for manufacturing firms in India, based in Coimbatore.',
   lead: 'StratAI is an AI consulting and implementation company run by Stratworks Consulting LLP in Coimbatore.',
-  lead2: ' We design, build and implement AI Advantage Systems for mid-market manufacturers — measurable in the P&L within 6 months — and 90%+ of our clients stay with us.',
+  lead2: ' We design, build and implement AI Advantage Systems for mid-market manufacturers, measurable in the P&L within 6 months, and 90%+ of our clients stay with us.',
   maintained: 'Page maintained by the StratAI founding team',
 }
 
@@ -42,7 +43,7 @@ export const GLANCE = {
     ['Brand', 'StratAI™'],
     ['Headquarters', 'Saravanampatti, Coimbatore, Tamil Nadu'],
     ['Focus', 'AI implementation for mid-market manufacturers'],
-    ['Partner network', 'Anthropic Claude Partner Network', '/claude-partner/'],
+    ['Partner status', 'Anthropic Registered Partner', '/claude-partner/'],
     ['Clients', '12+ on long-term retainer'],
     ['Retention', '90%+'],
   ],
@@ -59,7 +60,7 @@ export const STORY = {
       ['Outcomes, not experiments.', ' Every system is tied to one P&L line.'],
       ['Domain first, technology second.', ' We learn your process before choosing a model.'],
       ['Adoption is the product.', ' A system nobody uses has no value.'],
-      ['Honest fit.', ' If we are not the right fit, we will tell you — and tell you who is.'],
+      ['Honest fit.', ' If we are not the right fit, we will tell you, and we will tell you who is.'],
     ],
   },
 }
@@ -70,13 +71,13 @@ export const FIVE = {
   lead: 'AI implementation in manufacturing needs five things.',
   lead2: ' Most firms have one or two. We hold all five.',
   items: [
-    ['Change management', 'AI does not replace processes — it changes behaviour. Implementation without change management produces systems that are never used.'],
-    ['Understanding human behaviour', 'Who resists change and why. Who holds informal authority. How decisions actually get made on the ground — not how they are described in meetings.'],
+    ['Change management', 'AI does not replace processes; it changes behaviour. Implementation without change management produces systems that are never used.'],
+    ['Understanding human behaviour', 'Who resists change and why. Who holds informal authority. How decisions get made on the ground, not how they are described in meetings.'],
     ['Understanding existing ERP', 'Your ERP was built to capture data, not to drive decisions. We know what data exists, where it lives, how clean it is and what it cannot tell you.'],
-    ['Understanding manufacturing process', 'From raw material to finished goods. The real process — not the SOP version — including the workarounds and the moments where decisions get made.'],
-    ['Understanding what AI can do', 'Not in theory — in production. What AI can reliably do for a manufacturer today, and equally important, what it cannot do yet.'],
+    ['Understanding manufacturing process', 'From raw material to finished goods. The process as it runs, not the SOP version, including the workarounds and the moments where decisions get made.'],
+    ['Understanding what AI can do', 'What AI can reliably do for a manufacturer in production today and, equally important, what it cannot do yet.'],
   ],
-  quote: 'We hold the knowledge at the intersection of all five. That is why our AI Advantage Systems show up in your P&L — and why most vendor implementations do not.',
+  quote: 'We hold the knowledge at the intersection of all five. That is why our AI Advantage Systems show up in your P&L, and why most vendor implementations do not.',
 }
 
 export const LEVELS = {
@@ -109,7 +110,7 @@ export const NUMBERS = {
 export const TEAM = {
   eyebrow: 'The team',
   h2: 'Who leads StratAI?',
-  p: 'Strategy, technology and people — the three skills AI in a factory needs, in one founding team.',
+  p: 'Strategy, technology and people: the three skills AI in a factory needs, in one founding team.',
   members: [
     {
       key: 'palani', name: 'Palani', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-stratai.webp', w: 401, h: 321, alt: 'Palani, Strategy & Growth, StratAI',
@@ -123,7 +124,6 @@ export const TEAM = {
       bio: 'Architects AI-powered automation and tech stacks; builds autonomous agent systems for e-commerce and manufacturing.',
       tags: ['AI agents', 'Claude', 'Zoho & automation'],
       linkedin: 'https://www.linkedin.com/in/harish-kumaar-anandaraj-341b5721/',
-      more: ['Zoho CRM AI', '/services/zoho-crm-ai/'],
     },
     {
       key: 'arvin', name: 'Arvin', role: 'People & Culture · MBA, IIM Trichy', photo: '/team/arvin-stratai.webp', w: 355, h: 309, alt: 'Arvin, People & Culture, StratAI',
@@ -163,7 +163,7 @@ export const CREDENTIALS = {
   eyebrow: 'Credentials',
   h2: 'Partnerships and credentials',
   items: [
-    { mark: 'A', h3: 'Anthropic Claude Partner Network', p: 'Member · building Claude systems for manufacturers · ', link: ['More about the partnership', '/claude-partner/'], dark: true },
+    { mark: 'A', h3: 'Anthropic Registered Partner', p: 'Building Claude systems for manufacturers · ', link: ['More about the partnership', '/claude-partner/'], dark: true },
     { mark: 'Z', h3: 'Zoho Partner', p: '6 years of Zoho CRM implementations · ', link: ['Zoho CRM AI', '/services/zoho-crm-ai/'] },
   ],
 }
@@ -188,7 +188,7 @@ export const FAQ = {
     { q: 'Who owns StratAI?', a: ['StratAI™ is the brand of Stratworks Consulting LLP, based in Coimbatore, Tamil Nadu.'] },
     { q: 'Where is StratAI located?', a: ['Saravanampatti, Coimbatore 641035, Tamil Nadu, India. We serve manufacturers across India.'] },
     { q: 'What does StratAI do?', a: ['We design, build and implement AI Advantage Systems for mid-market manufacturers, covering quality, throughput, delivery, revenue and procurement. See ', ['our solutions', '/solutions/'], '.'] },
-    { q: 'Is StratAI an Anthropic partner?', a: ['Yes. StratAI is a member of the Anthropic Claude Partner Network. ', ['More about the partnership', '/claude-partner/'], '.'] },
+    { q: 'Is StratAI an Anthropic partner?', a: ['Yes. StratAI is an Anthropic Registered Partner. ', ['More about the partnership', '/claude-partner/'], '.'] },
     { q: 'Is StratAI related to Strats360, StratApps or Strategi?', a: ['No. StratAI (stratai.io) is run by Stratworks Consulting LLP, Coimbatore, and is not affiliated with Strats360 Technolabs, StratApps Solutions, Strategi Automation Solutions or other similarly named companies.'] },
     { q: 'Do you work outside manufacturing?', a: ['Our focus is mid-market manufacturing, plus D2C brands and distributors connected to it. We also work with services businesses on Zoho CRM.'] },
     { q: 'How do I start working with StratAI?', a: ['Book the ', ['free half-day AI audit', '/free-ai-audit/'], '. No fee, no commitment.'] },
@@ -198,7 +198,7 @@ export const FAQ = {
 export const AUDIT = {
   eyebrow: 'The next step',
   h2: 'Start with a conversation, not a pitch deck.',
-  p: 'We spend the first half-day understanding your business. No fee. No commitment. If we are not the right fit, we will tell you — and tell you who is.',
+  p: 'We spend the first half-day understanding your business. There is no fee and no commitment. If we are not the right fit, we will tell you, and we will tell you who is.',
   engage: ['How we engage →', '/engagement-model/'],
   notesLabel: 'What would you like to talk about?',
 }

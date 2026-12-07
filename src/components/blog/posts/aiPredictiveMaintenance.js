@@ -26,7 +26,7 @@ export const POST = {
     bio: 'Palaniappan SN is a Business Strategy Consultant who has spent his career at the intersection of business strategy and operational reality, working across management levels from the boardroom to the shop floor to understand where organisations actually win and lose. His conviction is simple: AI should never be an experiment. It should be an advantage. That belief is the foundation of StratAI’s AI Advantage Systems methodology, built not from technology-first thinking but from the ground up, with the discipline to walk away from projects where the conditions for success don’t exist.',
   },
   about: {
-    text: 'StratAI builds AI Advantage Systems for mid-market manufacturing companies across India. Anthropic Claude Partner Network member. 12+ retainer clients across textile, jewellery, furnishings, commodity processing and component manufacturing.',
+    text: 'StratAI builds AI Advantage Systems for mid-market manufacturing companies across India. Anthropic Registered Partner. 12+ retainer clients across textile, jewellery, furnishings, commodity processing and component manufacturing.',
     links: [{ label: 'stratai.io/contact', href: '/contact/' }, { label: 'palani@stratai.io', href: 'mailto:palani@stratai.io' }],
     phone: '+91 99402 25924',
     quote: '“If AI isn’t in your P&L, it isn’t real.”',

@@ -2,7 +2,7 @@
 // pin is drawn over Google's own pin. The embed puts its pin's tip at the exact centre of the frame, so the tip of this pin sits at
 // 50% / 50% (+2px, and slightly larger, so it fully covers the grey one). Put it inside a `position: relative` wrapper next to the iframe.
 // Used by the About page (as CSS classes in components/about/styles.js), the home pages and the contact page.
-export const MAP_GREY = 'grayscale(1) contrast(.95) brightness(1.03)'
+export const MAP_GREY = 'none' // was 'grayscale(1) contrast(.95) brightness(1.03)': the grey also dulled Google's own buttons (Open in Maps looked disabled)
 
 export default function MapPin() {
   return (

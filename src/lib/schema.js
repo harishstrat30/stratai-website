@@ -4,6 +4,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { canonicalUrl } from './seo'
+import { partnerTitle } from './textFixes'
 
 const BASE_URL = 'https://stratai.io'
 const ORG_NAME = 'StratAI'
@@ -22,12 +23,24 @@ export function orgSchema() {
       width: 1200,
       height: 306,
     },
+    legalName: 'Stratworks Consulting LLP',
     description: 'Building AI Advantage Systems for mid-market manufacturing companies. Quality, Throughput, Delivery, Revenue, and Procurement Advantage — measurable in your P&L within 6 months.',
+    // same phone, email and address as the footer and the local-business data below
+    telephone: '+91 96009 71045',
+    email: 'harish@stratai.io',
     address: {
       '@type': 'PostalAddress',
+      streetAddress: 'Suite #P3A-025, Viya Workspace Phase 3, No. 4-5/2, Shri Maharishi Tech Park, Om Namasivaya Nagar, Thudiyalur Road, Saravanampatti',
       addressLocality: 'Coimbatore',
       addressRegion: 'Tamil Nadu',
+      postalCode: '641035',
       addressCountry: 'IN',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: '+91 96009 71045',
+      email: 'harish@stratai.io',
     },
     sameAs: [
       'https://www.linkedin.com/company/stratai',
@@ -273,5 +286,6 @@ export function testimonialSchema(t) {
 
 // ── Helper: serialize schema to script tag content ────────────────────────────
 export function serializeSchema(schema) {
-  return JSON.stringify(schema, null, 0)
+  // the partner title in the structured data matches the page text (stored posts still carry the older wordings)
+  return JSON.stringify(schema, (k, v) => (typeof v === 'string' ? partnerTitle(v) : v), 0)
 }

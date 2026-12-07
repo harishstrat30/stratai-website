@@ -109,7 +109,7 @@ export const ABOUT_CSS = ENGAGE_CSS + `
 /* soft grey map: Google's embed cannot be restyled, so the iframe is desaturated with a filter and our own brand-orange pin is drawn over
    Google's pin. The embed puts its pin's tip at the exact centre of the frame, so the overlay's tip sits at 50% / 50% (a little larger, so
    it fully covers the grey one) */
-.ab-map iframe{display:block;width:100%;height:100%;min-height:380px;border:0;filter:grayscale(1) contrast(.95) brightness(1.03)}
+.ab-map iframe{display:block;width:100%;height:100%;min-height:380px;border:0}
 .ab-pin{position:absolute;left:50%;top:calc(50% + 2px);width:31px;height:41px;transform:translate(-50%,-100%);pointer-events:none}
 
 .ab-ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}

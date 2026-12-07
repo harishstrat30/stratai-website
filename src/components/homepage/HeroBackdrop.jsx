@@ -49,7 +49,7 @@ export default function HeroBackdrop() {
           const d = Math.hypot(p.x - p2.x, p.y - p2.y)
           if (d < 110) {
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y)
-            ctx.strokeStyle = `rgba(255,85,0,${(1 - d / 110) * 0.1})`; ctx.lineWidth = 0.5; ctx.stroke()
+            ctx.strokeStyle = `rgba(253,105,7,${(1 - d / 110) * 0.1})`; ctx.lineWidth = 0.5; ctx.stroke()
           }
         })
       })

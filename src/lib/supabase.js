@@ -208,11 +208,7 @@ export async function getFeaturedResources(limit = 3) {
 
 // ─── KNOWLEDGE HUB ───────────────────────────────────
 export async function getKnowledgeHub(type = null, limit = 12) {
-  const sb = createClient(
-    'https://cinlfqmiiabwmeunowol.supabase.co',
-    'sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo'
-  )
-  let q = sb.from('v_knowledge_hub').select('*')
+  let q = supabase.from('v_knowledge_hub').select('*')
   if (type) q = q.eq('type', type)
   const { data } = await q.limit(limit)
   return data ?? []

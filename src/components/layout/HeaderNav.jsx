@@ -14,12 +14,12 @@ const FEATURED_CASE = {
 }
 
 const HN_CSS = `
-.hn-strip{background:var(--bg-dark);color:#fff;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #222222}
+.hn-strip{background:var(--bg-dark);color:#fff;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #262626}
 .hn-strip-in{max-width:1280px;margin:0 auto;padding:0 20px;height:34px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.hn-strip a{color:inherit;text-decoration:none}
+.hn-strip a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:28px}
 .hn-partner{color:var(--orange-ink)}
 .hn-partner:hover{color:#fff}
-.hn-strip-r{display:flex;gap:22px;color:#A0A1A3}
+.hn-strip-r{display:flex;gap:22px;color:#9A9B9D}
 .hn-strip-r a:hover{color:#fff}
 .hn-bar{position:sticky;top:0;z-index:200;height:67px;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center}
 .hn-bar-in{max-width:1280px;margin:0 auto;padding:0 20px;width:100%;height:100%;display:flex;align-items:center;gap:6px}
@@ -278,10 +278,10 @@ export default function HeaderNav({ latestGuide }) {
     <>
       <style dangerouslySetInnerHTML={{ __html: HN_CSS }} />
 
-      {/* Top strip: Claude partner badge, phone, email (scrolls away, the bar below stays) */}
+      {/* Top strip: Registered partner badge, phone, email (scrolls away, the bar below stays) */}
       <div className="hn-strip">
         <div className="hn-strip-in">
-          <Link href="/claude-partner/" className="hn-partner">Anthropic Claude Partner Network member</Link>
+          <Link href="/claude-partner/" className="hn-partner">Anthropic Registered Partner</Link>
           <div className="hn-strip-r">
             <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

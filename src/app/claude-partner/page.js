@@ -3,24 +3,32 @@ import { DEFAULT_OG_IMAGE } from '@/lib/og'
 import { Hero, Section, Btn, InfoCard, AuditCta } from '@/components/pages/blocks'
 
 export const metadata = withSocial({
-  title: { absolute: 'Anthropic Claude Partner — AI Consulting Services for Manufacturing | StratAI™' },
-  description: 'StratAI is an Anthropic Claude Partner Network member, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India.',
+  title: { absolute: 'Anthropic Registered Partner — AI Consulting Services for Manufacturing | StratAI™' },
+  description: 'StratAI is an Anthropic Registered Partner, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India.',
   keywords: [
     'ai consulting services', 'ai implementation partner', 'manufacturer ai partner',
     'ai integration for manufacturers', 'ai managed services manufacturing',
-    'anthropic claude partner india', 'claude AI manufacturing india',
+    'anthropic claude partner india', 'anthropic registered partner india', 'claude AI manufacturing india',
   ],
   openGraph: {
-    title: 'Anthropic Claude Partner — AI Consulting Services for Manufacturing | StratAI™',
-    description: 'StratAI is an Anthropic Claude Partner Network member, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India.',
+    title: 'Anthropic Registered Partner — AI Consulting Services for Manufacturing | StratAI™',
+    description: 'StratAI is an Anthropic Registered Partner, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India.',
     images: [DEFAULT_OG_IMAGE],
   },
 }, '/claude-partner/')
 
-const REQUIREMENTS = [
-  { num: '01', label: '10+ certified practitioners', desc: 'All active Anthropic Claude certifications through the Partner Academy' },
-  { num: '02', label: '2+ production deployments active', desc: 'Live AI systems running in client operations — not pilots or prototypes' },
-  { num: '03', label: 'Client-endorsed outcomes', desc: 'Publicly verifiable client outcomes — measurable results in the P&L' },
+// What Registered status gives a partner (Anthropic's entry level of the Services Track)
+const REGISTERED = [
+  { num: '01', label: 'The official entry level', desc: 'Registered is the entry level of the Claude Partner Network Services Track. Every firm in the programme, including the large global consultancies, started here.' },
+  { num: '02', label: 'Partner Academy access', desc: 'Training and certification through the Anthropic Partner Academy, with priority access to new certifications as Anthropic releases them.' },
+  { num: '03', label: 'Listed by Anthropic', desc: 'StratAI is in the Claude Partner Hub, Anthropic’s public partner directory, and receives partner enablement material from Anthropic.' },
+]
+
+// The three things the next tier (Select) asks for, and where StratAI stands on each
+const SELECT_PATH = [
+  { num: '01', label: '10+ certified practitioners', desc: 'Active Anthropic certifications through the Partner Academy. We are building this certification base across the team.', foot: 'In progress' },
+  { num: '02', label: '2+ production deployments', desc: 'Live systems in client operations in the last 12 months, not pilots. Precot Limited and Lakshmi Krishna Naturals both qualify.', foot: 'Met' },
+  { num: '03', label: '1+ client endorsement', desc: 'A publicly available endorsement of client-verified outcomes from those engagements. We are on track to meet it at the next review cycle.', foot: 'On track' },
 ]
 
 const DEPLOYMENTS = [
@@ -29,7 +37,7 @@ const DEPLOYMENTS = [
     sector: 'Textile / Cotton Spinning · ₹900 Crore Revenue · Listed',
     systems: [
       'AI-powered email intelligence across 1L+ emails',
-      'Procurement AI — ₹1 Crore annual saving identified',
+      'Procurement AI: ₹1 Crore annual saving identified',
       'ARIA/RIYA SAP HANA chatbot across 17 SAP modules',
     ],
   },
@@ -37,29 +45,10 @@ const DEPLOYMENTS = [
     client: 'Lakshmi Krishna Naturals',
     sector: 'D2C Personal Care Manufacturing · $5M Revenue',
     systems: [
-      'MIRA — marketplace intelligence agent via Amazon Ads API',
+      'MIRA: marketplace intelligence agent via Amazon Ads API',
       'Cross-channel analytics (Shopify, Meta Ads, GA4)',
       'AI-driven attribution and campaign intelligence',
     ],
-  },
-]
-
-const CREDENTIAL = [
-  {
-    title: 'Certified expertise — not just familiarity',
-    desc: 'Select status requires a minimum of 10 Anthropic-certified practitioners. When we build Claude-based AI systems for manufacturing, we build them the way Anthropic trains its partners — reliably, safely, and measurably.',
-  },
-  {
-    title: 'Production-proven — not prototype-tested',
-    desc: 'Both qualifying deployments are live, in use by real teams, and connected to real operational outcomes. We do not count pilots.',
-  },
-  {
-    title: 'Client-endorsed — not self-certified',
-    desc: 'Our engagements are verified by the clients who commissioned them. This separates firms who have built Claude systems from firms who have only sold them.',
-  },
-  {
-    title: 'Anthropic partnership — not just API access',
-    desc: 'The Claude Partner Network launched March 2026. Anthropic selected approximately 100 companies worldwide — including Accenture, Cognizant, and Deloitte. StratAI joined in June 2026 and is one of the first partners in India with a focus on manufacturing AI.',
   },
 ]
 
@@ -68,9 +57,9 @@ export default function ClaudePartnerPage() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
       <Hero
-        eyebrow="Anthropic Claude Partner Network — Select tier"
-        title={<>StratAI — Anthropic <span style={{ color: 'var(--orange)' }}>Claude Partner Network member.</span></>}
-        intro="StratAI is a member of the Anthropic Claude Partner Network, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India. Claude training and implementation are open to any industry."
+        eyebrow="Anthropic Registered Partner"
+        title={<>StratAI is an Anthropic <span style={{ color: 'var(--orange-lg)' }}>Registered Partner.</span></>}
+        intro="StratAI is an Anthropic Registered Partner, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India. Claude training and implementation are open to any industry."
       >
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <Btn href="/free-ai-audit/">Book your free AI audit</Btn>
@@ -78,27 +67,32 @@ export default function ClaudePartnerPage() {
         </div>
       </Hero>
 
-      <Section eyebrow="Partner criteria met" title="What Select tier means.">
+      <Section eyebrow="Registered status" title="What Registered partner status means."
+        lead="The Claude Partner Network launched in March 2026 with about 100 companies, including Accenture, Cognizant and Deloitte. StratAI joined in June 2026 and is one of the first Registered Partners in India with a focus on manufacturing AI.">
         <div className="cg">
-          {REQUIREMENTS.map(r => <InfoCard key={r.num} kicker={r.num} title={r.label} text={r.desc} foot="Met" />)}
+          {REGISTERED.map(r => <InfoCard key={r.num} kicker={r.num} title={r.label} text={r.desc} />)}
         </div>
       </Section>
 
-      <Section bg="var(--bg2)" eyebrow="Qualifying deployments" title="Live in production. Not in a deck.">
+      <Section bg="var(--bg2)" eyebrow="Production deployments" title="Two deployments, live in client operations.">
         <div className="cg">
           {DEPLOYMENTS.map(d => <InfoCard key={d.client} title={d.client} text={d.sector} points={d.systems} foot="In production" />)}
         </div>
+        <div style={{ marginTop: '28px' }}>
+          <Btn href="/claude-solutions/" ghost>Browse Claude solutions in the Claude Zone →</Btn>
+        </div>
       </Section>
 
-      <Section eyebrow="Why it matters" title="Four things the credential proves.">
-        <div className="cg cg-text">
-          {CREDENTIAL.map(c => <InfoCard key={c.title} title={c.title} text={c.desc} />)}
+      <Section eyebrow="Next tier" title="The path from Registered to Select."
+        lead="Select is the next tier of the Services Track. It asks for three things that have to be earned, and this is where we stand on each.">
+        <div className="cg">
+          {SELECT_PATH.map(r => <InfoCard key={r.num} kicker={r.num} title={r.label} text={r.desc} foot={r.foot} />)}
         </div>
       </Section>
 
       <AuditCta
-        title="Work with one of India's first Claude partners for manufacturing."
-        text="Start with a free half-day audit. We identify 3–5 high-value AI use cases specific to your manufacturing business — no fee, no commitment."
+        title="Work with one of India's first Registered Partners for manufacturing."
+        text="Start with a free half-day audit. We identify 3–5 high-value AI use cases specific to your manufacturing business. There is no fee and no commitment."
         secondary={{ href: '/solutions/', label: 'Our AI Advantage Systems' }}
       />
     </div>

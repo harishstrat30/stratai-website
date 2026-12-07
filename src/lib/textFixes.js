@@ -30,6 +30,23 @@ const UK_SPELLING = [
   [/\b([Cc])atalog(s)?\b/g, '$1atalogue$2'],
 ]
 
+// The partner title is "Anthropic Registered Partner" (not "official", not "member of the Claude Partner Network"). Stored wordings are
+// rewritten when shown; the programme's own name ("launched the Claude Partner Network in March 2026") is left as it is.
+// Also used on the JSON-LD of a page (lib/schema.js), so the structured data says the same as the text.
+export function partnerTitle(text = '') {
+  let t = String(text)
+  t = t.replace(/\b([Aa])n? (?:official )?member of the Anthropic Claude Partner Network\b/g, (m, a) => `${a}n Anthropic Registered Partner`)
+  t = t.replace(/\b(?:[Oo]fficial )?[Mm]ember of the Anthropic Claude Partner Network\b/g, 'Anthropic Registered Partner')
+  t = t.replace(/\b(?:[Oo]fficial )?Anthropic Claude Partner Network [Mm]ember\b/g, 'Anthropic Registered Partner')
+  t = t.replace(/\b(?:[Oo]fficial )?Anthropic Claude Partner\b(?! Network)/g, 'Anthropic Registered Partner')
+  t = t.replace(/\b([Ff]irst )Claude Partner Network members\b/g, '$1Registered Partners')
+  t = t.replace(/\b([Ff]irst )Claude Partners\b/g, '$1Registered Partners')
+  // the stored "official / registered partner" sentences, in their three wordings, become the one partner title
+  t = t.replace(/We are an Official Registered Claude Partner and (?:Official Registered )?Anthropic Partner\b/g, 'We are an Anthropic Registered Partner')
+  t = t.replace(/Official Registered Claude Partner and (?:Official Registered )?Anthropic Partner\b/g, 'Anthropic Registered Partner')
+  return t
+}
+
 // Text-level repairs, applied to words only (never to tags, attributes, code or quotations).
 export function polishText(text = '') {
   let t = String(text)
@@ -37,12 +54,7 @@ export function polishText(text = '') {
   t = t.replace(/([A-Za-z0-9’”)\]%]) - ([A-Za-z0-9“‘(\[])/g, (m, a, b) => (/\d/.test(a) && /\d/.test(b) ? m : `${a} — ${b}`))
   t = t.replace(/\b([Uu])secases\b/g, '$1se cases')
   t = t.replace(/\b([Ss])hopfloor\b/g, '$1hop floor')
-  // the partner title is "member of the Anthropic Claude Partner Network", not "official"
-  t = t.replace(/\b([Aa])n official (member of the Anthropic Claude Partner)/g, '$1 $2')
-  t = t.replace(/\bofficial (?=(?:member of the )?Anthropic Claude Partner)/g, '')
-  // the stored "official / registered partner" sentences, in their three wordings, become the one partner title
-  t = t.replace(/We are an Official Registered Claude Partner and (?:Official Registered )?Anthropic Partner\b/g, 'We are an Anthropic Claude Partner Network member')
-  t = t.replace(/Official Registered Claude Partner and (?:Official Registered )?Anthropic Partner\b/g, 'Anthropic Claude Partner Network member')
+  t = partnerTitle(t)
   // "first cohort" is a claim we cannot show (style sheet: no "first cohort")
   t = t.replace(/StratAI is among that first cohort/g, 'StratAI is one of them')
   // one founder name and one call to action, also in text that comes from the database

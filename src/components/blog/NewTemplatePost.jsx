@@ -4,6 +4,7 @@ import { TEMPLATE_CSS } from './templateStyles'
 import ArticleBody from './ArticleBody'
 import Toc from './Toc'
 import { CLOSING_CTA } from './models'
+import { imgProps } from '@/lib/imageUrl'
 
 // The blog post template used by every post (design from "Blog · AI Defect Detection (merged, new template).pdf").
 // `model` is built in ./models.js, either from a hand-built article file or from the database post's HTML.
@@ -48,7 +49,7 @@ export default function NewTemplatePost({ model: m }) {
           </div>
           {m.hero && (
             <figure className="bt-heroimg">
-              <img src={m.hero.src} alt={m.hero.alt} fetchPriority="high" decoding="async" />
+              <img {...imgProps(m.hero.src, '(max-width: 900px) 100vw, 640px')} {...(m.hero.src.startsWith('/blog-covers/') ? { width: 1280, height: 720 } : {})} alt={m.hero.alt} fetchPriority="high" decoding="async" />
             </figure>
           )}
         </div>
@@ -100,7 +101,7 @@ export default function NewTemplatePost({ model: m }) {
               <section className="bt-gallery" aria-label="Images">
                 {m.gallery.map(img => (
                   <figure key={img.id || img.public_url}>
-                    <img src={img.public_url} alt={img.alt_text || ''} loading="lazy" decoding="async" />
+                    <img {...imgProps(img.public_url, '(max-width: 600px) 100vw, 400px')} alt={img.alt_text || ''} loading="lazy" decoding="async" />
                     {img.caption && <figcaption>{img.caption}</figcaption>}
                   </figure>
                 ))}

@@ -5,7 +5,7 @@ import HeroForm from './HeroForm'
 import MobileCta from './MobileCta'
 import { SERVICES_CSS } from './styles'
 import {
-  PHONE_DISPLAY, PHONE_TEL, WHATSAPP, META, HERO, WHAT, COMPARE, SERVICES, CLAUDE, VENDOR, PROOF, TEAM, FAQ, AUDIT, GUIDES,
+  PHONE_DISPLAY, PHONE_TEL, WHATSAPP, META, HERO, WHAT, COMPARE, SERVICES, VENDOR, PROOF, TEAM, FAQ, AUDIT, GUIDES,
 } from './content'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
@@ -44,7 +44,7 @@ function Hero() {
               <a href="#compare" className="sp-btn sp-btn-line">Compare services</a>
             </div>
             <p className="sp-reviewed">
-              <Link href="/claude-partner/">Anthropic Claude Partner Network member</Link>
+              <Link href="/claude-partner/">Anthropic Registered Partner</Link>
             </p>
           </div>
           <HeroForm />
@@ -128,20 +128,6 @@ function Services() {
       </section>
       {SERVICES.items.map((s, i) => <Service key={s.id} s={s} i={i} />)}
     </>
-  )
-}
-
-function Claude() {
-  return (
-    <section className="sp-paper sp-sec" style={{ borderTop: '1px solid var(--line)' }} aria-labelledby="sp-claude">
-      <div className="sp-wrap sv-claude">
-        <div>
-          <h2 className="sp-h2" id="sp-claude">{CLAUDE.h2}</h2>
-          <p className="sp-lead">{CLAUDE.p}</p>
-        </div>
-        <div className="sv-outline">{CLAUDE.links.map(([t, h]) => <Link key={h} href={h} className="sp-btn sp-btn-line">{t}</Link>)}</div>
-      </div>
-    </section>
   )
 }
 
@@ -290,7 +276,6 @@ export default function ServicesHub({ team = [], covers = {} }) {
       <What />
       <Compare />
       <Services />
-      <Claude />
       <Vendor />
       <Proof />
       <Team team={team} />

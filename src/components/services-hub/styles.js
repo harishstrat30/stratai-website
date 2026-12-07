@@ -5,7 +5,7 @@ import { SOLUTIONS_CSS } from '../solutions/styles'
 export const SERVICES_CSS = SOLUTIONS_CSS + `
 .sv-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
 .sv-hero-grid .sp-h1{font-size:var(--fs-h1)}
-.sv-sub{font-family:var(--font-display);font-size:clamp(18px,1.8vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.3;margin:0 0 16px}
+.sv-sub{font-family:var(--font-display);font-size:clamp(18px,1.8vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.4;margin:0 0 16px}
 /* the Services page hero sits on the website's own black (--bg-dark, #000000: the footer and top bar colour) with light text; the white form
    card keeps its dark text */
 .sv-herodark{background:var(--bg-dark);color:#fff}
@@ -41,10 +41,6 @@ export const SERVICES_CSS = SOLUTIONS_CSS + `
 .sp-paper .sv-get{background:var(--cream)}
 .sp-cream .sv-get{background:#fff}
 
-.sv-claude{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-.sv-claude .sp-h2{font-size:var(--fs-h2)}
-.sv-claude > div:first-child{flex:1 1 520px}
-.sv-outline{display:flex;gap:12px;flex-wrap:wrap}
 
 .sv-vendor-wrap{overflow-x:auto}
 .sv-vendor table{width:100%;min-width:560px;border-collapse:collapse;margin-top:32px;font-size:16px}

@@ -7,10 +7,10 @@ export default async function Footer() {
   const s = await getSettings().catch(() => ({}))
   const year = new Date().getFullYear()
   return (
-    <footer style={{ '--orange-ink': 'var(--orange)', '--text3': '#9A9B9D', background: 'var(--bg-dark)', borderTop: '1px solid #1C1C1C' }}>
+    <footer style={{ '--orange-ink': 'var(--orange)', '--text3': '#9A9B9D', background: 'var(--bg-dark)', borderTop: '1px solid #262626' }}>
 
       {/* ── Compelling CTA band ── */}
-      <div className="footer-cta" style={{ borderBottom: '1px solid #1C1C1C', padding: 'var(--sec-y) clamp(16px,4vw,24px)' }}>
+      <div className="footer-cta" style={{ borderBottom: '1px solid #262626', padding: 'var(--sec-y) clamp(16px,4vw,24px)' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto', textAlign: 'center' }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.12em', marginBottom: '18px' }}>
             YOUR NEXT MOVE
@@ -22,7 +22,7 @@ export default async function Footer() {
             </span>
           </h2>
           <p style={{ fontSize: 'var(--fs-lead)', color: 'rgba(255,255,255,0.85)', maxWidth: '520px', margin: '0 auto 36px', lineHeight: '1.65' }}>
-            Start your free half-day audit. We identify 3–5 high-value AI use cases specific to your business — no fee, no commitment.
+            Start your free half-day audit. We identify 3–5 high-value AI use cases specific to your business. There is no fee and no commitment.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/free-ai-audit/" style={{ padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', background: 'var(--orange)', border: '1px solid var(--orange)', fontSize: 'var(--fs-card)', fontWeight: 600, color: 'var(--on-orange)', textDecoration: 'none' }}>
@@ -46,10 +46,10 @@ export default async function Footer() {
             <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: 'var(--fs-small)', lineHeight: '1.65', maxWidth: '280px', marginBottom: '18px' }}>
               Building AI Advantage Systems for mid-market manufacturing companies. Measurable in your P&L within 6 months.
             </p>
-            <a href="mailto:harish@stratai.io" style={{ color: 'var(--orange-ink)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
+            <a href="mailto:harish@stratai.io" className="ft-contact" style={{ color: 'var(--orange-ink)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
               harish@stratai.io
             </a>
-            <a href="tel:+919600971045" style={{ color: 'rgba(255,255,255,0.92)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
+            <a href="tel:+919600971045" className="ft-contact" style={{ color: 'rgba(255,255,255,0.92)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
               +91 96009 71045
             </a>
             <div style={{ fontSize: 'var(--fs-small)', color: 'rgba(255,255,255,0.85)', lineHeight: '1.6', marginBottom: '12px' }}>
@@ -93,9 +93,9 @@ export default async function Footer() {
           ].map(col => (
             <div key={col.label}>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.7)', marginBottom: '14px' }}>{col.label}</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '9px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                 {col.links.map(([href, label]) => (
-                  <Link key={href} href={href} style={{ color: 'rgba(255,255,255,0.9)', fontSize: 'var(--fs-small)', textDecoration: 'none', transition: 'color 0.15s' }}>
+                  <Link key={href} href={href} className="ft-link" style={{ color: 'rgba(255,255,255,0.9)', fontSize: 'var(--fs-small)', textDecoration: 'none', transition: 'color 0.15s' }}>
                     {label}
                   </Link>
                 ))}
@@ -104,7 +104,7 @@ export default async function Footer() {
           ))}
         </div>
 
-        <div style={{ borderTop: '1px solid #1C1C1C', paddingTop: '20px', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ borderTop: '1px solid #262626', paddingTop: '20px', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'rgba(255,255,255,0.65)' }}>
             © {year} STRATWORKS CONSULTING LLP · ALL RIGHTS RESERVED.
           </span>

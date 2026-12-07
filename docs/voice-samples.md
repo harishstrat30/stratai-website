@@ -1,6 +1,6 @@
 # Voice samples: before and after (for your approval)
 
-Nothing below is applied yet. These are the densest passages (the Claude training page has 45 em dashes, Claude implementation 22, Claude partner 15). If the style is right, say "apply the samples" and I rewrite the rest of those three pages the same way, then the home, About, Services and How we work pages.
+**Applied on 2026-12-07 (localhost only, uncommitted).** The samples below went in as written, and the rest of the three Claude pages (training 45 em dashes, implementation 20, partner 15) was rewritten the same way, then the home, About, Services hub and How we work copy, and the shared footer band. Left on purpose: the `<title>` tags (they are fitted to length in `src/lib/seoFit.js`), the "StratAI — Stratworks Consulting LLP" legal-name line, the verbatim client quote, the blog post title "Problems in AI implementation — and fixes", and the mock-up panels ("SAMPLE VIEW …"). Not touched: the four service pages, the solution pages, the contact page, the blog posts and the Claude solutions page.
 
 ## 1. Claude partner: four headings in a row built as "X — not Y"
 

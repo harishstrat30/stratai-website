@@ -5,7 +5,7 @@ import ClaudeSolutionsView from './ClaudeSolutionsView'
 
 export const metadata = withSocial({
   title: { absolute: 'Claude Solutions: Ready-to-Deploy Claude Agents for Business | StratAI™ Claude Zone' },
-  description: 'Ready-to-deploy Claude solutions for manufacturing, sales, marketing, finance and e-commerce teams, built on the Claude API and live in 28 days. By an Anthropic Claude Partner Network member.',
+  description: 'Ready-to-deploy Claude solutions for manufacturing, sales, marketing, finance and e-commerce teams, built on the Claude API and live in 28 days. By an Anthropic Registered Partner.',
   openGraph: {
     title: 'Claude Solutions: Ready-to-Deploy Claude Agents | StratAI™',
     description: 'Ready-to-deploy Claude solutions, live in 28 days.',

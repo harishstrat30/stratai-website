@@ -23,7 +23,7 @@ const post = slug => `/blog/${slug}/`
 
 export const HERO = {
   eyebrow: 'How we work · AI engagement model',
-  sub: 'How StratAI works as your AI implementation roadmap consultant — from free audit to results you can measure.',
+  sub: 'How StratAI works as your AI implementation roadmap consultant, from free audit to results you can measure.',
   flow: 'Free half-day audit → 1-month deep dive → management prioritisation → build and retainer → measure and expand.',
   flow2: ' No experiments. Only outcomes: first results from month 4, typically visible in your P&L within 6 months.',
   reviewer: 'Palani',
@@ -63,7 +63,7 @@ export const GLANCE = {
 // A piece of text is a plain string, or [label, href] for a link.
 export const ROADMAP = {
   h2: 'What is an AI implementation roadmap?',
-  lead: 'An AI implementation roadmap is a sequenced plan of which AI systems to build, in what order, with what data, people and P&L targets — agreed by management before any build starts.',
+  lead: 'An AI implementation roadmap is a sequenced plan of which AI systems to build, in what order, with what data, people and P&L targets, agreed by management before any build starts.',
   p: ['It is the output of our deep dive. Read the ', ['AI implementation roadmap for manufacturing IT teams', post('ai-implementation-roadmap-manufacturing-it-teams')], ' and ', ['AI implementation strategy', post('ai-implementation-strategy-manufacturing')], '.'],
   card: {
     h3: 'What a StratAI roadmap contains',
@@ -89,23 +89,23 @@ export const STAGES = [
     lead: 'We spend half a day with your leadership and operations teams. No fee, no commitment. You get 3–5 AI use cases specific to your business, ranked by P&L impact.',
     bullets: [
       'Leadership briefing: business model, operations, strategic priorities',
-      'Operations walkthrough: where the real friction lives — not where management assumes it does',
+      'Operations walkthrough: where the friction lives, not where management assumes it does',
       'Data maturity assessment: what data exists, where it lives, what is ready',
       'Shortlist of 3–5 AI use cases ranked by P&L impact',
     ],
-    outcome: 'A clear picture of where AI can create real advantage — before spending a rupee.',
+    outcome: 'A clear picture of where AI can create advantage, before spending a rupee.',
     cta: ['Book your free AI audit →', '#audit', 'solid'], decision: 'Continue to the deep dive?',
   },
   {
     id: 'deep-dive', kicker: 'Stage 2 of 5 · Paid · 1 month', h3: 'Deep dive: AI implementation consulting', sample: 'gantt',
     lead: 'We go deep into processes, data, systems and people, then present findings and a full AI implementation roadmap to management at month-end.',
     bullets: [
-      'Floor-level process observation — how work actually happens',
+      'Floor-level process observation: how work happens',
       'Data audit across ERP, MES and spreadsheets: quality, completeness, access',
       'Stakeholder interviews across management and frontline teams',
       'Full AI implementation roadmap with P&L impact projections',
     ],
-    outcome: 'A complete AI Advantage System recommendation — which systems, in which order, with which P&L outcomes.',
+    outcome: 'A complete AI Advantage System recommendation: which systems, in which order, with which P&L outcomes.',
     cta: ['Ask for a deep-dive proposal →', '#audit', 'solid'], decision: 'Agree what to build first?',
   },
   {
@@ -127,9 +127,9 @@ export const STAGES = [
       'Use-case refinement and P&L target confirmation',
       'AI systems architecture: data flows, integrations, change plan',
       'Pilot built and tested against your real production data',
-      'Phased rollout with your teams — adoption, not just deployment',
+      'Phased rollout with your teams: adoption, not just deployment',
     ],
-    outcome: 'A working, tested and adopted AI system — real users, real data, impact tracked from day one.',
+    outcome: 'A working, tested and adopted AI system, used by your people on your data, with impact tracked from day one.',
     cta: ['Explore our AI services →', '/services/', 'line'], decision: 'Expand to the next system?',
   },
   {
@@ -141,7 +141,7 @@ export const STAGES = [
       'Continuous improvement from what the production data shows',
       'Expansion planning: System 2 designed as System 1 delivers',
     ],
-    outcome: 'Compounding AI advantage — each system builds on the last.',
+    outcome: 'Compounding AI advantage: each system builds on the last.',
     cta: ['How we measure AI success →', post('how-to-measure-ai-success-manufacturing'), 'line'], decision: null,
   },
 ]
@@ -189,7 +189,7 @@ export const NEED = {
   items: [
     ['Leadership time', 'Half a day for the audit, then a monthly review.'],
     ['An internal champion', 'One person who owns the first system.'],
-    ['Access to data', 'ERP, spreadsheets, machine or CRM data — read access is enough to start.'],
+    ['Access to data', 'ERP, spreadsheets, machine or CRM data. Read access is enough to start.'],
     ['Your teams on the floor', 'For walkthroughs, interviews and the rollout.'],
   ],
 }

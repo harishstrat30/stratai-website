@@ -6,9 +6,7 @@
 
 'use client'
 import { useState, useEffect } from 'react'
-
-const SB   = 'https://cinlfqmiiabwmeunowol.supabase.co'
-const ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNpbmxmcW1paWFid21ldW5vd29sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0OTcwNzYsImV4cCI6MjA5MDA3MzA3Nn0.MP4Tn7lgqCEoOic7TabvAak9VYKdS_WtWu7M1G2AgSg'
+import { supabase } from '@/lib/supabase'
 
 export default function AuthorBlock({ post, authorId, author: authorProp }) {
   // Build author from inline post fields if available
@@ -29,12 +27,8 @@ export default function AuthorBlock({ post, authorId, author: authorProp }) {
     // If we already have an author from inline fields or prop, skip fetch
     if (inlineAuthor || authorProp) return
     if (!authorId) return
-    fetch(`${SB}/rest/v1/authors?id=eq.${authorId}&select=*&limit=1`, {
-      headers: { 'apikey': ANON, 'Authorization': 'Bearer ' + ANON }
-    })
-      .then(r => r.json())
-      .then(d => { if (d?.[0]) setAuthor(d[0]) })
-      .catch(() => {})
+    supabase.from('authors').select('*').eq('id', authorId).limit(1)
+      .then(({ data }) => { if (data?.[0]) setAuthor(data[0]) }, () => {})
   }, [authorId])
 
   if (!author?.name) return null
@@ -123,7 +117,7 @@ export default function AuthorBlock({ post, authorId, author: authorProp }) {
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: '12px',
-                color: '#0077b5',
+                color: '#0A66C2',
                 textDecoration: 'none',
                 letterSpacing: '.04em',
                 display: 'inline-block',
@@ -133,7 +127,7 @@ export default function AuthorBlock({ post, authorId, author: authorProp }) {
                 borderBottom: '1px solid rgba(0,119,181,.22)',
                 transition: 'border-color .15s',
               }}
-              onMouseEnter={e => e.currentTarget.style.borderColor = '#0077b5'}
+              onMouseEnter={e => e.currentTarget.style.borderColor = '#0A66C2'}
               onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(0,119,181,.22)'}
             >
               {author.linkedin_url.replace(/^https?:\/\//i, '')}

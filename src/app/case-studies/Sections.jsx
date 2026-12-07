@@ -14,7 +14,7 @@ export const SECTIONS_CSS = `
 .csd-chap-head{position:sticky;top:142px}
 .csd-band.wide .csd-chap-head{position:static;max-width:560px}
 .csd-chap-body{min-width:0}
-.csd-num{display:block;font-family:var(--font-display);font-size:54px;font-weight:700;letter-spacing:-0.04em;line-height:1;color:var(--orange);margin:0 0 14px}
+.csd-num{display:block;font-family:var(--font-display);font-size:54px;font-weight:700;letter-spacing:-0.04em;line-height:1;color:var(--orange-lg);margin:0 0 14px}
 .csd-sec h2{font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-0.02em;line-height:1.15;margin:0;color:var(--text)}
 .csd-chap-head p{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--text3)}
 .csd-lead{font-size:16px;line-height:1.75;color:var(--text2);margin:0 0 22px;max-width:740px}
@@ -28,7 +28,7 @@ export const SECTIONS_CSS = `
 
 .csd-points{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:14px}
 .csd-point{padding:22px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--bg2)}
-.csd-point-val{font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;color:var(--orange);margin:0 0 10px}
+.csd-point-val{font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;color:var(--orange-lg);margin:0 0 10px}
 .csd-point p{font-size:15px;line-height:1.65;color:var(--text2);margin:0}
 
 .csd-quote{margin:18px 0 0;padding:18px 22px;border-left:3px solid var(--orange);background:var(--orange-light);border-radius:0 var(--r-card) var(--r-card) 0}
@@ -97,7 +97,7 @@ export const SECTIONS_CSS = `
 .csd-score-kind{margin:0 0 10px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
 .csd-score-kind.result{color:var(--orange-ink)}
 .csd-score-val{font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:var(--h-track);line-height:1.08;color:var(--text);overflow-wrap:anywhere}
-.csd-score-card:first-child .csd-score-val{color:var(--orange)}
+.csd-score-card:first-child .csd-score-val{color:var(--orange-lg)}
 .csd-score-label{margin:9px 0 4px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-ink)}
 .csd-score-card p{margin:0;font-size:13px;line-height:1.5;color:var(--text2)}
 
@@ -122,7 +122,7 @@ export const SECTIONS_CSS = `
 .csd-band.dark .csd-quote p{color:#fff;font-size:17px}
 .csd-band.dark .csd-quote cite{color:rgba(255,255,255,.55)}
 .csd-band.dark .csd-tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.82)}
-.csd-band.dark .csd-tag.est{color:var(--orange2);border-color:rgba(253,105,7,.5)}
+.csd-band.dark .csd-tag.est{color:var(--orange);border-color:rgba(253,105,7,.5)}
 
 /* implementation process: a timeline across the page */
 @media (min-width:981px){

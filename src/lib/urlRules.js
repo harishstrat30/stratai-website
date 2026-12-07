@@ -85,10 +85,38 @@ export function finalInternalHref(href) {
   return base + target + query + hash
 }
 
+// Links in the CMS text that point at a page that has moved or gone, repaired where they are shown (the CMS text itself is not edited).
+//  - the old StratIntel form behind the "Run the 5-Layer Domain Test" buttons: the test now lives on this site
+//  - pages on other sites that answer 404 today: the link is dropped and the words stay, so a reader never lands on an error page
+const LINK_SWAPS = [[/^https?:\/\/stratintel\.vercel\.app\/f\/94vksi2uheea\/?$/i, '/vendor-domain-test/']]
+const DEAD_LINKS = [/^https?:\/\/(?:www\.)?energy\.gov\/node\/803376\/?$/i]
+
 // Every <a href> in a piece of HTML from the CMS goes through finalInternalHref. The CMS text itself is not edited.
+// A link to our own address written in full (https://stratai.io/contact/) is shown as /contact/, so a visitor stays on the
+// site they are on (a preview, or a laptop at an event) instead of being sent to the live site.
 export function rewriteInternalLinks(html) {
   if (!html) return html
-  return String(html).replace(/(<a\b[^>]*?\shref\s*=\s*)(["'])(.*?)\2/gi, (m, pre, quote, url) => pre + quote + finalInternalHref(url.trim()) + quote)
+  let out = String(html)
+  out = out.replace(/<a\b[^>]*?\shref\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi, (m, q, url, inner) =>
+    DEAD_LINKS.some((re) => re.test(url.trim())) ? inner : m
+  )
+  return out.replace(/<a\b[^>]*>/gi, (tag) => {
+    const m = tag.match(/(\shref\s*=\s*)(["'])(.*?)\2/i)
+    if (!m) return tag
+    let href = m[3].trim()
+    for (const [from, to] of LINK_SWAPS) {
+      if (from.test(href)) {
+        href = to
+        break
+      }
+    }
+    href = finalInternalHref(href)
+    if (/^https:\/\/stratai\.io\//i.test(href)) href = href.slice('https://stratai.io'.length)
+    let next = tag.replace(m[0], () => m[1] + m[2] + href + m[2])
+    // a page of this site opens in the same tab (a "new tab" is for other sites)
+    if (href.startsWith('/') && !href.startsWith('//')) next = next.replace(/\starget\s*=\s*(["'])_blank\1/i, '').replace(/\srel\s*=\s*(["'])[^"']*\1/i, '')
+    return next
+  })
 }
 
 // A target from the database redirects table: make it a final address (closing slash, no second hop).

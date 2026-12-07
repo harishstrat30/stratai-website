@@ -13,22 +13,22 @@ const MODULES = [
     tab: 'Foundation',
     duration: '~60 min · all industries',
     title: '15 principles of effective AI use',
-    desc: 'Before tools, mindset. These principles form the backbone of the programme — the mental model that makes everything else stick.',
+    desc: 'Before tools, mindset. These principles form the backbone of the programme: the mental model that makes everything else stick.',
     points: [
-      { num: '01', title: "Don't prompt AI — let AI prompt you", sub: 'Conversation leads to insight.' },
+      { num: '01', title: 'Don’t prompt AI, let AI prompt you', sub: 'Conversation leads to insight.' },
       { num: '02', title: 'Iterate', sub: 'No output is final. Refinement is the workflow.' },
       { num: '03', title: 'Make quality objective', sub: 'Define good before you start.' },
       { num: '04–15', title: '+ 12 more principles', sub: 'Compute leverage, creativity, execution.' },
     ],
-    outcome: 'A mental model for AI use that applies to every task, every day — regardless of industry or function. This is the layer that makes the rest of the training stick.',
+    outcome: 'A mental model for AI use that applies to every task, every day, in any industry or function. This is the layer that makes the rest of the training stick.',
   },
   {
     tab: 'Module 1',
     duration: '~20 min',
     title: 'Claude interface orientation',
-    desc: 'Getting your team oriented in Claude — fast. What to use, when, and why.',
+    desc: 'Getting your team oriented in Claude, fast. What to use, when and why.',
     points: [
-      { title: 'Chat vs Projects vs Cowork vs Claude Code — when to use which' },
+      { title: 'Chat vs Projects vs Cowork vs Claude Code: when to use which' },
       { title: 'Model selection: Sonnet vs Haiku vs Opus' },
       { title: 'Context windows, memory, session boundaries' },
       { title: 'Setting up personal and shared project workspaces' },
@@ -39,25 +39,25 @@ const MODULES = [
     tab: 'Module 2',
     duration: '~40 min',
     title: 'Projects & knowledge management',
-    desc: 'How to make Claude remember what matters — and reuse it across your team.',
+    desc: 'How to make Claude remember what matters and reuse it across your team.',
     points: [
-      { title: 'Creating Projects with persistent instructions — set once, reuse forever' },
+      { title: 'Creating Projects with persistent instructions: set once, reuse forever' },
       { title: 'Uploading documents and data as project knowledge' },
       { title: 'Prompt patterns for consistent output at scale' },
-      { title: 'Hallucination risks in knowledge retrieval — detect and mitigate' },
+      { title: 'Hallucination risks in knowledge retrieval: detect and mitigate' },
     ],
-    outcome: 'Shared Claude Projects your team uses daily — with persistent instructions that eliminate repetitive setup.',
+    outcome: 'Shared Claude Projects your team uses daily, with persistent instructions that eliminate repetitive setup.',
   },
   {
     tab: 'Module 3',
     duration: '~35 min',
     title: 'Hallucination management & accuracy',
-    desc: "Why Claude gets things wrong — and exactly how to stop it happening in your team's work.",
+    desc: 'Why Claude gets things wrong, and how to stop it happening in your team’s work.',
     points: [
-      { title: 'Why LLMs hallucinate — the mechanics, not just the risk' },
+      { title: 'Why LLMs hallucinate: the mechanics, not just the risk' },
       { title: 'Grounding Claude in your data with source-referencing prompts' },
       { title: 'System prompts and boundary instructions for faithful outputs' },
-      { title: 'Red flags checklist — what to always verify before sending' },
+      { title: 'Red flags checklist: what to always verify before sending' },
     ],
     outcome: 'A practical checklist and prompt patterns that reduce hallucination risk across every deliverable.',
   },
@@ -65,40 +65,40 @@ const MODULES = [
     tab: 'Module 4',
     duration: '~50 min',
     title: 'Data analysis & Claude Code',
-    desc: 'Turn business questions into data answers — without writing a single line of code.',
+    desc: 'Turn business questions into data answers without writing code.',
     points: [
       { title: 'Natural language → code: queries from business questions' },
       { title: 'Upload data files and ask analytical questions without coding' },
       { title: 'Connecting Claude to live data via Google Sheets and databases' },
       { title: 'Interpreting outputs: summaries, trends, index values' },
     ],
-    outcome: 'The ability to analyse data files and answer business questions in minutes — without needing an analyst.',
+    outcome: 'The ability to analyse data files and answer business questions in minutes, without needing an analyst.',
   },
   {
     tab: 'Module 5',
     duration: '~55 min',
     title: 'MCP servers, plugins & connectors',
-    desc: 'How Claude connects to the tools your team already uses — pulling live data in real time.',
+    desc: 'How Claude connects to the tools your team already uses, pulling live data in real time.',
     points: [
-      { title: 'What MCP is — how Claude connects to external tools and data sources' },
+      { title: 'What MCP is: how Claude connects to external tools and data sources' },
       { title: 'Key connectors: Google Drive, Sheets, Notion, Slack, web search' },
       { title: 'Live demo: Claude pulling live data and surfacing trends' },
-      { title: 'Security and access control — what to share, what not to connect' },
+      { title: 'Security and access control: what to share, what not to connect' },
     ],
-    outcome: 'A connected Claude that talks to your existing tools — reducing context-switching and becoming part of your workflow.',
+    outcome: 'A connected Claude that talks to your existing tools, reducing context-switching and becoming part of your workflow.',
   },
   {
     tab: 'Module 6',
     duration: '~50 min',
     title: 'Cowork agents & scheduled tasks',
-    desc: 'Beyond chat — Claude workflows that run automatically and deliver outputs without manual prompting.',
+    desc: 'Claude workflows that run on a schedule and deliver outputs without manual prompting.',
     points: [
-      { title: 'Introduction to Cowork — multi-step agentic tasks beyond chat' },
+      { title: 'Introduction to Cowork: multi-step agentic tasks beyond chat' },
       { title: 'Building synthesis agents: brief → themes → deliverable draft' },
       { title: 'Scheduled tasks: weekly summaries, auto-digests, alerts' },
       { title: 'Guardrails: when to supervise vs when to let it run' },
     ],
-    outcome: 'At least one automated Claude workflow running for your team — generating outputs on a schedule without manual prompting.',
+    outcome: 'At least one automated Claude workflow running for your team, generating outputs on a schedule without manual prompting.',
   },
   {
     tab: 'Your industry module',
@@ -110,7 +110,7 @@ const MODULES = [
       { title: 'Department-level: use-case mapping to your actual output types' },
       { title: 'Individual-level: role-specific prompt patterns for the next morning' },
     ],
-    outcome: "Ready-to-use Claude workflows for your specific industry. Your team doesn't need to figure out the application — we've already mapped it.",
+    outcome: 'Ready-to-use Claude workflows for your specific industry. Your team doesn’t need to figure out the application, because we have already mapped it.',
     cta: true,
   },
 ]
@@ -118,7 +118,7 @@ const MODULES = [
 const FAQS = [
   {
     q: 'What productivity gain can we realistically expect?',
-    a: 'A minimum 20% improvement in daily productivity — with rigorous application of the trained principles. StratAI\'s own consulting teams consistently see 40% and above. These gains are not one-time; they compound daily across every trained employee. The training pays back many times over in the first month alone.',
+    a: 'A minimum 20% improvement in daily productivity, with rigorous application of the trained principles. StratAI\'s own consulting teams consistently see 40% and above. These gains are not one-time; they compound daily across every trained employee. The training pays back many times over in the first month alone.',
   },
   {
     q: 'Is this training relevant for our industry?',
@@ -126,11 +126,11 @@ const FAQS = [
   },
   {
     q: 'How is this different from a generic AI training course?',
-    a: 'StratAI is a member of the Anthropic Claude Partner Network, not a generic training provider. We deploy Claude across 12+ organisations today. The training is built from what we actually implement, troubleshoot, and improve in production. The final module is customised to your industry — your team leaves with workflows they can use the next morning.',
+    a: 'StratAI is an Anthropic Registered Partner, not a generic training provider. We deploy Claude across 12+ organisations today. The training is built from what we implement, troubleshoot and improve in production. The final module is customised to your industry, so your team leaves with workflows they can use the next morning.',
   },
   {
     q: 'Does our team need any technical background?',
-    a: 'No. The programme is designed for professionals across all functions — research, strategy, operations, sales, and management. It has been delivered successfully to teams with zero prior AI experience.',
+    a: 'No. The programme is designed for professionals across all functions: research, strategy, operations, sales and management. It has been delivered successfully to teams with zero prior AI experience.',
   },
   {
     q: 'What do participants need to attend?',
@@ -138,45 +138,45 @@ const FAQS = [
   },
   {
     q: 'Can this be delivered in person?',
-    a: 'Yes. Default format is online, live, instructor-led. In-person delivery is available — trainer travel and accommodation at actuals, additional to the training fee.',
+    a: 'Yes. Default format is online, live, instructor-led. In-person delivery is available. Trainer travel and accommodation are charged at actuals, additional to the training fee.',
   },
   {
     q: 'What happens after training?',
-    a: "The training is a standalone programme. Teams wanting AI advantage at department or organisation level — embedded workflows, custom agents, and systematic productivity gains — can explore StratAI's Claude Implementation service.",
+    a: 'The training is a standalone programme. Teams that want AI advantage at department or organisation level, with embedded workflows, custom agents and systematic productivity gains, can explore StratAI’s Claude implementation service.',
   },
 ]
 
 const STATS = [
   { val: '20%+', label: 'Minimum productivity gain', sub: 'Guaranteed with rigorous application' },
   { val: '40%+', label: 'Gains in StratAI teams', sub: 'These gains compound daily' },
-  { val: '3–5×', label: 'Faster first drafts', sub: 'Reports, decks, analysis — any function' },
+  { val: '3–5×', label: 'Faster first drafts', sub: 'Reports, decks and analysis in any function' },
   { val: 'Day 1', label: 'Ready to apply', sub: 'Every module maps to real workflows' },
 ]
 
-const GENERIC = ['Generic concepts, not your workflows', 'Measured in hours delivered', "Trainers who teach tools they don't implement", 'Productivity gains left to chance after the session', 'No change management — adoption assumed']
-const STRATAI = ['Final module customised to your industry and use cases', 'Measured in productivity gains — minimum 20%', 'Implementers who train, not trainers who talk', '15 principles that make adoption stick from Day 1', 'Practice-based self-learning approach built in']
+const GENERIC = ['Generic concepts, not your workflows', 'Measured in hours delivered', "Trainers who teach tools they don't implement", 'Productivity gains left to chance after the session', 'No change management, so adoption is assumed']
+const STRATAI = ['Final module customised to your industry and use cases', 'Measured in productivity gains (minimum 20%)', 'Implementers who train, not trainers who talk', '15 principles that make adoption stick from Day 1', 'Practice-based self-learning approach built in']
 
 const WHY = [
-  { num: '01', title: 'Business-first approach', desc: 'Our founders come from business strategy and consulting. We design training the way a business thinks — outcomes, adoption, and ROI first.' },
-  { num: '02', title: 'Principles over tools', desc: "Tools change. Principles don't. We teach the mental models that make you effective with any AI — today and three years from now." },
-  { num: '03', title: 'Real-life AI practitioners', desc: 'We are active Claude implementers across 12+ organisations. Everything we teach comes from live production — not slides, not theory.' },
-  { num: '04', title: 'Practice-based self-learning', desc: 'You leave with a structured approach to keep getting better on your own. Not dependent on us. Not waiting for the next training.' },
-  { num: '05', title: 'Industry-agnostic', desc: 'Manufacturing. Consulting. Research. Retail. Healthcare. The programme works across any sector — and the final module is always customised to yours.' },
+  { num: '01', title: 'Business-first approach', desc: 'Our founders come from business strategy and consulting. We design training the way a business thinks: outcomes, adoption and ROI first.' },
+  { num: '02', title: 'Principles over tools', desc: "Tools change. Principles don't. We teach the mental models that make you effective with any AI, today and three years from now." },
+  { num: '03', title: 'Real-life AI practitioners', desc: 'We are active Claude implementers across 12+ organisations. Everything we teach comes from live production, not from slides or theory.' },
+  { num: '04', title: 'Practice-based self-learning', desc: 'You leave with a structured approach to keep getting better on your own. You do not depend on us, and you are not waiting for the next training.' },
+  { num: '05', title: 'Industry-agnostic', desc: 'The programme works across manufacturing, consulting, research, retail, healthcare and any other sector, and the final module is always customised to yours.' },
 ]
 
 const TRAINERS = [
   {
     name: 'Palani',
     role: 'Founder, StratAI · Strategy & training lead',
-    tags: ['MBA — IIM Bangalore', 'BE — PSG Tech', 'JCI Certified Trainer', 'Toastmasters International', 'Strategy Consultant'],
-    desc: 'Brings strategic frameworks and business application thinking to AI adoption. Designs training with P&L impact in mind — not just tool familiarity. Has helped SMEs and mid-market firms apply AI to real business problems.',
+    tags: ['MBA, IIM Bangalore', 'BE, PSG Tech', 'JCI Certified Trainer', 'Toastmasters International', 'Strategy Consultant'],
+    desc: 'Brings strategic frameworks and business application thinking to AI adoption. Designs training with P&L impact in mind, not just tool familiarity. Has helped SMEs and mid-market firms apply AI to real business problems.',
     avatar: '/palani.jpeg',
   },
   {
     name: 'Harish',
     role: 'AI technical architect & Claude expert, StratAI',
-    tags: ['MS — University of South Wales, UK', 'BE — PSG Tech', 'Claude Expert', 'AI Technical Architect'],
-    desc: 'Leads all live demonstrations and real-world architecture sessions. Builds and deploys Claude systems for clients daily — every example in the training comes from live production implementations, not slides.',
+    tags: ['MS, University of South Wales, UK', 'BE, PSG Tech', 'Claude Expert', 'AI Technical Architect'],
+    desc: 'Leads all live demonstrations and real-world architecture sessions. Builds and deploys Claude systems for clients daily, so every example in the training comes from live production implementations, not slides.',
     avatar: null,
   },
 ]
@@ -195,9 +195,9 @@ export default function ClaudeTrainingPage() {
       <style dangerouslySetInnerHTML={{ __html: SOLUTIONS_CSS }} />
 
       <Hero
-        eyebrow="Claude AI training for corporate teams — India"
-        title={<>The highest-ROI learning initiative your organisation can run <span style={{ color: 'var(--orange)' }}>right now.</span></>}
-        intro="Instructor-led Claude AI training for teams across any industry in India — built on what we actually implement across 12+ organisations. Not a generic course. A programme designed to change how your team works, starting Day 1."
+        eyebrow="Claude AI training for corporate teams in India"
+        title={<>The highest-ROI learning initiative your organisation can run <span style={{ color: 'var(--orange-lg)' }}>right now.</span></>}
+        intro="Instructor-led Claude AI training for teams in any industry in India. The content comes from what we implement for 12+ organisations, so your team learns workflows it can use from the first day."
       >
         <p style={{ fontSize: 'var(--fs-card)', color: 'var(--text)', fontWeight: 600, margin: '0 0 28px' }}>
           Minimum guaranteed productivity improvement: 20%.
@@ -264,7 +264,7 @@ export default function ClaudeTrainingPage() {
       </Section>
 
       <Section eyebrow="How it works" title="From first message to first day of productivity gains."
-        lead="A simple process. We handle the preparation — your team shows up ready to learn.">
+        lead="A simple process. We handle the preparation, and your team shows up ready to learn.">
         <div className="cg">
           {STEPS.map((st, i) => <InfoCard key={st.num} kicker={'Step ' + st.num} title={st.title} text={st.sub} active={i === 0} />)}
         </div>

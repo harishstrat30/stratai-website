@@ -1,10 +1,12 @@
 import { withSocial } from '@/lib/seo'
 import Link from 'next/link'
-import { createClient } from '@supabase/supabase-js'
+import { supabase as sb } from '@/lib/supabase'
 import { withPostOverrides } from '@/components/blog/registry'
 import { redirect } from 'next/navigation'
 import { cutAtWord } from '@/lib/text'
 import { polishText } from '@/lib/textFixes'
+import { imgProps } from '@/lib/imageUrl'
+import { TYPE_COLORS } from '@/lib/typeColors'
 
 
 export const metadata = withSocial({
@@ -16,11 +18,6 @@ export const metadata = withSocial({
     'ai adoption for manufacturers', 'ai production planning', 'manufacturing ai knowledge hub',
   ],
 }, '/knowledge-hub/')
-
-const sb = createClient(
-  'https://cinlfqmiiabwmeunowol.supabase.co',
-  'sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo'
-)
 
 // Active content = Blog and Templates only (Case Studies were taken off this page on 2 Dec 2026; they live at /case-studies/).
 // All others show "Upcoming"
@@ -36,11 +33,6 @@ const HUB_TYPES = [
   { key: 'podcast',     label: 'Podcast',       desc: 'Conversations on AI strategy',                         active: false },
 ]
 
-const TYPE_COLORS = {
-  blog: '#FD6907', template: '#5D5E60',
-  ebook: '#7C3AED', whitepaper: '#475569', webinar: '#0891B2',
-  video: '#DC2626', podcast: '#16A34A',
-}
 // Brand orange is too light for small text on white: blog text uses the darker ink orange; colour fills keep the brand orange.
 const typeInk = key => (key === 'blog' ? 'var(--orange-ink)' : TYPE_COLORS[key])
 // Text on a filled type chip: black on the brand orange, white on the other colours.
@@ -111,7 +103,7 @@ export default async function KnowledgeHubPage({ searchParams, blogPage = false 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       {/* Hero */}
-      <div style={{ '--orange-ink': 'var(--orange)', '--text3': '#9A9B9D', background: 'var(--bg-dark)', borderBottom: '1px solid #222', padding: 'var(--sec-y) 0 var(--sec-y-sm)', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ '--orange-ink': 'var(--orange)', '--text3': '#9A9B9D', background: 'var(--bg-dark)', borderBottom: '1px solid #262626', padding: 'var(--sec-y) 0 var(--sec-y-sm)', position: 'relative', overflow: 'hidden' }}>
         <div className="dot-grid" style={{ position: 'absolute', inset: 0, opacity: 0.12 }} />
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 clamp(16px,4vw,24px)', position: 'relative', zIndex: 1 }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '14px' }}>{blogPage ? 'BLOG' : 'KNOWLEDGE HUB'}</div>
@@ -254,7 +246,7 @@ export default async function KnowledgeHubPage({ searchParams, blogPage = false 
                   {activeType ? `${currentType?.label?.toUpperCase()} · ${content.length} ITEMS` : `ALL CONTENT · ${content.length} ITEMS`}
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
-                  {content.map(item => <HubCard key={`${item.type}-${item.id}`} item={item} />)}
+                  {content.map(item => <HubCard key={`${item.type}-${item.id}`} item={item} heading="h2" />)}
                 </div>
               </>
             )}
@@ -265,8 +257,9 @@ export default async function KnowledgeHubPage({ searchParams, blogPage = false 
   )
 }
 
-function HubCard({ item }) {
-  const color    = TYPE_COLORS[item.type] || 'var(--orange)'
+// `heading` is h3 under a category heading (h2) and h2 in the flat grid that has no category headings, so levels never skip.
+function HubCard({ item, heading: Heading = 'h3' }) {
+  const color   = TYPE_COLORS[item.type] || 'var(--orange)'
   const ink      = typeInk(item.type) || 'var(--orange-ink)'
   const typeInfo = HUB_TYPES.find(t => t.key === item.type)
   const href     = item.type === 'blog' ? `/blog/${item.slug}/` : `/knowledge-hub/${item.slug}/`
@@ -279,11 +272,11 @@ function HubCard({ item }) {
             {(item.category_name || 'STRATAI').toUpperCase()}
           </div>
           {item.cover_image && (
-            <img src={item.cover_image} alt={item.title} loading="lazy" decoding="async" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            <img {...imgProps(item.cover_image, '(max-width: 700px) 100vw, 400px')} alt={item.title} loading="lazy" decoding="async" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           )}
         </div>
       ) : item.cover_image ? (
-        <img src={item.cover_image} alt={item.title} style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', display: 'block' }} />
+        <img {...imgProps(item.cover_image, '(max-width: 700px) 100vw, 400px')} alt={item.title} loading="lazy" decoding="async" style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', display: 'block' }} />
       ) : (
         <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '3px', background: color }} />
       )}
@@ -298,11 +291,11 @@ function HubCard({ item }) {
           </span>
         )}
       </div>
-      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h3-sm)', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.3, color: 'var(--text)', marginBottom: '10px' }}>
+      <Heading style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h3-sm)', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.3, color: 'var(--text)', marginBottom: '10px' }}>
         {polishText(item.title)}
-      </h3>
+      </Heading>
       {item.excerpt && (
-        <p style={{ fontSize: '13px', color: 'var(--text2)', lineHeight: '1.6', marginBottom: '16px' }}>
+        <p style={{ fontSize: 'var(--fs-small)', color: 'var(--text2)', lineHeight: '1.6', marginBottom: '16px' }}>
           {cutAtWord(polishText(item.excerpt), 120)}
         </p>
       )}

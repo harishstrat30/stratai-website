@@ -39,7 +39,7 @@ export const ECOMMERCE_CSS = MARKETING_CSS + `
 .ec-pc .sp-visual{margin-top:auto}
 
 .ec-sup{display:inline-block;padding:3px 11px;border-radius:var(--r-pill);background:var(--bg3);font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap}
-.ec-sup.native{background:#DDF3E5;color:#14683A}
+.ec-sup.native{background:#E7F5EC;color:#166534}
 
 .ec-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 .ec-resc{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:20px}

@@ -39,7 +39,7 @@ function Hero() {
           <a href="#compare" className="sp-btn sp-btn-line">Compare all five</a>
         </div>
         <p className="sp-reviewed">
-          <Link href="/claude-partner/">Anthropic Claude Partner Network member</Link>
+          <Link href="/claude-partner/">Anthropic Registered Partner</Link>
         </p>
       </div>
     </section>
@@ -214,7 +214,7 @@ function Team({ team }) {
             const photo = m.photo || row?.avatar_url
             return (
               <div className="sp-member" key={m.key}>
-                <div className="sp-photo">{photo ? <img src={photo} alt={m.name} loading="lazy" decoding="async" /> : <span>{initials(m.name)}</span>}</div>
+                <div className="sp-photo">{photo ? <img src={photo} alt={m.name} width="200" height="200" loading="lazy" decoding="async" /> : <span>{initials(m.name)}</span>}</div>
                 <div>
                   <b>{m.name}</b>
                   <p>{m.role}</p>

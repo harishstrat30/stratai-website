@@ -1,10 +1,8 @@
 'use client'
 import { useRef, useState } from 'react'
-import { createClient } from '@supabase/supabase-js'
+import { supabase as sb } from '@/lib/supabase'
 import { display } from './shared'
 import { RESULT_OPTIONS } from './content'
-
-const sb = createClient('https://cinlfqmiiabwmeunowol.supabase.co', 'sb_publishable_cgStjgEhCnFlQi58_VYFvA_6gRE-tYo')
 
 export default function DiagnosticForm({ source = 'case-studies' }) {
   const ref = useRef()

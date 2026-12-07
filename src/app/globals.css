@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
 
 /* ── LIGHT THEME — StratAI business-card palette (3 Dec 2026):
    white #FEFEFE, pure black #000000, grey #5D5E60, orange #FD6907 (accent orange #FD630A).
@@ -24,6 +24,7 @@
   --orange:  #FD6907;   /* StratAI orange: logo, buttons, accents */
   --orange2: #E85F00;   /* hover / pressed shade of the orange */
   --orange-accent: #FD630A;   /* card accent orange: dividers, icons, frames */
+  --orange-lg: #E85F00;       /* the orange for LARGE TEXT (24px and up) on light backgrounds: 3.5:1 on white, 3.2:1 on the light bands, where #FD6907 gives only 2.9:1 and 2.7:1. Dark sections use the full orange (re-set below). */
   --orange-ink: #B84400;      /* the orange for SMALL TEXT on light backgrounds (4.9:1 on white, 4.6:1+ on the light tints); use var(--orange) for big type, accents and buttons */
   --on-orange: #000000;       /* text colour on orange buttons and pills (black on #FD6907 is 7.2:1; white would be 2.9:1) */
   --orange-light: #FFF0E6;      /* soft orange panel tint (orange at ~8% on white) */
@@ -33,10 +34,23 @@
   --orange-border: rgba(253,105,7,0.2);
 
   /* Semantic */
-  --ok:      #15803D;
+  --ok:      #166534;
   --warn:    #D97706;
   --danger:  #DC2626;
   --info:    #2563EB;
+
+  /* Status families (7 Dec 2026): text ("ink"), soft panel ("bg") and border ("line") for pills, badges and the sample dashboards.
+     The four plain status colours above are for dots, bars and icons. */
+  --ok-bg:      #E7F5EC;  --ok-line:      #B9E0C7;
+  --warn-ink:   #8A5A00;  --warn-bg:      #FFF4DD;  --warn-line:   #F2D9A0;
+  --danger-ink: #A32619;  --danger-bg:    #FDE9E7;  --danger-line: #F3C2BC;
+  --info-ink:   #1E4F9C;  --info-bg:      #DEE8F7;
+
+  /* Helpers on dark surfaces */
+  --peach:         #FF8A3D;  /* light orange for text on black */
+  --dark-card:     #161616;  /* a card sitting on a dark section */
+  --dark-line:     #262626;  /* hairline and border on a dark section */
+  --on-dark-muted: #9A9B9D;  /* secondary text on dark */
 
   /* Typography */
   --font-display: 'Chakra Petch', sans-serif;
@@ -150,7 +164,7 @@ body:has(.own-cta) .footer-cta { display: none; }
 }
 
 /* ── Dark backgrounds: small orange text uses the brand orange (7.2:1 on black), not the darker ink used on light ── */
-footer, .section-dark, .sp-dark, .hp-dark, .hp-herodark, .sv-herodark, .hp-calc { --orange-ink: var(--orange); --text3: #9A9B9D; }
+footer, .section-dark, .sp-dark, .hp-dark, .hp-herodark, .sv-herodark, .hp-calc { --orange-ink: var(--orange); --orange-lg: var(--orange); --text3: #9A9B9D; }
 /* ...but light cards that sit inside those dark sections go back to the darker ink */
 .sv-card, .ab-cr article { --orange-ink: #B84400; --text3: #5D5E60; }
 
@@ -212,6 +226,16 @@ footer, .section-dark, .sp-dark, .hp-dark, .hp-herodark, .sv-herodark, .hp-calc 
 
 /* ── Focus ── */
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+/* The target of the skip link is focused by the link, not by a visitor: no ring around the whole page. */
+main:focus { outline: none; }
+
+/* ── Skip link: the first thing a keyboard visitor tabs to; hidden until it has focus ── */
+.skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 12px 18px; border-radius: var(--r-btn); background: var(--orange); color: var(--on-orange); font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; text-decoration: none; transition: top .15s ease; }
+.skip-link:focus { top: 12px; }
+
+/* ── Footer links: at least 28px tall (WCAG asks for 24px) so they are easy to tap on a phone ── */
+.ft-link { display: inline-flex; align-items: center; min-height: 28px; }
+.ft-contact { display: flex !important; align-items: center; min-height: 28px; margin-bottom: 0 !important; }
 
 /* ── Prose ── */
 .prose { color: var(--text2); font-size: 17px; line-height: 1.75; }
@@ -606,4 +630,11 @@ footer, .section-dark, .sp-dark, .hp-dark, .hp-herodark, .sv-herodark, .hp-calc 
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ── Touch targets (WCAG 2.2, 2.5.8): breadcrumb links keep a 24px tall hit area; on phones every standalone text link gets
+   a little vertical padding (an inline link keeps its line height, so nothing moves). Links inside a paragraph or a list item are left alone. ── */
+.sp-crumb a, .crumbs-nav a { display: inline-flex; align-items: center; min-height: 24px; }
+@media (max-width: 768px) {
+  main a:not([class]):not(p a):not(li a), .sp-a, .hp-a { padding-block: 5px; }
 }
