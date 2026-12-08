@@ -33,7 +33,7 @@ const ALUMNI = {
   harish: { '@type': 'CollegeOrUniversity', name: 'University of South Wales' },
   arvin: { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Management Tiruchirappalli' },
 }
-const JOB = { palani: 'Strategy & Growth', harish: 'AI Tech Strategist', arvin: 'People & Operations' }
+const JOB = { palani: 'Strategy & Growth', harish: 'AI Tech Strategist', arvin: 'People operations' }
 
 function personNode(m) {
   return {

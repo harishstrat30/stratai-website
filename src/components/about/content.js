@@ -128,8 +128,8 @@ export const TEAM = {
       linkedin: 'https://www.linkedin.com/in/harish-kumaar-anandaraj-341b5721/',
     },
     {
-      key: 'arvin', name: 'Arvin', role: 'People & Operations · MBA, IIM Trichy', photo: '/team/arvin-stratai.webp', w: 355, h: 309, alt: 'Arvin, People & Operations, StratAI',
-      bio: 'Champions people and operations so the human side of AI transformation succeeds.',
+      key: 'arvin', name: 'Arvin', role: 'People operations · MBA, IIM Trichy', photo: '/team/arvin-stratai.webp', w: 355, h: 309, alt: 'Arvin, People operations, StratAI',
+      bio: 'Champions people and culture change so the human side of AI transformation succeeds.',
       tags: ['Change management', 'Adoption', 'Operations'],
       linkedin: 'https://www.linkedin.com/in/arvinm/',
     },
