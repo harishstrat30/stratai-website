@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { AUDIT } from './content'
+import AuditProof from './AuditProof'
 
 // Saves a row in the `leads` table, like the contact form does. `email` is required by that table, so the form has a
 // "Work email" field the PDF does not show. `source` tells these leads apart in the CMS.
@@ -43,42 +44,48 @@ Notes: ${notes}` : ''}`,
 
   if (state === 'success') {
     return (
-      <div className="sp-form sp-done" role="status">
-        <div className="sp-tick">✓</div>
-        <h3>Request received</h3>
-        <p>A co-founder will contact you within one working day to plan your free half-day audit.</p>
+      <div className="sp-audit-r">
+        <div className="sp-form sp-done" role="status">
+          <div className="sp-tick">✓</div>
+          <h3>Request received</h3>
+          <p>A co-founder will contact you within one working day to plan your free half-day audit.</p>
+        </div>
+        <AuditProof />
       </div>
     )
   }
   return (
-    <form ref={ref} onSubmit={onSubmit} noValidate className="sp-form">
-      <div className="sp-fgrid">
-        <div className="sp-f"><label htmlFor="sp-name">Name *</label><input id="sp-name" name="name" type="text" autoComplete="name" required /></div>
-        <div className="sp-f"><label htmlFor="sp-company">{companyLabel} *</label><input id="sp-company" name="company" type="text" autoComplete="organization" required /></div>
-        <div className="sp-f"><label htmlFor="sp-email">Work email *</label><input id="sp-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></div>
-        <div className="sp-f"><label htmlFor="sp-phone">Mobile / WhatsApp *</label><input id="sp-phone" name="phone" type="tel" autoComplete="tel" placeholder="+91" required /></div>
-        {options.length === 0 ? null : radio ? (
-          <fieldset className="sp-full sp-radios">
-            <legend>{label}</legend>
-            <div>{options.map((o, i) => <label key={o}><input type="radio" name="system" value={o} defaultChecked={i === 0} /> <span>{o}</span></label>)}</div>
-          </fieldset>
-        ) : (
-          <div className="sp-f sp-full"><label htmlFor="sp-system">{label}</label>
-            <select id="sp-system" name="system" defaultValue={options[0]}>{options.map(o => <option key={o}>{o}</option>)}</select>
-          </div>
-        )}
-        {select2Label && <div className="sp-f sp-full"><label htmlFor="sp-select2">{select2Label}</label><select id="sp-select2" name="select2" defaultValue={select2Options[0]}>{select2Options.map(o => <option key={o}>{o}</option>)}</select></div>}
-        {checks.length > 0 && (
-          <fieldset className="sp-full sp-checks">
-            <legend>{checksLabel}</legend>
-            {checks.map(c => <label key={c}><input type="checkbox" name="check" value={c} /> {c}</label>)}
-          </fieldset>
-        )}
-        {notesLabel && <div className="sp-f sp-full"><label htmlFor="sp-notes">{notesLabel} <span style={{ fontWeight: 400, color: 'var(--text2)' }}>(optional)</span></label><textarea id="sp-notes" name="notes" rows={3} /></div>}
-      </div>
-      <label className="sp-consent"><input type="checkbox" name="consent" /> I agree to be contacted about this request.</label>
-      {state === 'error' && <div role="alert" className="sp-err">{err}</div>}
-      <button type="submit" className="sp-btn" disabled={state === 'loading'}>{state === 'loading' ? 'Sending…' : button}</button>
-    </form>
+    <div className="sp-audit-r">
+      <form ref={ref} onSubmit={onSubmit} noValidate className="sp-form">
+        <div className="sp-fgrid">
+          <div className="sp-f"><label htmlFor="sp-name">Name *</label><input id="sp-name" name="name" type="text" autoComplete="name" required /></div>
+          <div className="sp-f"><label htmlFor="sp-company">{companyLabel} *</label><input id="sp-company" name="company" type="text" autoComplete="organization" required /></div>
+          <div className="sp-f"><label htmlFor="sp-email">Work email *</label><input id="sp-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></div>
+          <div className="sp-f"><label htmlFor="sp-phone">Mobile / WhatsApp *</label><input id="sp-phone" name="phone" type="tel" autoComplete="tel" placeholder="+91" required /></div>
+          {options.length === 0 ? null : radio ? (
+            <fieldset className="sp-full sp-radios">
+              <legend>{label}</legend>
+              <div>{options.map((o, i) => <label key={o}><input type="radio" name="system" value={o} defaultChecked={i === 0} /> <span>{o}</span></label>)}</div>
+            </fieldset>
+          ) : (
+            <div className="sp-f sp-full"><label htmlFor="sp-system">{label}</label>
+              <select id="sp-system" name="system" defaultValue={options[0]}>{options.map(o => <option key={o}>{o}</option>)}</select>
+            </div>
+          )}
+          {select2Label && <div className="sp-f sp-full"><label htmlFor="sp-select2">{select2Label}</label><select id="sp-select2" name="select2" defaultValue={select2Options[0]}>{select2Options.map(o => <option key={o}>{o}</option>)}</select></div>}
+          {checks.length > 0 && (
+            <fieldset className="sp-full sp-checks">
+              <legend>{checksLabel}</legend>
+              {checks.map(c => <label key={c}><input type="checkbox" name="check" value={c} /> {c}</label>)}
+            </fieldset>
+          )}
+          {notesLabel && <div className="sp-f sp-full"><label htmlFor="sp-notes">{notesLabel} <span style={{ fontWeight: 400, color: 'var(--text2)' }}>(optional)</span></label><textarea id="sp-notes" name="notes" rows={3} /></div>}
+        </div>
+        <label className="sp-consent"><input type="checkbox" name="consent" /> I agree to be contacted about this request.</label>
+        {state === 'error' && <div role="alert" className="sp-err">{err}</div>}
+        <button type="submit" className="sp-btn" disabled={state === 'loading'}>{state === 'loading' ? 'Sending…' : button}</button>
+      </form>
+      <AuditProof />
+    </div>
   )
 }

@@ -1,5 +1,6 @@
 import { prepareArticleHtml } from './prepareHtml'
 import { polishText, polishHtml } from '@/lib/textFixes'
+import { AUDIT_HREF } from '@/lib/nav'
 
 // Turns a database post (and, for hand-built posts, an article file) into the one shape NewTemplatePost renders.
 
@@ -17,11 +18,11 @@ export const CLOSING_CTA = {
   t: 'cta',
   h: 'Want results like these in your plant?',
   p: 'In a free half-day audit, we show you where your plant is losing the most money and which AI use cases pay back fastest. No fee, no commitment.',
-  primary: { label: 'Book your free AI audit', href: '/free-ai-audit/' },
+  primary: { label: 'Book your free AI audit', href: AUDIT_HREF },
   secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true },
 }
 
-const SIDEBAR_CTA = { h: 'Where is your plant losing money?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book your free AI audit', href: '/free-ai-audit/' }
+const SIDEBAR_CTA = { h: 'Where is your plant losing money?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book your free AI audit', href: AUDIT_HREF }
 
 // Hand-built article (see posts/aiDefectDetection.js): content comes from the file, the rest from the database row.
 export function modelFromEntry(post, entry) {

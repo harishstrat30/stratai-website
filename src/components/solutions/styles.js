@@ -2,6 +2,18 @@ import { SAMPLE_CSS } from '../homepage/sampleStyles'
 
 // Styles for the Solutions hub. Everything is prefixed sp- so nothing leaks into other pages.
 // The colours are the website's own (globals.css: orange #FD6907, white and #F5F5F5 sections, dark #000000), so the page matches the header, footer and other pages.
+// The "What happens after you send this" block (AuditNext); also used on its own by the Free AI audit page
+export const AUDIT_NEXT_CSS = `.sp-next{margin-top:36px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);max-width:440px}
+.sp-next h3{font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.01em;margin:0 0 16px;color:#fff}
+.sp-next ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:n}
+.sp-next li{position:relative;padding-left:40px;counter-increment:n}
+.sp-next li::before{content:counter(n);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;border:1px solid var(--orange);color:var(--orange);font-family:var(--font-mono);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.sp-next li b{display:block;font-size:15px;color:#fff}
+.sp-next li span{display:block;font-size:14px;line-height:1.5;color:rgba(255,255,255,.72)}
+.sp-next-proof{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0 0;font-size:14px;color:rgba(255,255,255,.72)}
+.sp-next-proof b{display:inline;font-family:var(--font-display);font-size:20px;color:var(--orange);margin-right:4px}
+@media (max-width:960px){.sp-next{display:none}}`
+
 export const SOLUTIONS_CSS = `
 .sp{--cream:#F5F5F5;--paper:#FFFFFF;--line:var(--border);--card-dark:#161616;--peach:#FF8A3D;color:var(--text)}
 .sp [id]{scroll-margin-top:90px}
@@ -144,8 +156,22 @@ body:has(.sp) .footer-cta{display:none}
 .sp-faq-i a{color:var(--orange-ink);text-decoration:underline;text-underline-offset:3px}
 
 /* audit */
-.sp-audit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.sp-audit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:stretch}
 .sp-audit .sp-h2{max-width:440px}
+/* right column = the form, then AuditProof, a card that takes the height left under the form (the text column is usually taller) */
+.sp-audit-r{display:flex;flex-direction:column;gap:20px;min-width:0}
+.sp-aq{position:relative;flex:1 1 0;min-height:0;container:aq/size}
+.sp-aq-q,.sp-aq-t{display:none;position:absolute;inset:0;margin:0;padding:18px 28px;border:1px solid rgba(255,255,255,.16);border-radius:var(--r-card);background:rgba(255,255,255,.05);overflow:hidden;flex-direction:column;justify-content:center}
+.sp-aq-q blockquote{position:relative;margin:0;padding-left:30px;font-family:var(--font-display);font-size:16px;line-height:1.5;letter-spacing:-.01em;color:#fff}
+.sp-aq-q blockquote::before{content:'\\201C';position:absolute;left:0;top:-2px;font-size:44px;line-height:1;color:var(--orange)}
+.sp-aq-q figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:rgba(255,255,255,.72)}
+.sp-aq-q figcaption b{color:#fff}
+.sp-aq-t{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 28px;font-size:14px;color:rgba(255,255,255,.85)}
+.sp-aq-t span::before{content:'\\2713';margin-right:8px;font-weight:700;color:var(--orange)}
+@container aq (min-height:144px){.sp-aq-q{display:flex}}
+@container aq (min-height:56px) and (max-height:143.98px){.sp-aq-t{display:flex}}
+@media (max-width:960px){.sp-audit-r{display:block}.sp-aq{display:none}}
+${AUDIT_NEXT_CSS}
 .sp-rather{margin-top:28px}
 .sp-rather a{display:block;margin-bottom:10px;color:#fff;font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:3px}
 .sp-form{background:#fff;color:var(--text);border-radius:var(--r-card);padding:28px}

@@ -99,23 +99,23 @@ const WHAT_WE_BUILD = [
   },
 ]
 
-const chip = { display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', borderRadius: 'var(--r-pill)', border: '1px solid var(--border2)', background: 'var(--bg)', fontSize: '14px', color: 'var(--text)' }
+const chip = { display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', borderRadius: 'var(--r-pill)', border: '1px solid rgba(255,255,255,.28)', background: 'rgba(255,255,255,.06)', fontSize: '14px', color: '#fff' }
 
 export default function ClaudeImplementationPage() {
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
-      <Hero
+      <Hero dark
         eyebrow="Claude AI implementation for enterprise and team deployments"
         title={<>Claude isn’t just a chat tool. In the right hands, it becomes <span style={{ color: 'var(--orange-lg)' }}>infrastructure.</span></>}
         intro="Claude AI implementation for organisations that want AI embedded into how work actually gets done, not just available to use."
       >
-        <p style={{ fontSize: 'var(--fs-body)', color: 'var(--text2)', maxWidth: '720px', lineHeight: 1.65, margin: '0 0 28px' }}>
+        <p style={{ fontSize: 'var(--fs-body)', color: 'rgba(255,255,255,.75)', maxWidth: '720px', lineHeight: 1.65, margin: '0 0 28px' }}>
           We build custom Claude agents, shared project libraries, automated pipelines, knowledge systems and AI review workflows, and embed them in your team. The people who build them run Claude across 12+ organisations today.
         </p>
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '26px' }}>
           <Btn href="/contact/">Talk to us about implementation</Btn>
-          <Btn href="/claude-training/" ghost>Explore Claude training first →</Btn>
+          <Btn href="/claude-training/" ghost dark>Explore Claude training first →</Btn>
         </div>
         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
           <span style={chip}><span aria-hidden="true" style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--orange)' }} />Anthropic Registered Partner</span>

@@ -1,6 +1,7 @@
 import { withSocial } from '@/lib/seo'
 import { DEFAULT_OG_IMAGE } from '@/lib/og'
 import { Hero, Section, Btn, InfoCard, AuditCta } from '@/components/pages/blocks'
+import { AUDIT_HREF } from '@/lib/nav'
 
 export const metadata = withSocial({
   title: { absolute: 'Anthropic Registered Partner — AI Consulting Services for Manufacturing | StratAI™' },
@@ -56,14 +57,14 @@ export default function ClaudePartnerPage() {
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
-      <Hero
+      <Hero dark
         eyebrow="Anthropic Registered Partner"
         title={<>StratAI is an Anthropic <span style={{ color: 'var(--orange-lg)' }}>Registered Partner.</span></>}
         intro="StratAI is an Anthropic Registered Partner, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India. Claude training and implementation are open to any industry."
       >
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-          <Btn href="/free-ai-audit/">Book your free AI audit</Btn>
-          <Btn href="https://www.anthropic.com/news/services-track-partner-hub" ghost external>About the Claude Partner Network →</Btn>
+          <Btn href={AUDIT_HREF}>Book your free AI audit</Btn>
+          <Btn href="https://www.anthropic.com/news/services-track-partner-hub" ghost external dark>About the Claude Partner Network →</Btn>
         </div>
       </Hero>
 

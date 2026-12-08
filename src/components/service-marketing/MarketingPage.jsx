@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AuditNext from '@/components/solutions/AuditNext'
 import { Sample } from '../homepage/Samples'
 import AuditForm from '../solutions/AuditForm'
 import HeroForm from '../services-hub/HeroForm'
@@ -26,7 +27,7 @@ function Head({ eyebrow, h2, p, id }) {
 
 function Hero() {
   return (
-    <section className="sp-cream" aria-labelledby="sp-h1">
+    <section className="sv-herodark" aria-labelledby="sp-h1">
       <div className="sp-wrap sp-hero">
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/services/">Services</Link> › Marketing automation</nav>
         <div className="sv-hero-grid">
@@ -41,6 +42,7 @@ function Hero() {
               <a href="#journeys" className="sp-btn sp-btn-line">See the journeys we automate</a>
               <a href="#setup" className="sp-btn sp-btn-line">Cost &amp; setup time</a>
             </div>
+            <p className="sp-reviewed">Reviewed by <Link href="/about-us/">{HERO.reviewer}</Link>, {HERO.reviewerRole}</p>
           </div>
           <HeroForm eyebrow={HERO.formEyebrow} heading={HERO.formH} source="services-marketing-automation" subject="Marketing automation page" companyLabel="Brand / company" companyPlaceholder="Brand name" button="Book my free AI audit" />
         </div>
@@ -326,6 +328,7 @@ function Audit() {
             <a href={PHONE_TEL}>Call {PHONE_DISPLAY}</a>
             <a href={WHATSAPP} {...ext}>WhatsApp us</a>
           </div>
+          <AuditNext />
         </div>
         <AuditForm source="services-marketing-automation" subject="Marketing automation page" label={AUDIT.label} options={AUDIT.options} companyLabel={AUDIT.companyLabel} checksLabel={AUDIT.checksLabel} checks={AUDIT.checks} button="Book my free AI audit" />
       </div>

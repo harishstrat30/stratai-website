@@ -4,9 +4,11 @@
 
 export const PHONE_DISPLAY = '+91 96009 71045'
 export const PHONE_TEL = 'tel:+919600971045'
-export const EMAIL = 'harish@stratai.io'
+export const EMAIL = 'hello@stratai.io'
 export const WHATSAPP_HREF = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems.'
-export const AUDIT_HREF = '/free-ai-audit/'
+// Every "Book your free AI audit" button goes to the booking form on the free audit page (2026-12-08). That page keeps its address,
+// so the visitors and rankings it already has are not lost.
+export const AUDIT_HREF = '/free-ai-audit/#audit'
 
 export const SOLUTIONS = [
   { abbr: 'QAS', slug: 'quality-ai',      name: 'Quality AI',      desc: 'Cut rejection rates and protect margins with AI defect detection' },
@@ -59,7 +61,7 @@ export const CLAUDE_ZONE = [
 ]
 
 export const HOW_WE_WORK = [
-  { n: '01', href: '/free-ai-audit/',                      name: 'Free AI Audit',           desc: 'Half a day, no fee: 3–5 use cases ranked by P&L impact' },
+  { n: '01', href: '/engagement-model/#free-audit',        name: 'Free AI Audit',          desc: 'Half a day, no fee: 3–5 use cases ranked by P&L impact' },
   { n: '02', href: '/engagement-model/#deep-dive',         name: '1-Month Deep Dive',       desc: 'Processes, data, systems and people, ending in a full roadmap' },
   { n: '03', href: '/engagement-model/#prioritisation',    name: 'Management Prioritisation', desc: 'Agree what to build first and the P&L targets' },
   { n: '04', href: '/engagement-model/#build-retainer',    name: 'Build & Retainer',        desc: 'Design, build, test on real data and roll out with your teams' },

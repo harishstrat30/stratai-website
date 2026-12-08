@@ -49,7 +49,12 @@ export const STRATEGY_CSS = SERVICES_CSS + `
 .st-quote figcaption b{color:var(--text)}
 .st-lead{margin-top:36px}
 .st-lead h3{font-family:var(--font-display);font-size:var(--fs-h3-sm);margin:0 0 16px}
+.st-lead-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);align-items:center;gap:28px 48px}
 .st-members{display:flex;flex-wrap:wrap;gap:24px 48px}
+.st-meet{padding:20px 24px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:var(--r-card)}
+.st-meet b{display:block;font-family:var(--font-display);font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
+.st-meet p{margin:0 0 14px;font-size:15px;line-height:1.55;color:var(--text2)}
+@media (max-width:960px){.st-lead-row{grid-template-columns:minmax(0,1fr)}}
 
 .st-others{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
 .st-others a{padding:10px 18px;border:1px solid var(--border2);border-radius:var(--r-pill);background:#fff;color:var(--text);font-size:15px;text-decoration:none;transition:border-color .15s,color .15s}

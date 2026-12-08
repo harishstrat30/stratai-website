@@ -38,10 +38,10 @@ export function Crumbs({ items, dark }) {
   )
 }
 
-// Hero rule: hub pages (a page that lists other pages) pass `dark` and sit on the near-black (--bg-dark); detail pages are cream (--bg2).
+// Hero rule (2026-12-08): every page opens on the near-black (--bg-dark) like the home page, so pages pass `dark`. The cream variant is kept for a page that needs it.
 export function Hero({ crumbs, eyebrow, title, intro, children, dark }) {
   return (
-    <div style={{ borderBottom: dark ? 'none' : '1px solid var(--border)', background: dark ? 'var(--bg-dark)' : 'var(--bg2)', padding: 'var(--sec-y-sm) 0' }}>
+    <div style={{ ...(dark ? { '--orange-ink': 'var(--orange)' } : null), borderBottom: dark ? 'none' : '1px solid var(--border)', background: dark ? 'var(--bg-dark)' : 'var(--bg2)', padding: 'var(--sec-y-sm) 0' }}>
       <div style={wrap}>
         {crumbs && <Crumbs items={crumbs} dark={dark} />}
         {eyebrow && <div style={{ ...mono, fontSize: '12px', color: dark ? 'var(--orange)' : 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '14px', textTransform: 'uppercase' }}>{eyebrow}</div>}
@@ -71,8 +71,9 @@ export function Section({ eyebrow, title, lead, children, bg, narrow, dark, id }
 }
 
 // `dark` is for a button that sits on the black: the outlined (ghost) one gets white text and a white outline.
-export const Btn = ({ href, children, ghost, external, dark }) => (
-  <Link href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : null)}
+// `audit` (also on when the button goes to the booking form) gives the outlined "Book your free AI audit" look of the menu button.
+export const Btn = ({ href, children, ghost, external, dark, audit }) => (
+  <Link href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : null)} className={audit || href === AUDIT_HREF ? 'audit-btn' : undefined}
     style={{ display: 'inline-flex', padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', fontSize: 'var(--fs-card)', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap',
       background: ghost ? 'transparent' : 'var(--orange)', color: ghost ? (dark ? '#fff' : 'var(--text)') : 'var(--on-orange)', border: ghost ? (dark ? '1px solid rgba(255,255,255,.6)' : '1px solid var(--border2)') : '1px solid var(--orange)' }}>
     {children}
@@ -92,7 +93,7 @@ export function AuditCta({ title = 'Where could AI move your P&L first?', text =
           <p style={{ fontSize: 'var(--fs-lead)', lineHeight: 1.65, color: 'rgba(255,255,255,0.8)', margin: 0 }}>{text}</p>
         </div>
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-          <Link href={p.href} {...ext(p)} style={{ padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', background: 'var(--orange)', color: 'var(--on-orange)', fontWeight: 600, fontSize: 'var(--fs-card)', textDecoration: 'none' }}>{p.label}</Link>
+          <Link href={p.href} {...ext(p)} className={p.href === AUDIT_HREF ? 'audit-btn' : undefined} style={{ padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', background: 'var(--orange)', color: 'var(--on-orange)', fontWeight: 600, fontSize: 'var(--fs-card)', textDecoration: 'none' }}>{p.label}</Link>
           <Link href={q.href} {...ext(q)} style={{ padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', border: '1px solid rgba(255,255,255,0.3)', color: '#fff', fontWeight: 600, fontSize: 'var(--fs-card)', textDecoration: 'none' }}>{q.label}</Link>
         </div>
       </div>

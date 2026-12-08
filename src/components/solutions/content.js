@@ -139,7 +139,7 @@ export const BUILT = {
   h2: 'How is an AI Advantage System built and measured?',
   p: 'Our five-stage model in short: audit, deep dive, then build and measure on a retainer. You only commit to the next stage after seeing the last.',
   steps: [
-    { tag: 'Stage 1 · Half a day · Free', h: 'Free AI audit', p: '3–5 use cases ranked by P&L impact.', link: 'What the audit covers →', href: '/free-ai-audit/' },
+    { tag: 'Stage 1 · Half a day · Free', h: 'Free AI audit', p: '3–5 use cases ranked by P&L impact.', link: 'What the audit covers →', href: '/engagement-model/#free-audit' },
     { tag: 'Stage 2 · 1 month · Paid', h: 'Deep dive & baseline', p: 'Processes, data and people studied; baseline numbers agreed.', link: 'Inside the AI Advantage diagnostic →', href: '/blog/ai-advantage-diagnostic-manufacturing/' },
     { tag: 'Stages 3–5 · Retainer', h: 'Prioritise, build, measure', p: 'Priorities agreed with management, then built on your systems and tracked monthly against the baseline.', link: 'Our engagement model →', href: '/engagement-model/' },
   ],
@@ -180,7 +180,7 @@ export const FAQ = {
   items: [
     { q: 'What are manufacturing AI solutions?', a: ['Manufacturing AI solutions use plant data — machine, quality, order and sales data — to improve a business result such as scrap, output, on-time delivery, revenue or purchase cost. StratAI delivers them as five AI Advantage Systems.'] },
     { q: 'How is an AI Advantage System different from AI software?', a: ['Software is a tool you license and configure yourself. An AI Advantage System is designed, built, integrated and run with your team until it moves one P&L line. See ', ['what AI consulting delivers', '/blog/ai-consulting-services-for-manufacturing-what-they-deliver/'], '.'] },
-    { q: 'Which AI solution should a manufacturer start with?', a: ['Start where the loss is largest today — often rejections in spinning, delays in garments and revenue follow-up in D2C. The ', ['free AI audit', '/free-ai-audit/'], ' ranks the options for your plant.'] },
+    { q: 'Which AI solution should a manufacturer start with?', a: ['Start where the loss is largest today — often rejections in spinning, delays in garments and revenue follow-up in D2C. The ', ['free AI audit', '/engagement-model/#free-audit'], ' ranks the options for your plant.'] },
     { q: 'How long before results show in the P&L?', a: ['StratAI targets measurable P&L impact within 6 months of the build starting, tracked against a baseline agreed in the deep dive.'] },
     { q: 'Do we need clean data before starting?', a: ['No. Most plants start with partial data; part of the work is capturing what is missing. Read the ', ['manufacturing AI data readiness framework', '/blog/manufacturing-ai-data-readiness-framework/'], '.'] },
     { q: 'Can these systems work with our ERP and CRM?', a: ['Yes. Systems connect to the ERP, CRM, machines and email you already use. See ', ['ERP and AI integration', '/blog/erp-ai-integration-manufacturing/'], ' and ', ['Zoho CRM AI', '/services/zoho-crm-ai/'], '.'] },

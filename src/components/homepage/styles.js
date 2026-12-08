@@ -35,10 +35,11 @@ body:has(.hp) .footer-cta{display:none}
 
 /* hero */
 .hp-hero{padding-top:64px;padding-bottom:64px}
-.hp-hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"main calc" "talk .";gap:0 56px;align-items:stretch}
+.hp-hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"main side" "glance side";grid-template-rows:auto 1fr;gap:0 56px;align-items:start}
 .hp-hero-main{grid-area:main;min-width:0}
-.hp-hero-grid > .hp-talk{grid-area:talk}
-.hp-hero-grid > .hp-calc{grid-area:calc}
+.hp-hero-side{grid-area:side;min-width:0}
+.hp-hero-side .hp-hform{margin-top:0}
+.hp-calcband-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
 .hp-h1{font-family:var(--font-display);font-size:var(--fs-h1-hero);line-height:1.05;letter-spacing:var(--h-track);font-weight:var(--h-weight);margin:0 0 22px;text-wrap:balance}
 .hp-h1 em{font-style:normal;color:var(--orange)}
 .hp-tag{font-family:var(--font-display);font-size:clamp(18px,1.8vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.3;margin:0 0 18px}
@@ -60,6 +61,12 @@ body:has(.hp) .footer-cta{display:none}
 .hp-f textarea{resize:vertical;min-height:84px}
 .hp-f input::placeholder,.hp-f textarea::placeholder{color:var(--text3)}
 .hp-err{margin-top:14px;padding:10px 12px;border-radius:var(--r-btn);background:rgba(220,38,38,.07);border:1px solid rgba(220,38,38,.25);color:var(--danger);font-size:13px}
+.hp-ccta{display:flex;flex-direction:column;gap:6px;margin-top:26px;padding:20px 22px;border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--orange);border-radius:var(--r-card);background:rgba(255,255,255,.04);color:#fff;text-decoration:none;transition:border-color .15s,background .15s}
+.hp-ccta:hover{background:rgba(255,255,255,.08);border-color:var(--orange)}
+.hp-ccta-k{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.hp-ccta b{font-family:var(--font-display);font-size:20px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.hp-ccta-p{font-size:15px;line-height:1.55;color:rgba(255,255,255,.78)}
+.hp-ccta-go{margin-top:4px;font-size:15px;font-weight:600;color:var(--peach)}
 .hp-talk{margin:20px 0 0;font-size:15px;color:var(--text2);display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center}
 .hp-reviewed{margin:14px 0 0;font-size:14px;color:var(--text2)}
 .hp-reviewed a{color:var(--orange-ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
@@ -80,13 +87,12 @@ body:has(.hp) .footer-cta{display:none}
 .hp-herodark .hp-reviewed{color:rgba(255,255,255,.62)}
 .hp-herodark .hp-hform{color:var(--text)}
 .hp-herodark .hp-hform .hp-a{color:var(--orange-ink)}
-.hp-herodark .hp-calc,.hp-herodark .hp-glance{border:1px solid rgba(255,255,255,.14)}
+.hp-herodark .hp-calc,.hp-herodark .hp-glance,.hp-dark .hp-calc{border:1px solid rgba(255,255,255,.14)}
 .hp-herodark .hp-strip{background:#161616}
 
 /* savings calculator */
 .hp-calc{display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);color:#fff;border-radius:var(--r-card);padding:28px 28px 24px}
-.hp-calc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.hp-calc .hp-eyebrow{margin:0}
+.hp-calc-top{display:flex;justify-content:flex-end;align-items:center;margin-bottom:16px}
 .hp-live{border:1px solid rgba(255,255,255,.25);border-radius:var(--r-pill);padding:3px 12px;font-size:12px;color:rgba(255,255,255,.8)}
 .hp-calc h2{font-family:var(--font-display);font-size:var(--fs-h2-article);line-height:1.2;letter-spacing:-.02em;margin:0 0 24px;color:#fff}
 .hp-sl{margin-bottom:22px}
@@ -103,15 +109,13 @@ body:has(.hp) .footer-cta{display:none}
 .hp-calc-note{margin:14px 0 0;font-size:12px;line-height:1.55;color:rgba(255,255,255,.6)}
 
 /* at a glance + stats + clients */
-.hp-glance{margin-top:56px;background:var(--bg-dark);border:1px solid var(--bg-dark);color:#fff;border-radius:var(--r-card);padding:26px 30px 30px}
+.hp-glance{grid-area:glance;margin-top:40px;background:var(--bg-dark);border:1px solid var(--bg-dark);color:#fff;border-radius:var(--r-card);padding:26px 30px 30px}
 .hp-glance h2{font-family:var(--font-display);font-size:18px;letter-spacing:-.01em;margin:0 0 20px}
-.hp-glance dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;margin:0}
-@media (min-width:961px){
-  .hp-glance dl{grid-template-columns:repeat(12,minmax(0,1fr))}
-  .hp-glance dl > div{grid-column:span 3}
-  .hp-glance dl > :first-child:nth-last-child(7) ~ :nth-child(n+5){grid-column:span 4}
-}
-.hp-glance dt{font-size:13px;color:rgba(255,255,255,.62);margin-bottom:4px}
+.hp-glance dl{margin:0}
+.hp-glance dl > div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:3px 20px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.hp-glance dl > div:first-child{border-top:0;padding-top:0}
+.hp-glance dl > div:last-child{padding-bottom:0}
+.hp-glance dt{font-size:13px;color:rgba(255,255,255,.62);margin:0}
 .hp-glance dd{margin:0;font-size:15px;font-weight:600;line-height:1.45}
 .hp-glance dd a{color:var(--peach);text-decoration:underline;text-underline-offset:3px}
 .hp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:44px;padding-bottom:44px}
@@ -255,15 +259,14 @@ ${SAMPLE_CSS}
 @media (max-width:960px){
   .hp-sec{padding:68px 0}
   .hp-hero{padding-top:44px;padding-bottom:52px}
-  .hp-hero-grid,.hp-two,.hp-loc,.hp-audit,.hp-cmp{grid-template-columns:1fr;gap:40px}
-  .hp-hero-grid{grid-template-areas:"main" "talk" "calc";gap:0}
-  .hp-hero-grid > .hp-calc{margin-top:40px}
+  .hp-hero-grid,.hp-two,.hp-loc,.hp-audit,.hp-cmp,.hp-calcband-in{grid-template-columns:1fr;gap:40px}
+  .hp-hero-grid{grid-template-areas:"main" "side" "glance";grid-template-rows:none;gap:0}
+  .hp-hero-side{position:static;margin-top:40px}
   .hp-cmp{gap:16px}
   .hp-faq{grid-template-columns:1fr;gap:28px}
   .hp-faq-head{position:static}
-  .hp-glance dl > div:last-child:nth-child(odd){grid-column:1 / -1}
   .hp-g3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hp-glance dl,.hp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hp-aform-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
@@ -274,7 +277,7 @@ ${SAMPLE_CSS}
   .hp-track{animation-duration:45s}
   .hp-hform-grid,.hp-aform-grid,.hp-calc-out{grid-template-columns:1fr}
   .hp-glance{padding:22px 20px}
-  .hp-glance dl{grid-template-columns:1fr}
+  .hp-glance dl > div{grid-template-columns:1fr}
   .hp-stats{gap:28px 16px}
   .hp-calc{padding:24px 20px 20px}
   .hp-aform{padding:22px 18px}

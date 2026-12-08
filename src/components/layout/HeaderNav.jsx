@@ -32,8 +32,9 @@ const HN_CSS = `
 .hn-link svg{opacity:.6;transition:transform .18s}
 .hn-link.open svg{transform:rotate(180deg)}
 .hn-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:czpulse 2.5s ease infinite}
-.hn-cta{flex:none;padding:11px 18px;border:1px solid var(--orange);border-radius:var(--r-btn);background:transparent;color:var(--orange-ink);font-family:var(--font-body);font-size:var(--fs-card);font-weight:600;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
-.hn-cta:hover{background:var(--orange);color:var(--on-orange)}
+.hn-cta{flex:none;padding:11px 18px;border:1px solid var(--orange);border-radius:var(--r-btn);background:#fff;color:var(--orange-ink);font-family:var(--font-body);font-size:var(--fs-card);font-weight:600;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.hn-cta:hover{background:var(--orange);border-color:var(--orange);color:var(--on-audit-btn)}
+.hn-panel.k-resources{grid-template-columns:minmax(0,1fr)}
 .hn-overlay{position:fixed;inset:0;z-index:150;background:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hn-panel{position:absolute;left:0;right:0;top:100%;margin:6px auto 0;width:calc(100% - 40px);max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;padding:30px 40px 32px;background:#fff;border:1px solid var(--border);border-radius:var(--r-btn);box-shadow:0 22px 54px rgba(0,0,0,.16);transition:opacity .16s ease,transform .16s ease}
 .hn-eyebrow{margin:0 0 18px;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
@@ -49,7 +50,8 @@ const HN_CSS = `
 .hn-card .e{margin:0 0 12px;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text2)}
 .hn-card h3{margin:0 0 10px;font-family:var(--font-display);font-size:var(--fs-h3);font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--text)}
 .hn-card p{margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--text2)}
-.hn-card .btn{display:block;margin-top:auto;padding:12px 14px;border-radius:var(--r-btn);background:var(--orange);color:var(--on-orange);text-align:center;font-family:var(--font-body);font-size:var(--fs-card);font-weight:600;letter-spacing:0;text-transform:none;text-decoration:none}
+.hn-card .btn{display:block;margin-top:auto;padding:12px 14px;border-radius:var(--r-btn);border:1px solid var(--orange);background:#fff;color:var(--orange-ink);text-align:center;transition:background .15s,color .15s;font-family:var(--font-body);font-size:var(--fs-card);font-weight:600;letter-spacing:0;text-transform:none;text-decoration:none}
+.hn-card .btn:hover{background:var(--orange);color:var(--on-audit-btn)}
 .hn-card .ln{margin-top:auto;padding-top:14px;font-family:var(--font-body);font-size:var(--fs-small);font-weight:600;letter-spacing:0;text-transform:none;color:var(--orange-ink);text-decoration:none}
 .hn-card .ln:hover{text-decoration:underline}
 .hn-card .btn + .ln{margin-top:12px;padding-top:0;text-align:center}
@@ -67,7 +69,7 @@ const HN_CSS = `
 .hn-sub a i{min-width:30px;font-style:normal;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--orange-ink)}
 .hn-sub a.all{font-family:var(--font-body);font-size:var(--fs-small);font-weight:600;letter-spacing:0;text-transform:none;color:var(--orange-ink)}
 .hn-mob-bar{padding:14px 20px 18px;border-top:1px solid var(--border);background:#fff}
-.hn-mob-bar .cta{display:block;padding:14px;border-radius:var(--r-btn);background:var(--orange);color:var(--on-orange);text-align:center;font-family:var(--font-body);font-size:var(--fs-card);font-weight:600;letter-spacing:0;text-transform:none;text-decoration:none}
+.hn-mob-bar .cta{display:block;padding:14px;border-radius:var(--r-btn);border:1px solid var(--orange);background:#fff;color:var(--orange-ink);text-align:center;font-family:var(--font-body);font-size:var(--fs-card);font-weight:600;letter-spacing:0;text-transform:none;text-decoration:none}
 .hn-mob-bar .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .hn-mob-bar .two a{display:block;padding:12px;border:1px solid var(--border2);border-radius:var(--r-btn);background:#fff;color:var(--text);text-align:center;font-family:var(--font-body);font-size:var(--fs-small);font-weight:500;letter-spacing:0;text-transform:none;text-decoration:none}
 /* eight menu items plus the button need tighter spacing on narrower desktops */
@@ -102,7 +104,7 @@ function Item({ href, name, desc, lead, onNavigate }) {
   )
 }
 
-function Panel({ k, latestGuide, go }) {
+function Panel({ k, go }) {
   const abbr = a => <span className="hn-abbr">{a}</span>
   const num = n => <span className="hn-abbr">{n}</span>
   switch (k) {
@@ -200,17 +202,10 @@ function Panel({ k, latestGuide, go }) {
       )
     case 'resources':
       return (
-        <>
-          <div className="hn-cols">
-            <p className="hn-eyebrow" style={{ margin: 0, gridColumn: '1 / -1' }}>Learn</p>
-            {RESOURCES.learn.map(r => <Item key={r.href} href={r.href} name={r.name} desc={r.desc} onNavigate={go} />)}
-          </div>
-          <div className="hn-card plain">
-            <p className="e">{latestGuide ? 'Latest guide' : 'Knowledge Hub'}</p>
-            <h3>{latestGuide ? latestGuide.title : 'Guides and templates'}</h3>
-            <Link href={latestGuide ? latestGuide.href : '/knowledge-hub/'} className="ln" onClick={go}>{latestGuide ? 'Read the guide →' : 'Explore the Knowledge Hub →'}</Link>
-          </div>
-        </>
+        <div className="hn-cols">
+          <p className="hn-eyebrow" style={{ margin: 0, gridColumn: '1 / -1' }}>Learn</p>
+          {RESOURCES.learn.map(r => <Item key={r.href} href={r.href} name={r.name} desc={r.desc} onNavigate={go} />)}
+        </div>
       )
     default:
       return null
@@ -251,7 +246,7 @@ function MobileSub({ k, go }) {
   }
 }
 
-export default function HeaderNav({ latestGuide }) {
+export default function HeaderNav() {
   const pathname = usePathname()
   const [open, setOpen] = useState(null)       // desktop dropdown key
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -310,8 +305,8 @@ export default function HeaderNav({ latestGuide }) {
                     {item.label}<Chevron />
                   </Link>
                   {isOpen && (
-                    <div className="hn-panel" role="region" aria-label={`${item.label} menu`}>
-                      <Panel k={item.key} latestGuide={latestGuide} go={closeNow} />
+                    <div className={`hn-panel k-${item.key}`} role="region" aria-label={`${item.label} menu`}>
+                      <Panel k={item.key} go={closeNow} />
                     </div>
                   )}
                 </div>

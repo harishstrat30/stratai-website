@@ -1,3 +1,5 @@
+import { AUDIT_HREF } from '@/lib/nav'
+
 // Copy for /services/ai-strategy-consulting/, taken from "Service — stratai.io services ai-strategy-consulting.pdf" (1 Dec 2026).
 // The PDF's first page is an SEO spec (title, description, keyword map, URL decision, fixes, structured data), not page content:
 // see app/services/ai-strategy-consulting/page.js.
@@ -59,7 +61,7 @@ export const PROCESS = {
   h2: 'How does an AI strategy engagement work?',
   p: 'The first four of our five stages. You decide after each one whether to continue.',
   steps: [
-    { tag: 'Stage 1 · Half a day · Free', h: 'Free AI audit', p: 'We walk the plant, meet the team and score readiness.', link: 'What the audit covers →', href: '/free-ai-audit/' },
+    { tag: 'Stage 1 · Half a day · Free', h: 'Free AI audit', p: 'We walk the plant, meet the team and score readiness.', link: 'What the audit covers →', href: '/engagement-model/#free-audit' },
     { tag: 'Stage 2 · 1 month · Paid', h: 'Deep dive', p: 'Processes, data, systems and people studied in detail; baseline agreed.', link: 'Inside the AI Advantage diagnostic →', href: post('ai-advantage-diagnostic-manufacturing') },
     { tag: 'Stage 3 · End of month 1', h: 'Roadmap readout', p: 'Ranked use cases, data plan and 6-month roadmap presented to management.', link: 'How we measure AI success →', href: post('how-to-measure-ai-success-manufacturing') },
     { tag: 'Stage 4 · Retainer', h: 'Build the first system', p: 'We build the top use case and track it against the baseline.', link: 'Our engagement model →', href: '/engagement-model/' },
@@ -129,6 +131,8 @@ export const PROOF = {
 
 export const TEAM = {
   h: 'Who leads your AI strategy',
+  // fills the right side of the row: the two leads, then a prompt to meet them in the free audit
+  cta: { h: 'Meet them in a free half-day audit', p: 'They join the plant visit and present the ranked use cases. No fee, no commitment.', label: 'Book your free AI audit →', href: AUDIT_HREF },
   members: [
     { key: 'palani', name: 'Palani', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-avatar.webp' },
     { key: 'harish', name: 'Harish Kumaar Anandaraj', role: 'AI Tech Strategist · MS, University of South Wales', photo: '/team/harish-avatar.webp' },

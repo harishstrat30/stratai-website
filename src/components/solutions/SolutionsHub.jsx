@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AuditNext from '@/components/solutions/AuditNext'
 import { Sample } from '../homepage/Samples'
 import AuditForm from './AuditForm'
 import { SOLUTIONS_CSS } from './styles'
@@ -261,6 +262,7 @@ function Audit() {
             <a href={PHONE_TEL}>Call {PHONE_DISPLAY}</a>
             <a href={WHATSAPP} {...ext}>WhatsApp us</a>
           </div>
+          <AuditNext />
         </div>
         <AuditForm />
       </div>

@@ -50,7 +50,7 @@ function Hero() {
     { value: '0', label: 'Data leaves your browser' },
   ]
   return (
-    <section style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)', color: 'var(--text)', padding: '28px 0 var(--sec-y)' }}>
+    <section style={{ background: 'var(--bg-dark)', color: '#fff', '--text': '#fff', '--text2': 'rgba(255,255,255,.8)', '--text3': '#9A9B9D', '--orange-ink': 'var(--orange)', '--border': 'rgba(255,255,255,.2)', padding: '28px 0 var(--sec-y)' }}>
       <div className="vt-wrap">
         <nav aria-label="Breadcrumb" style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text2)', marginBottom: '52px' }}>
           <Link href="/" style={{ color: 'inherit', textDecoration: 'none' }}>Home</Link> › <span>5-Layer Domain Test</span>
@@ -66,7 +66,7 @@ function Hero() {
           </div>
           <div className="vt-stats">
             {stats.map(s => (
-              <div key={s.label} style={{ padding: '22px', borderRadius: 'var(--r-card)', border: '1px solid var(--border)', background: 'var(--bg)' }}>
+              <div key={s.label} style={{ padding: '22px', borderRadius: 'var(--r-card)', border: '1px solid var(--border)', background: 'rgba(255,255,255,.06)' }}>
                 <div style={{ ...display, fontSize: '32px', fontWeight: 600, lineHeight: 1.1, color: 'var(--orange-ink)' }}>{s.value}</div>
                 <div style={{ fontSize: '13px', color: 'var(--text2)', marginTop: '6px' }}>{s.label}</div>
               </div>

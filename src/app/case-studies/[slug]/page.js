@@ -165,7 +165,7 @@ export default async function CaseStudyPage({ params }) {
       <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
         {/* ── HERO ─────────────────────────────────────────────────── */}
-        <section style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)', color: 'var(--text)', padding: '28px 0 124px' }}>
+        <section style={{ background: 'var(--bg-dark)', color: '#fff', '--text': '#fff', '--text2': 'rgba(255,255,255,.8)', '--text3': '#9A9B9D', '--orange-ink': 'var(--orange)', '--border': 'rgba(255,255,255,.2)', '--border2': 'rgba(255,255,255,.28)', '--bg': 'rgba(255,255,255,.07)', padding: '28px 0 124px' }}>
           <div className="cs-wrap">
             <nav aria-label="Breadcrumb" style={{ ...crumb, display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '52px' }}>
               <Link href="/" style={crumb}>Home</Link> › <Link href="/case-studies/" style={crumb}>Case Studies</Link> › <span>{cs.client || cs.industry || 'Project'}</span>

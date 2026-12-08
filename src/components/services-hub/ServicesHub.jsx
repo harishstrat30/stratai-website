@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import AuditNext from '@/components/solutions/AuditNext'
+import { AUDIT_HREF } from '@/lib/nav'
 import { Sample } from '../homepage/Samples'
 import AuditForm from '../solutions/AuditForm'
 import HeroForm from './HeroForm'
@@ -40,7 +42,7 @@ function Hero() {
             <p className="sp-ask">{HERO.askH}</p>
             <div className="sp-chips">{HERO.chips.map(([t, h]) => <a key={t} href={h} className="sp-chip">{t}</a>)}</div>
             <div className="sp-btns">
-              <a href="#audit" className="sp-btn">Book your free AI audit</a>
+              <a href={AUDIT_HREF} className="sp-btn audit-btn">Book your free AI audit</a>
               <a href="#compare" className="sp-btn sp-btn-line">Compare services</a>
             </div>
             <p className="sp-reviewed">
@@ -242,6 +244,7 @@ function Audit() {
             <a href={PHONE_TEL}>Call {PHONE_DISPLAY}</a>
             <a href={WHATSAPP} {...ext}>WhatsApp us</a>
           </div>
+          <AuditNext />
         </div>
         <AuditForm source="services" subject="Services page" label={AUDIT.label} options={AUDIT.options} />
       </div>

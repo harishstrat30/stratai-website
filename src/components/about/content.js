@@ -1,3 +1,5 @@
+import { AUDIT_HREF } from '@/lib/nav'
+
 // Copy for /about-us/, taken from "About — stratai.io about-us.pdf" (1 Dec 2026).
 // The PDF's first page is an SEO spec (title, description, keyword map, fixes, structured data), not page content:
 // see app/about-us/page.js.
@@ -14,7 +16,7 @@
 export const PHONE_DISPLAY = '+91 96009 71045'
 export const PHONE_TEL = 'tel:+919600971045'
 export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
-export const EMAIL = 'harish@stratai.io'
+export const EMAIL = 'hello@stratai.io'
 export const MAP_SRC = 'https://www.google.com/maps?q=Viya+Workspace+Phase-3+Saravanampatti+Coimbatore&ll=11.0786422,76.9995455&z=17&output=embed'
 export const MAP_LINK = 'https://www.google.com/maps?cid=11204835657350253965'   // the office's Google listing (opens in Google Maps)
 
@@ -126,11 +128,10 @@ export const TEAM = {
       linkedin: 'https://www.linkedin.com/in/harish-kumaar-anandaraj-341b5721/',
     },
     {
-      key: 'arvin', name: 'Arvin', role: 'People & Culture · MBA, IIM Trichy', photo: '/team/arvin-stratai.webp', w: 355, h: 309, alt: 'Arvin, People & Culture, StratAI',
-      bio: 'Champions people and culture so the human side of AI transformation succeeds.',
-      tags: ['Change management', 'Adoption', 'Culture'],
+      key: 'arvin', name: 'Arvin', role: 'People & Operations · MBA, IIM Trichy', photo: '/team/arvin-stratai.webp', w: 355, h: 309, alt: 'Arvin, People & Operations, StratAI',
+      bio: 'Champions people and operations so the human side of AI transformation succeeds.',
+      tags: ['Change management', 'Adoption', 'Operations'],
       linkedin: 'https://www.linkedin.com/in/arvinm/',
-      more: ['Why culture decides AI success', post('ai-consulting-services-culture-manufacturing')],
     },
   ],
 }
@@ -191,7 +192,7 @@ export const FAQ = {
     { q: 'Is StratAI an Anthropic partner?', a: ['Yes. StratAI is an Anthropic Registered Partner. ', ['More about the partnership', '/claude-partner/'], '.'] },
     { q: 'Is StratAI related to Strats360, StratApps or Strategi?', a: ['No. StratAI (stratai.io) is run by Stratworks Consulting LLP, Coimbatore, and is not affiliated with Strats360 Technolabs, StratApps Solutions, Strategi Automation Solutions or other similarly named companies.'] },
     { q: 'Do you work outside manufacturing?', a: ['Our focus is mid-market manufacturing, plus D2C brands and distributors connected to it. We also work with services businesses on Zoho CRM.'] },
-    { q: 'How do I start working with StratAI?', a: ['Book the ', ['free half-day AI audit', '/free-ai-audit/'], '. No fee, no commitment.'] },
+    { q: 'How do I start working with StratAI?', a: ['Book the ', ['free half-day AI audit', AUDIT_HREF], '. No fee, no commitment.'] },
   ],
 }
 

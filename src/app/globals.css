@@ -27,6 +27,8 @@
   --orange-lg: #E85F00;       /* the orange for LARGE TEXT (24px and up) on light backgrounds: 3.5:1 on white, 3.2:1 on the light bands, where #FD6907 gives only 2.9:1 and 2.7:1. Dark sections use the full orange (re-set below). */
   --orange-ink: #B84400;      /* the orange for SMALL TEXT on light backgrounds (4.9:1 on white, 4.6:1+ on the light tints); use var(--orange) for big type, accents and buttons */
   --on-orange: #000000;       /* text colour on orange buttons and pills (black on #FD6907 is 7.2:1; white would be 2.9:1) */
+  --on-audit-btn: #FFFFFF;    /* text colour on the "Book your free AI audit" buttons while hovered (orange fill): white, the owner's choice 2026-12-08 */
+  --audit-ink: #B84400;       /* letters of the "Book your free AI audit" buttons at rest (white button, orange outline). A fixed token, because dark sections re-set --orange-ink to full orange, which is too light on white */
   --orange-light: #FFF0E6;      /* soft orange panel tint (orange at ~8% on white) */
   --pink-soft:    #FFE9DC;      /* soft orange for the menu option tiles */
   --pink-deep:    #FFD9C2;      /* hover shade of that tint */
@@ -232,6 +234,12 @@ main:focus { outline: none; }
 /* ── Skip link: the first thing a keyboard visitor tabs to; hidden until it has focus ── */
 .skip-link { position: absolute; left: 12px; top: -64px; z-index: 1000; padding: 12px 18px; border-radius: var(--r-btn); background: var(--orange); color: var(--on-orange); font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; text-decoration: none; transition: top .15s ease; }
 .skip-link:focus { top: 12px; }
+
+/* ── "Book your free AI audit" buttons (2026-12-08): the same look everywhere, on the pages and in the menu (.hn-cta in HeaderNav):
+   white background, orange outline, orange letters (--audit-ink, 4.9:1 on white); on hover they fill orange with white letters.
+   The owner's choice. !important because several button styles (inline ones, .hp-btn, .sp-btn) set their own colours. ── */
+.audit-btn { background: #fff !important; color: var(--audit-ink) !important; border: 1px solid var(--orange) !important; transition: background .15s, color .15s, border-color .15s; }
+.audit-btn:hover { background: var(--orange) !important; border-color: var(--orange) !important; color: var(--on-audit-btn) !important; }
 
 /* ── Footer links: at least 28px tall (WCAG asks for 24px) so they are easy to tap on a phone ── */
 .ft-link { display: inline-flex; align-items: center; min-height: 28px; }

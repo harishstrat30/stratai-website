@@ -1,10 +1,12 @@
+import { AUDIT_HREF } from '@/lib/nav'
+
 // Copy for the home page, taken from "Home page — stratai.io (1).pdf" (1 Dec 2026).
 // Anything the PDF left as a [placeholder] (founding year, opening hours, privacy policy / terms / LinkedIn links,
 // the key results of the case studies) is not invented here. See the notes next to each block.
 
 export const PHONE_DISPLAY = '+91 96009 71045'
 export const PHONE_TEL = 'tel:+919600971045'
-export const EMAIL = 'harish@stratai.io'
+export const EMAIL = 'hello@stratai.io'
 export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
 export const ADDRESS_LINES = ['Suite #P3A-025, Viya Workspace Phase 3,', 'No. 4-5/2, Shri Maharishi Tech Park,', 'Om Namasivaya Nagar, Thudiyalur Road,', 'Saravanampatti, Coimbatore 641035, Tamil Nadu, India']
 export const MAP_SRC = 'https://www.google.com/maps?q=Viya+Workspace+Phase-3+Saravanampatti+Coimbatore&ll=11.0786422,76.9995455&z=17&output=embed'
@@ -104,7 +106,7 @@ export const HOW = {
   eyebrow: 'How we work',
   h2: 'How does an AI engagement with StratAI work?',
   items: [
-    { step: 'Step 1 · Half a day · Free', name: 'Free AI audit', p: 'We map your operation and rank 3–5 AI use cases by P&L impact. No fee, no commitment.', link: 'What the free AI audit covers →', href: '/free-ai-audit/', sample: 'audit' },
+    { step: 'Step 1 · Half a day · Free', name: 'Free AI audit', p: 'We map your operation and rank 3–5 AI use cases by P&L impact. No fee, no commitment.', link: 'What the free AI audit covers →', href: '/engagement-model/#free-audit', sample: 'audit' },
     { step: 'Step 2 · 1 month · Paid', name: 'Deep dive', p: 'We study processes, data, systems and people, and present findings to management.', link: 'Inside the AI Advantage diagnostic →', href: '/blog/ai-advantage-diagnostic-manufacturing/', sample: 'gantt' },
     { step: 'Step 3 · Ongoing · Retainer', name: 'Build & retainer', p: 'We design, build, integrate and measure until the result shows in your P&L.', link: 'Our engagement model in detail →', href: '/engagement-model/', sample: 'tracker2' },
   ],
@@ -145,7 +147,7 @@ export const TEAM = {
   members: [
     { key: 'palani', name: 'Palani', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-avatar.webp' },
     { key: 'harish', name: 'Harish Kumaar Anandaraj', role: 'AI Tech Strategist · MS, University of South Wales', photo: '/team/harish-avatar.webp' },
-    { key: 'arvin', name: 'Arvin', role: 'People & Culture · MBA, IIM Trichy', photo: '/team/arvin-avatar.webp' },
+    { key: 'arvin', name: 'Arvin', role: 'People & Operations · MBA, IIM Trichy', photo: '/team/arvin-avatar.webp' },
   ],
 }
 
@@ -183,7 +185,7 @@ export const FAQ = {
     { q: 'Is StratAI an AI company based in Coimbatore?', a: 'Yes. StratAI is headquartered in Saravanampatti, Coimbatore, Tamil Nadu, and serves manufacturers across India.', more: ['Contact our Coimbatore office', '/contact/'] },
     { q: 'How much does AI consulting cost for a manufacturer in India?', a: 'It depends on scope. The first half-day audit is free; the 1-month deep dive and retainer are quoted after the audit. See our', more: ['guide to AI consulting costs in India', '/blog/ai-consulting-cost-for-manufacturing-india/'] },
     { q: 'How long before AI shows results in our P&L?', a: 'StratAI targets measurable P&L impact within 6 months of the build starting.', more: ['How we measure AI success', '/blog/how-to-measure-ai-success-manufacturing/'] },
-    { q: 'What happens in the free AI audit?', a: 'In half a day we review your operations and give you 3–5 AI use cases ranked by P&L impact, with no fee and no commitment.', more: ['Book your free AI audit', '/free-ai-audit/'] },
+    { q: 'What happens in the free AI audit?', a: 'In half a day we review your operations and give you 3–5 AI use cases ranked by P&L impact, with no fee and no commitment.', more: ['Book your free AI audit', AUDIT_HREF] },
     { q: 'Is StratAI an Anthropic Registered Partner?', a: 'StratAI is an Anthropic Registered Partner and builds Claude-based systems for manufacturers.', more: ['About our partnership', '/claude-partner/'] },
     { q: 'Which industries does StratAI work with?', a: 'Textile spinning, garment manufacturing, jewellery manufacturing, D2C and FMCG manufacturing, and medical devices.', more: ['See all industries', '/industries/'] },
     { q: 'Is StratAI the same as Strats360, StratApps or Strategi?', a: 'No. StratAI (stratai.io) is operated by Stratworks Consulting LLP, Coimbatore, and is not affiliated with Strats360 Technolabs, StratApps Solutions or Strategi Automation Solutions.' },
@@ -200,4 +202,19 @@ export const AUDIT = {
   industries: ['Textile spinning', 'Garment manufacturing', 'Jewellery manufacturing', 'D2C & FMCG manufacturing', 'Medical devices', 'Other manufacturing'],
   revenues: ['Under ₹50 Cr', '₹50–100 Cr', '₹100–250 Cr', '₹250–500 Cr', '₹500–1,000 Cr', 'Above ₹1,000 Cr'],
   hurts: ['Quality / rejections', 'Throughput / downtime', 'Delivery delays', 'Sales & revenue', 'Procurement cost'],
+}
+
+// The savings calculator sits in its own band between Industries and Services
+// Card under the "talk now" links in the hero: the example numbers are the calculator's own starting values (100 Cr, 4%, 25%).
+export const CALC_CTA = {
+  kicker: 'AI savings calculator',
+  h: 'What are rejections costing your plant?',
+  p: 'Example: a ₹100 Cr plant at 4% rejections loses ₹4 Cr a year. Cutting that by 25% saves ₹1 Cr.',
+  link: 'Try it with your numbers →',
+}
+
+export const CALC = {
+  eyebrow: 'AI savings calculator',
+  h2: 'What are rejections costing your plant?',
+  p: 'Set your annual revenue, your rejection rate and the cut you expect from AI. The result updates as you move the sliders. It is indicative only: the free audit replaces it with your plant’s data.',
 }

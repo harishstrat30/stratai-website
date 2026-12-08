@@ -33,7 +33,7 @@ export default function SolutionPage({ params }) {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <JsonLd data={pageServiceSchema({ name: `${s.name} (${s.abbr}): ${s.heading}`, description: s.seoDesc, serviceType: s.serviceType, path: `/solutions/${params.slug}/` })} />
 
-      <Hero
+      <Hero dark
         crumbs={[{ name: 'Solutions', url: '/solutions/' }, { name: s.name, url: `/solutions/${params.slug}/` }]}
         eyebrow={`${s.abbr} · ${s.system}`}
         title={s.heading}
@@ -41,7 +41,7 @@ export default function SolutionPage({ params }) {
       >
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <Btn href={AUDIT_HREF}>Book your free AI audit</Btn>
-          <Btn href="/engagement-model/" ghost>See how we work</Btn>
+          <Btn href="/engagement-model/" ghost dark>See how we work</Btn>
         </div>
       </Hero>
 

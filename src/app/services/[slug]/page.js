@@ -106,7 +106,7 @@ export default async function ServicePage({ params }) {
       ))}
     <div style={{background:'var(--bg)',minHeight:'100vh'}}>
       {/* Hero */}
-      <div style={{borderBottom:'1px solid var(--border)',padding:'var(--sec-y) 0 var(--sec-y-sm)',background:'var(--bg2)'}}>
+      <div style={{padding:'var(--sec-y) 0 var(--sec-y-sm)',background:'var(--bg-dark)','--text':'#fff','--text2':'rgba(255,255,255,.8)','--text3':'#9A9B9D','--orange-ink':'var(--orange)','--border':'rgba(255,255,255,.2)'}}>
         <div style={{maxWidth:'1280px',margin:'0 auto',padding:'0 24px'}}>
           <Link href="/services/" style={{fontFamily:'var(--font-mono)',fontSize:'12px',color:'var(--orange-ink)',textDecoration:'none',letterSpacing:'0.08em',display:'inline-flex',alignItems:'center',gap:'6px',marginBottom:'28px'}}>← ALL SERVICES</Link>
           <h1 style={{fontFamily:'var(--font-display)',fontSize:'var(--fs-h1)',fontWeight:600,letterSpacing:'-0.04em',lineHeight:1.1,color:'var(--text)',marginBottom:'18px'}}>{svc.title}</h1>

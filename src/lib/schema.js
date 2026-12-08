@@ -27,7 +27,7 @@ export function orgSchema() {
     description: 'Building AI Advantage Systems for mid-market manufacturing companies. Quality, Throughput, Delivery, Revenue, and Procurement Advantage — measurable in your P&L within 6 months.',
     // same phone, email and address as the footer and the local-business data below
     telephone: '+91 96009 71045',
-    email: 'harish@stratai.io',
+    email: 'hello@stratai.io',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Suite #P3A-025, Viya Workspace Phase 3, No. 4-5/2, Shri Maharishi Tech Park, Om Namasivaya Nagar, Thudiyalur Road, Saravanampatti',
@@ -40,7 +40,7 @@ export function orgSchema() {
       '@type': 'ContactPoint',
       contactType: 'sales',
       telephone: '+91 96009 71045',
-      email: 'harish@stratai.io',
+      email: 'hello@stratai.io',
     },
     sameAs: [
       'https://www.linkedin.com/company/stratai',
@@ -206,7 +206,7 @@ export function localBusinessSchema() {
     name: 'StratAI (Stratworks Consulting LLP)',
     url: BASE_URL,
     telephone: '+91 96009 71045',
-    email: 'harish@stratai.io',
+    email: 'hello@stratai.io',
     image: `${BASE_URL}/stratai-logo-full.png`,
     address: {
       '@type': 'PostalAddress',

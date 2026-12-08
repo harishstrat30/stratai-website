@@ -8,6 +8,8 @@
 // Only the rows that MOVE a page are listed here. The sheet's "slash added" rows need no entry: the closing-slash
 // rule in the middleware covers them. Keys are lowercase addresses without the closing slash; targets are final.
 
+import { AUDIT_HREF } from './nav'
+
 export const REDIRECTS = {
   '/about': '/about-us/',
   '/advantage-systems': '/solutions/',
@@ -88,7 +90,10 @@ export function finalInternalHref(href) {
 // Links in the CMS text that point at a page that has moved or gone, repaired where they are shown (the CMS text itself is not edited).
 //  - the old StratIntel form behind the "Run the 5-Layer Domain Test" buttons: the test now lives on this site
 //  - pages on other sites that answer 404 today: the link is dropped and the words stay, so a reader never lands on an error page
-const LINK_SWAPS = [[/^https?:\/\/stratintel\.vercel\.app\/f\/94vksi2uheea\/?$/i, '/vendor-domain-test/']]
+//  (links to /free-ai-audit/ itself are left alone: that page keeps its address and its visitors, 2026-12-08)
+const LINK_SWAPS = [
+  [/^https?:\/\/stratintel\.vercel\.app\/f\/94vksi2uheea\/?$/i, '/vendor-domain-test/'],
+]
 const DEAD_LINKS = [/^https?:\/\/(?:www\.)?energy\.gov\/node\/803376\/?$/i]
 
 // Every <a href> in a piece of HTML from the CMS goes through finalInternalHref. The CMS text itself is not edited.
@@ -99,6 +104,11 @@ export function rewriteInternalLinks(html) {
   let out = String(html)
   out = out.replace(/<a\b[^>]*?\shref\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi, (m, q, url, inner) =>
     DEAD_LINKS.some((re) => re.test(url.trim())) ? inner : m
+  )
+  // a link whose words are "Book your free AI audit" always goes to the booking form on the free audit page, wherever the article's author pointed it
+  // (also "Book your audit": the text repairs in textFixes.js turn that into "Book your free AI audit" after this runs)
+  out = out.replace(/(<a\b[^>]*?\shref\s*=\s*)(["'])(.*?)\2([^>]*>)([\s\S]*?)(<\/a>)/gi, (m, pre, q, url, post, inner, end) =>
+    /book (?:your|my) (?:free )?(?:ai )?audit/i.test(inner.replace(/<[^>]+>/g, '')) ? `${pre}${q}${AUDIT_HREF}${q}${post}${inner}${end}` : m
   )
   return out.replace(/<a\b[^>]*>/gi, (tag) => {
     const m = tag.match(/(\shref\s*=\s*)(["'])(.*?)\2/i)

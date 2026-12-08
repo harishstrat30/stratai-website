@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AuditNext from '@/components/solutions/AuditNext'
 import { Sample } from '../homepage/Samples'
 import AuditForm from '../solutions/AuditForm'
 import HeroForm from '../services-hub/HeroForm'
@@ -27,7 +28,7 @@ function Head({ eyebrow, h2, p, id }) {
 
 function Hero() {
   return (
-    <section className="sp-cream" aria-labelledby="sp-h1">
+    <section className="sv-herodark" aria-labelledby="sp-h1">
       <div className="sp-wrap sp-hero">
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/services/">Services</Link> › AI strategy consulting</nav>
         <div className="sv-hero-grid">
@@ -41,6 +42,7 @@ function Hero() {
               <a href="#deliverables" className="sp-btn sp-btn-line">See what you get</a>
               <a href="#process" className="sp-btn sp-btn-line">How it works</a>
             </div>
+            <p className="sp-reviewed">Reviewed by <Link href="/about-us/">{HERO.reviewer}</Link>, {HERO.reviewerRole}</p>
           </div>
           <HeroForm eyebrow={HERO.formEyebrow} heading={HERO.formH} source="services-ai-strategy" subject="AI strategy consulting page" />
         </div>
@@ -172,6 +174,7 @@ function Proof({ team }) {
         </div>
         <div className="st-lead">
           <h3>{TEAM.h}</h3>
+          <div className="st-lead-row">
           <div className="st-members">
             {TEAM.members.map(m => {
               const row = team.find(t => (t.name || '').split(' ')[0].toLowerCase() === m.key)
@@ -187,6 +190,12 @@ function Proof({ team }) {
                 </div>
               )
             })}
+          </div>
+          <div className="st-meet">
+            <b>{TEAM.cta.h}</b>
+            <p>{TEAM.cta.p}</p>
+            <a href={TEAM.cta.href} className={"sp-btn" + (/^Book your free AI audit/.test(TEAM.cta.label) ? " audit-btn" : "")}>{TEAM.cta.label}</a>
+          </div>
           </div>
         </div>
       </div>
@@ -226,6 +235,7 @@ function Audit() {
             <a href={PHONE_TEL}>Call {PHONE_DISPLAY}</a>
             <a href={WHATSAPP} {...ext}>WhatsApp us</a>
           </div>
+          <AuditNext />
         </div>
         <AuditForm source="services-ai-strategy" subject="AI strategy consulting page" label={AUDIT.label} options={AUDIT.options} notesLabel={AUDIT.notesLabel} />
       </div>

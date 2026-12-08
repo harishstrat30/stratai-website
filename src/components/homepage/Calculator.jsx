@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { AUDIT_HREF } from '@/lib/nav'
 
 // Rupees, in crore for 1 Cr and above and in lakh below that: 4 -> "₹4 Cr", 0.4 -> "₹40 L".
 function money(cr) {
@@ -29,12 +30,11 @@ export default function Calculator() {
   const saving = (cost * cut) / 100
 
   return (
-    <aside className="hp-calc" aria-labelledby="hp-calc-h">
+    // the eyebrow and the h2 "What are rejections costing your plant?" are the heading of the band around it (HomePage CalcBand)
+    <aside className="hp-calc" aria-labelledby="hp-calcband">
       <div className="hp-calc-top">
-        <span className="hp-eyebrow">AI savings calculator</span>
         <span className="hp-live">Live</span>
       </div>
-      <h2 id="hp-calc-h">What are rejections costing your plant?</h2>
       <Slider id="hp-rev" label="Annual revenue" value={revenue} min={10} max={1000} step={10} show={v => `₹${v.toLocaleString('en-IN')} Cr`} onChange={setRevenue} />
       <Slider id="hp-rate" label="Rejection / rework rate" value={rate} min={0.5} max={15} step={0.5} show={v => `${v}%`} onChange={setRate} />
       <Slider id="hp-cut" label="Reduction you expect from AI" value={cut} min={5} max={60} step={5} show={v => `${v}%`} onChange={setCut} />
@@ -42,7 +42,7 @@ export default function Calculator() {
         <div><small>Cost of rejections / year</small><strong>{money(cost)}</strong></div>
         <div className="win"><small>Potential saving / year</small><strong>{money(saving)}</strong></div>
       </div>
-      <a href="#audit" className="hp-btn hp-btn-block">Validate this with my real data →</a>
+      <a href={AUDIT_HREF} className="hp-btn hp-btn-block">Validate this with my real data →</a>
       <p className="hp-calc-note">Indicative only: values rejected output at sales value and uses the reduction you set. The free audit replaces these with your plant’s data.</p>
     </aside>
   )

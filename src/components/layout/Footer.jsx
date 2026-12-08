@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getSettings } from '@/lib/supabase'
 import StratAILogo from '@/components/ui/StratAILogo'
-import { SOLUTIONS, INDUSTRIES, SERVICES } from '@/lib/nav'
+import { SOLUTIONS, INDUSTRIES, SERVICES, AUDIT_HREF } from '@/lib/nav'
 
 export default async function Footer() {
   const s = await getSettings().catch(() => ({}))
@@ -25,7 +25,7 @@ export default async function Footer() {
             Start your free half-day audit. We identify 3–5 high-value AI use cases specific to your business. There is no fee and no commitment.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/free-ai-audit/" style={{ padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', background: 'var(--orange)', border: '1px solid var(--orange)', fontSize: 'var(--fs-card)', fontWeight: 600, color: 'var(--on-orange)', textDecoration: 'none' }}>
+            <Link href={AUDIT_HREF} className="audit-btn" style={{ padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', background: 'var(--orange)', border: '1px solid var(--orange)', fontSize: 'var(--fs-card)', fontWeight: 600, color: 'var(--on-orange)', textDecoration: 'none' }}>
               Book your free AI audit
             </Link>
             <Link href="/engagement-model/" style={{ padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', background: 'transparent', border: '1px solid rgba(255,255,255,0.3)', fontSize: 'var(--fs-card)', fontWeight: 600, color: 'rgba(255,255,255,0.95)', textDecoration: 'none' }}>
@@ -46,8 +46,8 @@ export default async function Footer() {
             <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: 'var(--fs-small)', lineHeight: '1.65', maxWidth: '280px', marginBottom: '18px' }}>
               Building AI Advantage Systems for mid-market manufacturing companies. Measurable in your P&L within 6 months.
             </p>
-            <a href="mailto:harish@stratai.io" className="ft-contact" style={{ color: 'var(--orange-ink)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
-              harish@stratai.io
+            <a href="mailto:hello@stratai.io" className="ft-contact" style={{ color: 'var(--orange-ink)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
+              hello@stratai.io
             </a>
             <a href="tel:+919600971045" className="ft-contact" style={{ color: 'rgba(255,255,255,0.92)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
               +91 96009 71045

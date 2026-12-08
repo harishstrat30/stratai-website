@@ -4,8 +4,10 @@ export const TEMPLATE_CSS = `
 .bt{--bt-answer:var(--orange-light);color:var(--text)}
 .bt-wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 
-/* hero: light, like the rest of the site (white page, charcoal text, orange accent) */
-.bt-hero{background:var(--bg2);border-bottom:1px solid var(--border2);padding-top:36px;padding-bottom:44px}
+/* hero: near-black like the home page and every other page; the colour tokens are swapped inside it so the text, links and badge turn light */
+.bt-hero{background:var(--bg-dark);--text:#fff;--text2:rgba(255,255,255,.8);--text3:#9A9B9D;--orange-ink:var(--orange);--border:rgba(255,255,255,.2);--border2:rgba(255,255,255,.28);padding-top:36px;padding-bottom:44px}
+.bt-hero .bt-badge{background:rgba(253,105,7,.14);border-color:rgba(253,105,7,.55)}
+.bt-hero .bt-by a{color:var(--peach,#FF8A3D)}
 .bt-crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--text2);margin:0 0 20px}
 .bt-crumbs{align-items:center}
 .bt-crumbs a,.bt-more-head a{display:inline-flex;align-items:center;min-height:24px}
@@ -14,7 +16,7 @@ export const TEMPLATE_CSS = `
 .bt-badge{display:inline-block;background:var(--orange-light);border:1px solid var(--orange-border);color:var(--orange-ink);font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:var(--r-pill);text-decoration:none;margin-bottom:20px}
 .bt-h1{font-family:var(--font-display);font-size:var(--fs-h1-article);line-height:1.15;letter-spacing:var(--h-track);font-weight:var(--h-weight);margin:0 0 20px;max-width:960px;color:var(--text);text-wrap:balance}
 .bt-intro{font-size:var(--fs-lead);line-height:1.65;color:var(--text2);max-width:860px;margin:0 0 26px;border-left:3px solid var(--orange-ink);padding-left:18px}
-.bt-by{display:flex;gap:14px;align-items:center;margin-bottom:32px}
+.bt-by{display:flex;gap:14px;align-items:center;margin-bottom:32px;color:var(--text2)}
 .bt-by img,.bt-by .bt-ph{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 15%;flex:0 0 46px;background:var(--bg4);border:2px solid #fff;box-shadow:0 0 0 1px var(--border)}
 .bt-by b{color:var(--text);font-size:15px}
 .bt-by span{display:block;font-size:13px;color:var(--text2);line-height:1.5}

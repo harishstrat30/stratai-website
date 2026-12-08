@@ -1,14 +1,18 @@
 import Link from 'next/link'
+import { AUDIT_HREF } from '@/lib/nav'
 import { HOME_CSS } from './styles'
 import { Sample } from './Samples'
 import MapPin from '../ui/MapPin'
 import Calculator from './Calculator'
 import HeroBackdrop from './HeroBackdrop'
-import { HeroForm, AuditForm } from './AuditForms'
+import { AuditForm } from './AuditForms'
+import BookAuditForm from '../ui/BookAuditForm'
+import { BOOK_AUDIT_CSS } from '../ui/bookAuditStyles'
 import {
+  CALC_CTA,
   PHONE_DISPLAY, PHONE_TEL, EMAIL, WHATSAPP, ADDRESS_LINES, MAP_SRC, MAP_LINK,
   HERO, GLANCE, STATS, CLIENTS, DIFFERENT, SOLUTIONS, INDUSTRIES, SERVICES, HOW, CASES, REVIEWS, TEAM,
-  LOCATION, HUB, FAQ, AUDIT,
+  LOCATION, HUB, FAQ, AUDIT, CALC,
 } from './content'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
@@ -42,24 +46,34 @@ function Hero() {
             <h1 className="hp-h1" id="hp-h1">AI that shows up in your <em>P&amp;L.</em></h1>
             <p className="hp-tag">{HERO.tagline}</p>
             <p className="hp-lead"><b>StratAI</b> {HERO.body}</p>
-            <HeroForm />
           </div>
-          <p className="hp-talk">
-            <span>Prefer to talk now?</span>
-            <a href={PHONE_TEL} className="hp-a">Call {PHONE_DISPLAY}</a>
-            <a href={WHATSAPP} className="hp-a" {...ext}>Chat on WhatsApp</a>
-            <Link href="/case-studies/" className="hp-a">See case studies</Link>
-          </p>
-          <Calculator />
+          {/* the audit form and the "talk now" links stay together in the right column and follow the page while the calculator is read */}
+          <div className="hp-hero-side">
+            <BookAuditForm source="homepage" subject="Homepage" />
+            <p className="hp-talk">
+              <span>Prefer to talk now?</span>
+              <a href={PHONE_TEL} className="hp-a">Call {PHONE_DISPLAY}</a>
+              <a href={WHATSAPP} className="hp-a" {...ext}>Chat on WhatsApp</a>
+              <Link href="/case-studies/" className="hp-a">See case studies</Link>
+            </p>
+            {/* fills the space under the form and leads to the calculator band further down the page */}
+            <a href="#savings-calculator" className="hp-ccta">
+              <span className="hp-ccta-k">{CALC_CTA.kicker}</span>
+              <b>{CALC_CTA.h}</b>
+              <span className="hp-ccta-p">{CALC_CTA.p}</span>
+              <span className="hp-ccta-go">{CALC_CTA.link}</span>
+            </a>
+          </div>
+          {/* the facts box reads top to bottom, one fact per row, under the headline */}
+          <section className="hp-glance" aria-labelledby="hp-glance-h">
+            <h2 id="hp-glance-h">StratAI at a glance</h2>
+            <dl>
+              {GLANCE.map(([k, v, href]) => (
+                <div key={k}><dt>{k}</dt><dd>{href ? <Link href={href}>{v}</Link> : v}</dd></div>
+              ))}
+            </dl>
+          </section>
         </div>
-        <section className="hp-glance" aria-labelledby="hp-glance-h">
-          <h2 id="hp-glance-h">StratAI at a glance</h2>
-          <dl>
-            {GLANCE.map(([k, v, href]) => (
-              <div key={k}><dt>{k}</dt><dd>{href ? <Link href={href}>{v}</Link> : v}</dd></div>
-            ))}
-          </dl>
-        </section>
       </div>
     </section>
   )
@@ -150,7 +164,7 @@ function Solutions() {
           <p><b>{B.b}</b> {B.t}</p>
           <div>
             <Link href="/solutions/" className="hp-a">{B.compare}</Link>
-            <a href="#audit" className="hp-btn">{B.cta}</a>
+            <a href={AUDIT_HREF} className="hp-btn">{B.cta}</a>
           </div>
         </div>
       </div>
@@ -172,6 +186,20 @@ function Industries() {
           ))}
         </div>
         <div className="hp-more"><Link href="/industries/" className="hp-a">{INDUSTRIES.all}</Link></div>
+      </div>
+    </section>
+  )
+}
+
+// The savings calculator, moved out of the hero: its own dark band between Industries and Services
+function CalcBand() {
+  return (
+    <section className="hp-dark hp-sec" id="savings-calculator" aria-labelledby="hp-calcband">
+      <div className="hp-wrap hp-calcband-in">
+        <div>
+          <Head eyebrow={CALC.eyebrow} h2={CALC.h2} p={CALC.p} id="hp-calcband" />
+        </div>
+        <Calculator />
       </div>
     </section>
   )
@@ -249,7 +277,7 @@ function Band() {
       <div className="hp-wrap">
         <div><h2>{B.h}</h2><p>{B.p}</p></div>
         <div className="hp-btns">
-          <a href="#audit" className="hp-btn">{B.primary}</a>
+          <a href={AUDIT_HREF} className="hp-btn audit-btn">{B.primary}</a>
           <Link href="/case-studies/" className="hp-btn hp-btn-line">{B.secondary}</Link>
         </div>
       </div>
@@ -399,13 +427,14 @@ function Audit() {
 export default function HomePage({ team = [], covers = {} }) {
   return (
     <div className="hp">
-      <style dangerouslySetInnerHTML={{ __html: HOME_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: HOME_CSS + BOOK_AUDIT_CSS }} />
       <Hero />
       <Stats />
       <Clients />
       <Different />
       <Solutions />
       <Industries />
+      <CalcBand />
       <Services />
       <How />
       <Cases />

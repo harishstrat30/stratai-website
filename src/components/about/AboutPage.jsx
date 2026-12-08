@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AuditNext from '@/components/solutions/AuditNext'
 import AuditForm from '../solutions/AuditForm'
 import { ABOUT_CSS } from './styles'
 import {
@@ -24,7 +25,7 @@ function Head({ eyebrow, h2, p, id }) {
 
 function Hero() {
   return (
-    <section className="sp-cream" aria-labelledby="sp-h1">
+    <section className="sv-herodark" aria-labelledby="sp-h1">
       <div className="sp-wrap sp-hero">
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › About us</nav>
         <div className="sv-hero-grid">
@@ -251,6 +252,7 @@ function Audit() {
             <a href={PHONE_TEL}>Call {PHONE_DISPLAY}</a>
             <a href={WHATSAPP} {...ext}>WhatsApp us</a>
           </div>
+          <AuditNext />
         </div>
         <AuditForm source="about-us" subject="About page" options={[]} notesLabel={AUDIT.notesLabel} button="Book your free AI audit" />
       </div>

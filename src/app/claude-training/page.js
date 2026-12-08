@@ -194,17 +194,17 @@ export default function ClaudeTrainingPage() {
     <div className="sp" style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <style dangerouslySetInnerHTML={{ __html: SOLUTIONS_CSS }} />
 
-      <Hero
+      <Hero dark
         eyebrow="Claude AI training for corporate teams in India"
         title={<>The highest-ROI learning initiative your organisation can run <span style={{ color: 'var(--orange-lg)' }}>right now.</span></>}
         intro="Instructor-led Claude AI training for teams in any industry in India. The content comes from what we implement for 12+ organisations, so your team learns workflows it can use from the first day."
       >
-        <p style={{ fontSize: 'var(--fs-card)', color: 'var(--text)', fontWeight: 600, margin: '0 0 28px' }}>
+        <p style={{ fontSize: 'var(--fs-card)', color: '#fff', fontWeight: 600, margin: '0 0 28px' }}>
           Minimum guaranteed productivity improvement: 20%.
         </p>
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <Btn href="/contact/">Get training for your team</Btn>
-          <Btn href="#syllabus" ghost>View the syllabus →</Btn>
+          <Btn href="#syllabus" ghost dark>View the syllabus →</Btn>
         </div>
       </Hero>
 

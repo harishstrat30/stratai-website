@@ -52,13 +52,13 @@ export default async function TestimonialsPage({ searchParams }) {
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
-      <div style={{ borderBottom: '1px solid var(--border)', padding: 'var(--sec-y) 0 var(--sec-y-sm)', background: 'var(--bg2)' }}>
+      <div style={{ padding: 'var(--sec-y) 0 var(--sec-y-sm)', background: 'var(--bg-dark)' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '12px' }}>CLIENT VOICES</div>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h1)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.1, color: 'var(--text)', marginBottom: '18px' }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '12px' }}>CLIENT VOICES</div>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h1)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.1, color: '#fff', marginBottom: '18px' }}>
             What our clients<br />say.
           </h1>
-          <p style={{ color: 'var(--text2)', fontSize: '17px', maxWidth: '520px', lineHeight: '1.65' }}>
+          <p style={{ color: 'rgba(255,255,255,.82)', fontSize: '17px', maxWidth: '520px', lineHeight: '1.65' }}>
             Video, audio, and written testimonials from manufacturing leaders who put StratAI's AI Advantage Systems to work.
           </p>
         </div>

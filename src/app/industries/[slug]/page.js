@@ -39,7 +39,7 @@ export default function IndustryPage({ params }) {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <JsonLd data={pageServiceSchema({ name: p.heading, description: p.seoDesc, serviceType: 'Industry AI Consulting', path: `/industries/${params.slug}/` })} />
 
-      <Hero
+      <Hero dark
         crumbs={[{ name: 'Industries', url: '/industries/' }, { name: nav.name, url: `/industries/${params.slug}/` }]}
         eyebrow={`Industries · ${nav.name}`}
         title={p.heading}
@@ -47,7 +47,7 @@ export default function IndustryPage({ params }) {
       >
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <Btn href={AUDIT_HREF}>Book your free AI audit</Btn>
-          <Btn href="/case-studies/" ghost>See case studies</Btn>
+          <Btn href="/case-studies/" ghost dark>See case studies</Btn>
         </div>
       </Hero>
 

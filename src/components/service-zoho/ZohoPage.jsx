@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AuditNext from '@/components/solutions/AuditNext'
 import { Sample } from '../homepage/Samples'
 import AuditForm from '../solutions/AuditForm'
 import HeroForm from '../services-hub/HeroForm'
@@ -27,7 +28,7 @@ function Head({ eyebrow, h2, p, id }) {
 function Hero() {
   return (
     <>
-      <section className="sp-cream" aria-labelledby="sp-h1">
+      <section className="sv-herodark" aria-labelledby="sp-h1">
         <div className="sp-wrap sp-hero">
           <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/services/">Services</Link> › Zoho CRM AI</nav>
           <div className="sv-hero-grid">
@@ -41,6 +42,7 @@ function Hero() {
                 <a href="#services" className="sp-btn sp-btn-line">What we do in Zoho</a>
                 <a href="#timeline" className="sp-btn sp-btn-line">Timeline &amp; cost</a>
               </div>
+              <p className="sp-reviewed">Reviewed by <Link href="/about-us/">{HERO.reviewer}</Link>, {HERO.reviewerRole}</p>
             </div>
             <HeroForm eyebrow={HERO.formEyebrow} heading={HERO.formH} source="services-zoho-crm-ai" subject="Zoho CRM AI page" button="Book my free AI audit" />
           </div>
@@ -244,6 +246,7 @@ function Audit() {
             <a href={PHONE_TEL}>Call {PHONE_DISPLAY}</a>
             <a href={WHATSAPP} {...ext}>WhatsApp us</a>
           </div>
+          <AuditNext />
         </div>
         <AuditForm source="services-zoho-crm-ai" subject="Zoho CRM AI page" label={AUDIT.label} options={AUDIT.options} select2Label={AUDIT.select2Label} select2Options={AUDIT.select2Options} button="Book my free AI audit" />
       </div>

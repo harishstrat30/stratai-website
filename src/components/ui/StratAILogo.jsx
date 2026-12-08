@@ -1,6 +1,7 @@
 /**
- * StratAI logo: the orange three-bar mark with the black "stratai" wordmark (brand file stratai-logo-bars-orange-wordmark-black.pdf, 4 Dec 2026).
- * Source artwork is vector: /public/brand/stratai-logo.svg (black wordmark), stratai-logo-white.svg (white wordmark), stratai-mark.svg (bars only).
+ * StratAI logo: the orange three-bar mark with the "stratai" wordmark, "strat" in black and "ai" in orange (two-tone version supplied 8 Dec 2026;
+ * the 4 Dec 2026 version had an all-black wordmark).
+ * Source artwork is vector: /public/brand/stratai-logo.svg (black "strat"), stratai-logo-white.svg (white "strat", for dark backgrounds), stratai-mark.svg (bars only).
  * PNG copies of each sit beside them for places that need a raster (emails, social cards).
  * size: height of the logo is about size * 0.95, so the old size={34} gives a ~32 px tall logo
  * dark: use the white-wordmark version for dark backgrounds

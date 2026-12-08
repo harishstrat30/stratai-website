@@ -36,43 +36,6 @@ function useSubmit(build) {
   return { ref, state, err, onSubmit }
 }
 
-// Short form in the hero: name, company, mobile (+ work email).
-export function HeroForm() {
-  const { ref, state, err, onSubmit } = useSubmit(fd => {
-    const name = get(fd, 'name'), phone = get(fd, 'phone'), email = (get(fd, 'email') || '').toLowerCase()
-    if (!name || !phone || !email) return { error: 'Name, mobile number and work email are required.' }
-    if (!EMAIL_OK.test(email)) return { error: 'Please enter a valid email address.' }
-    return { row: { name, email, phone, company: get(fd, 'company'), message: 'Homepage free audit request (short form in the hero).' } }
-  })
-
-  if (state === 'success') {
-    return (
-      <div className="hp-hform hp-done" role="status">
-        <b>Request received.</b> A co-founder will contact you within one working day to plan your free half-day audit.
-      </div>
-    )
-  }
-  return (
-    <form ref={ref} onSubmit={onSubmit} noValidate className="hp-hform">
-      <div className="hp-hform-top">
-        <h2>Book your free AI audit</h2>
-        <span>Free · no commitment · reply in 1 working day</span>
-      </div>
-      <div className="hp-hform-grid">
-        <div className="hp-f"><label htmlFor="hp-h-name">Name</label><input id="hp-h-name" name="name" type="text" autoComplete="name" placeholder="Your name" required /></div>
-        <div className="hp-f"><label htmlFor="hp-h-company">Company</label><input id="hp-h-company" name="company" type="text" autoComplete="organization" placeholder="Company name" /></div>
-        <div className="hp-f"><label htmlFor="hp-h-phone">Mobile / WhatsApp</label><input id="hp-h-phone" name="phone" type="tel" autoComplete="tel" placeholder="+91" required /></div>
-        <div className="hp-f"><label htmlFor="hp-h-email">Work email</label><input id="hp-h-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></div>
-      </div>
-      {state === 'error' && <div role="alert" className="hp-err">{err}</div>}
-      <div className="hp-hform-foot">
-        <p>By submitting you agree to be contacted about this request.</p>
-        <button type="submit" className="hp-btn" disabled={state === 'loading'}>{state === 'loading' ? 'Sending…' : 'Book my free AI audit'}</button>
-      </div>
-    </form>
-  )
-}
-
 // The full form in the dark section at the bottom of the page.
 export function AuditForm() {
   const { ref, state, err, onSubmit } = useSubmit(fd => {

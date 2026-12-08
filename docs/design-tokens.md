@@ -4,12 +4,13 @@ Everything lives in `src/app/globals.css` (`:root`). Checked by `node scripts/ch
 
 ## Hero rule
 
-| Page type | Hero | Pages |
-|---|---|---|
-| **Hub** (a page that leads to other pages) | near-black `--bg-dark` | Home, Services, Solutions, Industries, Case studies, Knowledge hub, Blog, Claude Zone (Claude solutions) |
-| **Detail, article, form or tool** | cream `--bg2` | every solution, industry and service page, case studies, blog articles, About, How we work, Free AI audit, Testimonials, Contact, Claude partner, Claude implementation, Claude training, Vendor domain test |
+**Every page opens on the near-black `--bg-dark`, like the home page** (changed 2026-12-08; before that, hub pages were black and detail pages cream). That covers hubs and detail pages alike: Home, Services and its four service pages, Solutions and every solution page, Industries and every industry page, Case studies and every case study, Knowledge hub, Blog and every article, Claude Zone, About, How we work, Free AI audit, Testimonials, Contact, Claude partner, Claude implementation, Claude training, Vendor domain test, the 404 page.
 
-Text on a near-black hero is white, the eyebrow is orange, the ghost button has a white outline. On cream the heading is black, the intro is `--text2`, the eyebrow uses `--orange-ink`. The shared `Hero` in `components/pages/blocks.jsx` does both (`dark` prop).
+Text on the hero is white, the eyebrow is orange, the ghost button has a white outline, cards inside the hero (forms, glance box, horizon card) stay white with dark text. Three ways to build it, all the same look:
+- the shared `Hero` in `components/pages/blocks.jsx` with the `dark` prop (pages built from the shared blocks);
+- the `sv-herodark` class (services-hub/styles.js) on the hero `<section>` of the `sp-` pages (About, How we work, the four service pages, the two hubs);
+- a hero wrapper with `background: var(--bg-dark)` that swaps the text tokens (`--text:#fff`, `--text2`, `--text3`, `--orange-ink:var(--orange)`, `--border`) so the existing inline styles turn light (Contact, Testimonials, Knowledge hub item, Vendor test, case study, `.bt-hero` on articles).
+The sections below the hero stay white and cream, so the page still alternates.
 
 ## Colours
 
@@ -47,7 +48,7 @@ Circles use `50%`. Hairline details (bars, bullets, code) may use 2 to 4px. Noth
 
 ## Buttons
 
-One button: Inter 15px / 600, padding 13px 24px, line height 1.2 (46px high), radius `--r-btn`. Primary = orange with black text. Ghost = transparent with a black outline (white on a dark section). Filter chips and tags are a different component and use `--r-pill`.
+One button: Inter 15px / 600, padding 13px 24px, line height 1.2 (46px high), radius `--r-btn`. Primary = orange with black text. Exception (2026-12-08): every "Book your free AI audit" button wears the class `.audit-btn` (globals.css) and looks the same as the button in the menu: white background, 1px orange outline, orange letters (`--audit-ink` #B84400, 4.9:1 on white; a fixed token because dark sections re-set `--orange-ink` to full orange), and on hover it fills orange with white letters (`--on-audit-btn`). The menu versions (header `.hn-cta`, the cards in the menu panels, the phone menu) use the same look. Ghost = transparent with a black outline (white on a dark section). Filter chips and tags are a different component and use `--r-pill`.
 
 ## Fonts and reading comfort (final audit, 7 Dec 2026)
 

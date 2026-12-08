@@ -44,6 +44,13 @@ export const ENGAGE_CSS = ECOMMERCE_CSS + `
 
 /* stages */
 .hw-jhead{padding-bottom:40px}
+.hw-steps{margin-top:32px}
+.hw-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.hw-steps a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;background:var(--cream);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:var(--r-card);color:var(--text);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.hw-steps a:hover{border-color:var(--orange);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.hw-st-n{font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--orange-ink)}
+.hw-steps b{font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.hw-steps small{font-size:13px;line-height:1.4;color:var(--text2)}
 .hw-stage .sp-btns{margin:0;align-items:center;gap:14px 18px}
 .hw-out{margin:0 0 24px;padding:14px 18px;border-left:3px solid var(--orange);font-size:16px;line-height:1.55;max-width:640px}
 .sp-paper .hw-out{background:var(--cream)}

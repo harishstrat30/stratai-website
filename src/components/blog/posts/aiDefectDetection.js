@@ -4,6 +4,8 @@
 //
 // Inline markup inside strings: **bold** and [link text](href). Everything else is plain text.
 
+import { AUDIT_HREF } from '@/lib/nav'
+
 export const SLUG = 'ai-defect-detection-quality-control-manufacturing-india'
 
 const HERO_IMG = 'https://cinlfqmiiabwmeunowol.supabase.co/storage/v1/object/public/media/images/2026/10/1793078674736-ai-defect-detection-india-hero.jpg'
@@ -33,7 +35,7 @@ export const POST = {
     'AI inspection suits visible defects where rework is expensive: castings, machined parts, incoming fabric. It is weak for final garment inspection.',
     'Measure in rupees: rejection rate, first-pass yield and the time from defect to corrective action.',
   ],
-  sidebarCta: { h: 'Where do defects cost your plant most?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book your free AI audit', href: '/free-ai-audit/' },
+  sidebarCta: { h: 'Where do defects cost your plant most?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book your free AI audit', href: AUDIT_HREF },
   related: [
     { slug: 'ai-aluminium-die-casting-india', tag: 'Shop Floor & Operations', title: 'Why Your Die Casting Plant Is Losing Money Every Month, and Your ERP Won’t Tell You' },
     { slug: 'manufacturing-data-strategy-capture-convert-compound', tag: 'Data & ERP', title: 'AI Transformation for Manufacturing: All You Need to Understand About Data' },
@@ -156,7 +158,7 @@ export const BLOCKS = [
     { tag: 'Step 3', h: 'Pilot the closed loop on one line', p: 'Capture on mobile, diagnose, question the root cause, document and send the action plan to the worker in their language.' },
     { tag: 'Step 4', h: 'Scale on a scoped retainer', p: 'Extend to more lines and defect types. Add fixed cameras where the loop has earned them.', wide: true },
   ] },
-  { t: 'cta', h: 'See where defects cost your plant the most', p: 'In a free half-day audit, we show you your top quality loss areas and which data you already have to fix them. No fee, no commitment.', primary: { label: 'Book your free AI audit', href: '/free-ai-audit/' }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true } },
+  { t: 'cta', h: 'See where defects cost your plant the most', p: 'In a free half-day audit, we show you your top quality loss areas and which data you already have to fix them. No fee, no commitment.', primary: { label: 'Book your free AI audit', href: AUDIT_HREF }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true } },
 
   { t: 'h2', id: 'measure', toc: 'How to measure results', text: 'How do you measure the results of AI defect detection?' },
   { t: 'answer', text: 'Measure results in rupees against a baseline set before the pilot starts, not in model accuracy.' },

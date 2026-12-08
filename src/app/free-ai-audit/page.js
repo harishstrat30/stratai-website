@@ -1,6 +1,9 @@
 import { withSocial } from '@/lib/seo'
 import { DEFAULT_OG_IMAGE } from '@/lib/og'
-import ContactForm from '@/components/ui/ContactForm'
+import BookAuditForm from '@/components/ui/BookAuditForm'
+import { BOOK_AUDIT_CSS } from '@/components/ui/bookAuditStyles'
+import AuditNext from '@/components/solutions/AuditNext'
+import { AUDIT_NEXT_CSS } from '@/components/solutions/styles'
 import { Hero, Section, Btn, JsonLd, wrap } from '@/components/pages/blocks'
 import { pageServiceSchema, faqSchema } from '@/lib/schema'
 import { WHATSAPP_HREF } from '@/lib/nav'
@@ -38,15 +41,15 @@ export default function FreeAuditPage() {
         faqSchema(FAQS),
       ]} />
 
-      <Hero
+      <Hero dark
         crumbs={[{ name: 'How We Work', url: '/engagement-model/' }, { name: 'Free AI Audit', url: '/free-ai-audit/' }]}
         eyebrow="Step 1 · How we work"
         title="Free half-day AI audit for your plant."
         intro="We spend half a day with your leadership and operations teams. No fee. No commitment. You leave with 3–5 AI use cases ranked by P&L impact."
       >
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-          <Btn href="#book-audit">Book your free AI audit</Btn>
-          <Btn href="/engagement-model/" ghost>See the full process</Btn>
+          <Btn href="#audit" audit>Book your free AI audit</Btn>
+          <Btn href="/engagement-model/" ghost dark>See the full process</Btn>
         </div>
       </Hero>
 
@@ -86,9 +89,13 @@ export default function FreeAuditPage() {
             <h2 style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.03em', fontSize: 'var(--fs-h2)', fontWeight: 600, lineHeight: 1.15, margin: '0 0 18px' }}>Book your free AI audit.</h2>
             <p style={{ fontSize: '17px', lineHeight: 1.7, color: 'rgba(255,255,255,0.8)', margin: '0 0 26px', maxWidth: '460px' }}>Tell us about your plant and we will set up the half day. Prefer to talk first? Message us on WhatsApp.</p>
             <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', padding: '13px 24px', lineHeight: 1.2, borderRadius: 'var(--r-btn)', border: '1px solid rgba(255,255,255,0.3)', color: '#fff', fontWeight: 600, fontSize: '14px', textDecoration: 'none' }}>Chat on WhatsApp</a>
+            <style dangerouslySetInnerHTML={{ __html: AUDIT_NEXT_CSS }} />
+            <AuditNext />
           </div>
-          <div style={{ background: '#fff', color: 'var(--text)', borderRadius: 'var(--r-card)', padding: 'clamp(20px,3vw,32px)' }}>
-            <ContactForm sourcePage="free-ai-audit" />
+          {/* the same "Book your free AI audit" form as on How we work and the home page (--cream is the card colour it uses) */}
+          <div style={{ '--cream': '#F5F5F5' }}>
+            <style dangerouslySetInnerHTML={{ __html: BOOK_AUDIT_CSS }} />
+            <BookAuditForm id="audit" source="free-ai-audit" subject="Free AI audit page" level="h3" />
           </div>
         </div>
       </section>

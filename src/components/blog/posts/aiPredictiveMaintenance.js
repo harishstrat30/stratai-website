@@ -4,6 +4,8 @@
 //
 // Inline markup inside strings: **bold** and [link text](href). Everything else is plain text.
 
+import { AUDIT_HREF } from '@/lib/nav'
+
 export const SLUG = 'ai-predictive-maintenance-in-manufacturing-explained'
 
 const HERO_IMG = 'https://cinlfqmiiabwmeunowol.supabase.co/storage/v1/object/public/media/images/2026/09/1789456521974-image.png'
@@ -39,7 +41,7 @@ export const POST = {
     'Programmes stall for two reasons: data that is not integrated, and a team that does not yet believe AI can cut downtime.',
     'Start with one machine, the one with the highest downtime. Measure downtime against a target, then extend to a department and the plant.',
   ],
-  sidebarCta: { h: 'What does an hour of downtime cost you?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book your free AI audit', href: '/free-ai-audit/' },
+  sidebarCta: { h: 'What does an hour of downtime cost you?', p: 'Free half-day plant audit. No fee, no commitment.', button: 'Book your free AI audit', href: AUDIT_HREF },
   related: [
     { slug: 'ai-defect-detection-quality-control-manufacturing-india', tag: 'Shop Floor & Operations', title: 'AI Defect Detection in Manufacturing: How Mid-Market Plants Cut Rejection Rates' },
     { slug: 'ai-use-cases-for-manufacturing-companies-shop-floor', tag: 'Shop Floor & Operations', title: 'AI Use Cases for Manufacturing Companies on the Shop Floor' },
@@ -155,7 +157,7 @@ export const BLOCKS = [
     { h: 'A textile ring frame', p: 'Vibration and motor current drift slightly together on a ring frame. Neither crosses an alarm limit. The AI compares the pattern with the machine manual and past service history, and tells the supervisor which component to inspect before the next shift, not after a stoppage.' },
     { h: 'A die casting press', p: 'Hydraulic and process parameters on a press move away from their normal band. The AI flags the pattern, links it to the likely wear point in the manual, and schedules the check into a planned stop instead of an unplanned one.' },
   ] },
-  { t: 'cta', h: 'How much does downtime cost you?', p: 'In a free half-day plant audit, we find your highest-downtime machine, show you the cost of an hour of lost output and identify the data you already hold. No fee, no commitment. At the end of it, you can say no. We confirm your audit date within one business day.', primary: { label: 'Book your free AI audit', href: '/free-ai-audit/' }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true } },
+  { t: 'cta', h: 'How much does downtime cost you?', p: 'In a free half-day plant audit, we find your highest-downtime machine, show you the cost of an hour of lost output and identify the data you already hold. No fee, no commitment. At the end of it, you can say no. We confirm your audit date within one business day.', primary: { label: 'Book your free AI audit', href: AUDIT_HREF }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true } },
 
   { t: 'h2', id: 'implementation', toc: 'Implementation costs and requirements', text: 'What are the implementation costs and requirements for AI predictive maintenance?' },
   { t: 'answer', text: 'AI predictive maintenance needs four things: machine data, a knowledge base, a mobile interface for decisions, and a first point of contact who wants to use AI. Cost depends on the number of machines, whether sensors must be added, how easily the data can be accessed and how clean your records are.' },

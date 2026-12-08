@@ -27,11 +27,11 @@ export default function ContactPage() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
       {/* ── Hero + Form ── */}
-      <div style={{ borderBottom: '1px solid var(--border)', padding: 'var(--sec-y) 0 0', background: 'var(--bg2)' }}>
+      <div style={{ padding: 'var(--sec-y) 0 0', background: 'var(--bg-dark)' }}>
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 clamp(16px,4vw,24px)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(32px,5vw,80px)', alignItems: 'start' }} className="contact-grid">
 
           {/* Left — info */}
-          <div style={{ paddingBottom: 'var(--sec-y)' }}>
+          <div style={{ paddingBottom: 'var(--sec-y)', '--text': '#fff', '--text2': 'rgba(255,255,255,.78)', '--text3': '#9A9B9D', '--orange-ink': 'var(--orange)', '--border': 'rgba(255,255,255,.16)' }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '12px' }}>GET IN TOUCH</div>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h1)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.1, color: 'var(--text)', marginBottom: '18px' }}>Book your free<br />half-day AI audit —<br />talk to StratAI.</h1>
             <p style={{ fontSize: '17px', color: 'var(--text2)', lineHeight: '1.7', marginBottom: '36px', maxWidth: '400px' }}>
@@ -43,7 +43,7 @@ export default function ContactPage() {
               {/* Email */}
               <div>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600, letterSpacing: '0.1em', color: 'var(--text3)', marginBottom: '5px' }}>EMAIL</div>
-                <a href="mailto:harish@stratai.io" style={{ fontSize: 'var(--fs-card)', color: 'var(--orange-ink)', textDecoration: 'none' }}>harish@stratai.io</a>
+                <a href="mailto:hello@stratai.io" style={{ fontSize: 'var(--fs-card)', color: 'var(--orange-ink)', textDecoration: 'none' }}>hello@stratai.io</a>
               </div>
 
               {/* Phone + WhatsApp */}
@@ -88,8 +88,10 @@ export default function ContactPage() {
           </div>
 
           {/* Right — form */}
-          <div className="own-cta" style={{ borderLeft: '1px solid var(--border)', paddingLeft: 'clamp(24px,5vw,64px)', paddingBottom: 'var(--sec-y)', paddingTop: '24px' }}>
-            <ContactForm source="contact-page" />
+          <div className="own-cta" style={{ paddingBottom: 'var(--sec-y)' }}>
+            <div style={{ background: '#fff', color: 'var(--text)', borderRadius: 'var(--r-card)', padding: 'clamp(20px,3vw,32px)' }}>
+              <ContactForm source="contact-page" />
+            </div>
           </div>
         </div>
       </div>

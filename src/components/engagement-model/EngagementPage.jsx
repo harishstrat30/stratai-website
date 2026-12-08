@@ -1,6 +1,9 @@
 import Link from 'next/link'
+import AuditNext from '@/components/solutions/AuditNext'
+import AuditProof from '@/components/solutions/AuditProof'
 import { Sample } from '../homepage/Samples'
-import AuditForm from '../solutions/AuditForm'
+import BookAuditForm from '../ui/BookAuditForm'
+import { BOOK_AUDIT_CSS } from '../ui/bookAuditStyles'
 import MobileCta from '../services-hub/MobileCta'
 import { ENGAGE_CSS } from './styles'
 import {
@@ -43,7 +46,7 @@ function Horizon() {
 
 function Hero() {
   return (
-    <section className="sp-cream hw-hero" id="sv-hero" aria-labelledby="sp-h1">
+    <section className="sv-herodark hw-hero" id="sv-hero" aria-labelledby="sp-h1">
       <div className="sp-wrap sp-hero">
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › How we work</nav>
         <div className="sv-hero-grid">
@@ -53,7 +56,7 @@ function Hero() {
             <p className="sv-sub">{HERO.sub}</p>
             <p className="sp-lead"><b>{HERO.flow}</b>{HERO.flow2}</p>
             <div className="sp-btns">
-              <a href="#audit" className="sp-btn">Book your free AI audit</a>
+              <a href="#audit" className="sp-btn audit-btn">Book your free AI audit</a>
               <a href="#stages" className="sp-btn sp-btn-line">See the 5 stages</a>
             </div>
           </div>
@@ -109,7 +112,7 @@ function Roadmap() {
 
 function Stage({ s, i }) {
   const [label, href, kind] = s.cta
-  const cls = 'sp-btn' + (kind === 'line' ? ' sp-btn-line' : '')
+  const cls = 'sp-btn' + (kind === 'line' ? ' sp-btn-line' : '') + (/^Book your free AI audit/.test(label) ? ' audit-btn' : '')
   return (
     <section id={s.id} className={`sp-sys hw-stage ${i % 2 ? 'sp-cream rev' : 'sp-paper'}`} aria-labelledby={`${s.id}-h`}>
       <div className="sp-wrap sp-sys-grid">
@@ -123,6 +126,7 @@ function Stage({ s, i }) {
             {href.startsWith('#') ? <a href={href} className={cls}>{label}</a> : <Link href={href} className={cls}>{label}</Link>}
             {s.decision && <span className="hw-dec">Decision point: <b>{s.decision}</b></span>}
           </div>
+          {s.more && <p style={{ margin: '16px 0 0' }}><Link href={s.more[1]} className="sp-a">{s.more[0]} →</Link></p>}
         </div>
         <div className="sp-visual"><Sample id={s.sample} /></div>
       </div>
@@ -136,6 +140,20 @@ function Journey() {
       <section className="sp-paper sp-sec hw-jhead" id="stages" aria-labelledby="hw-journey">
         <div className="sp-wrap">
           <Head eyebrow={JOURNEY.eyebrow} h2={JOURNEY.h2} p={JOURNEY.p} id="hw-journey" />
+          {/* the five stages in one row, each linking to its section below */}
+          <nav className="hw-steps" aria-label="The 5 stages">
+            <ol>
+              {STAGES.map((s, i) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`}>
+                    <span className="hw-st-n">Stage {i + 1}</span>
+                    <b>{s.h3.split(':')[0]}</b>
+                    <small>{s.kicker.split(' · ').slice(1).join(' · ')}</small>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
       </section>
       {STAGES.map((s, i) => <Stage key={s.id} s={s} i={i} />)}
@@ -251,7 +269,7 @@ function Faq() {
 
 function Audit() {
   return (
-    <section className="sp-dark sp-sec" id="audit" aria-labelledby="sp-audit">
+    <section className="sp-dark sp-sec" aria-labelledby="sp-audit">
       <div className="sp-wrap sp-audit">
         <div>
           <span className="sp-eyebrow">{AUDIT.eyebrow}</span>
@@ -262,8 +280,13 @@ function Audit() {
             <a href={PHONE_TEL}>Call {PHONE_DISPLAY}</a>
             <a href={WHATSAPP} {...ext}>WhatsApp us</a>
           </div>
+          <AuditNext />
         </div>
-        <AuditForm source="engagement-model" subject="How we work page" label={AUDIT.label} options={AUDIT.options} radio answerLabel="Where they are with AI today" button="Book my free AI audit" />
+        {/* every "Book your free AI audit" link (#audit) lands on the form itself */}
+        <div className="sp-audit-r">
+          <BookAuditForm id="audit" source="engagement-model" subject="How we work page" level="h3" />
+          <AuditProof />
+        </div>
       </div>
     </section>
   )
@@ -294,7 +317,7 @@ function NextAndGuides() {
 export default function EngagementPage() {
   return (
     <div className="sp">
-      <style dangerouslySetInnerHTML={{ __html: ENGAGE_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: ENGAGE_CSS + BOOK_AUDIT_CSS }} />
       <Hero />
       <Glance />
       <Roadmap />

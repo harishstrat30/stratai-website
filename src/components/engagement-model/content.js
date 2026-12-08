@@ -79,7 +79,7 @@ export const ROADMAP = {
 
 export const JOURNEY = {
   eyebrow: 'The engagement journey',
-  h2: 'The five stages of our AI engagement model',
+  h2: 'The 5 stages of our AI engagement model',
   p: 'What happens, what you get and what you decide at each stage.',
 }
 
@@ -95,7 +95,7 @@ export const STAGES = [
     ],
     outcome: 'A clear picture of where AI can create advantage, before spending a rupee.',
     cta: ['Book your free AI audit →', '#audit', 'solid'], decision: 'Continue to the deep dive?',
-  },
+    more: ['Read what happens in the free audit', '/free-ai-audit/'],  },
   {
     id: 'deep-dive', kicker: 'Stage 2 of 5 · Paid · 1 month', h3: 'Deep dive: AI implementation consulting', sample: 'gantt',
     lead: 'We go deep into processes, data, systems and people, then present findings and a full AI implementation roadmap to management at month-end.',

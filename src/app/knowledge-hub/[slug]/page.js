@@ -42,8 +42,6 @@ export default async function HubItemPage({ params }) {
   }
 
   const color = TYPE_COLORS[item.type] || 'var(--orange)'
-  // Small text uses the darker ink orange for blog items; fills and borders keep the brand orange.
-  const ink = item.type === 'blog' || !TYPE_COLORS[item.type] ? 'var(--orange-ink)' : color
   const { data: relatedRaw } = await sb
     .from('resources')
     .select('id,title,slug,resource_type,read_time_minutes,excerpt')
@@ -60,17 +58,17 @@ export default async function HubItemPage({ params }) {
   return (
     <div style={{ background:'var(--bg)', minHeight:'100vh' }}>
       {/* Hero */}
-      <div style={{ borderBottom:'1px solid var(--border)', padding:'80px 24px 56px', background:'var(--bg2)' }}>
+      <div style={{ padding:'80px 24px 56px', background:'var(--bg-dark)', '--text':'#fff', '--text2':'rgba(255,255,255,.8)', '--text3':'#9A9B9D', '--orange-ink':'var(--orange)', '--border':'rgba(255,255,255,.2)', '--bg3':'rgba(255,255,255,.08)' }}>
         <div style={{ maxWidth:'900px', margin:'0 auto' }}>
           <Link href="/knowledge-hub/" style={{ fontFamily:'var(--font-mono)', fontSize:'12px', color:'var(--orange-ink)', textDecoration:'none', letterSpacing:'0.08em', display:'inline-flex', gap:'6px', alignItems:'center', marginBottom:'28px' }}>← KNOWLEDGE HUB</Link>
           <div style={{ display:'flex', gap:'8px', marginBottom:'18px' }}>
-            <span style={{ fontFamily:'var(--font-mono)', fontSize:'12px', fontWeight:600, letterSpacing:'0.08em', color:ink, background:`${color}15`, padding:'4px 12px', borderRadius:'var(--r-pill)', border:`1px solid ${color}30` }}>
+            <span style={{ fontFamily:'var(--font-mono)', fontSize:'12px', fontWeight:600, letterSpacing:'0.08em', color:'#fff', background:'rgba(255,255,255,.1)', padding:'4px 12px', borderRadius:'var(--r-pill)', border:'1px solid rgba(255,255,255,.3)' }}>
               {item.type?.toUpperCase()}
             </span>
             {item.is_gated && <span style={{ fontFamily:'var(--font-mono)', fontSize:'12px', fontWeight:600, color:'var(--text3)', background:'var(--bg3)', padding:'4px 10px', borderRadius:'var(--r-pill)', border:'1px solid var(--border)' }}>REQUIRES SIGN-UP</span>}
           </div>
           <h1 style={{ fontFamily:'var(--font-display)', fontSize:'var(--fs-h1-article)', fontWeight:600, letterSpacing:'-0.04em', lineHeight:1.1, color:'var(--text)', marginBottom:'16px' }}>{item.title}</h1>
-          {item.excerpt && <p style={{ fontSize:'18px', color:'var(--text2)', lineHeight:'1.7', borderLeft:`3px solid ${color}`, paddingLeft:'20px', marginBottom:'24px' }}>{item.excerpt}</p>}
+          {item.excerpt && <p style={{ fontSize:'18px', color:'var(--text2)', lineHeight:'1.7', borderLeft:'3px solid var(--orange)', paddingLeft:'20px', marginBottom:'24px' }}>{item.excerpt}</p>}
           <div style={{ display:'flex', gap:'20px', fontFamily:'var(--font-mono)', fontSize:'12px', color:'var(--text3)', letterSpacing:'0.06em', flexWrap:'wrap' }}>
             {item.author_name && <span>BY {item.author_name.toUpperCase()}</span>}
             {item.duration && <span>{item.duration.toUpperCase()}</span>}

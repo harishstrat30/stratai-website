@@ -33,7 +33,7 @@ const ALUMNI = {
   harish: { '@type': 'CollegeOrUniversity', name: 'University of South Wales' },
   arvin: { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Management Tiruchirappalli' },
 }
-const JOB = { palani: 'Strategy & Growth', harish: 'AI Tech Strategist', arvin: 'People & Culture' }
+const JOB = { palani: 'Strategy & Growth', harish: 'AI Tech Strategist', arvin: 'People & Operations' }
 
 function personNode(m) {
   return {
@@ -86,7 +86,7 @@ function orgNode(people) {
     },
     geo: { '@type': 'GeoCoordinates', latitude: 11.0786422, longitude: 76.9995455 },
     telephone: '+91 96009 71045',
-    email: 'harish@stratai.io',
+    email: 'hello@stratai.io',
     founder: [{ '@id': by.palani['@id'] }, { '@id': by.harish['@id'] }],
     member: [{ '@id': by.arvin['@id'] }],
     memberOf: { '@type': 'Organization', name: 'Anthropic Claude Partner Network' },

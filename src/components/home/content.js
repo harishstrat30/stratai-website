@@ -4,7 +4,7 @@
 
 export const PHONE_DISPLAY = '+91 96009 71045'
 export const PHONE_TEL = 'tel:+919600971045'
-export const EMAIL = 'harish@stratai.io'
+export const EMAIL = 'hello@stratai.io'
 export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
 export const LINKEDIN = 'https://www.linkedin.com/company/strataiio'
 export const ADDRESS_LINES = ['Suite #P3A-025, Viya Workspace Phase 3,', 'No. 4-5/2, Shri Maharishi Tech Park,', 'Om Namasivaya Nagar, Thudiyalur Road,', 'Saravanampatti, Coimbatore 641035.']

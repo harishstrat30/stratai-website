@@ -19,6 +19,12 @@ export const SERVICES_CSS = SOLUTIONS_CSS + `
 .sv-herodark .sp-btn-line{color:#fff;border-color:rgba(255,255,255,.6)}
 .sv-herodark .sp-btn-line:hover{background:#fff;color:var(--bg-dark);border-color:#fff}
 .sv-herodark .sv-card{color:var(--text);border-color:transparent}
+/* every page opens on this black hero (same as the home page): small orange label, light tags and platform names, white cards keep dark text */
+.sv-herodark .sp-eyebrow{color:var(--orange)}
+.sv-herodark .sp-hero .sp-lead .sp-a{color:var(--peach)}
+.sv-herodark .st-tag,.sv-herodark .mk-tag{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25);color:#fff}
+.sv-herodark .mk-plat-h{color:rgba(255,255,255,.7)}
+.sv-herodark .hw-hz{color:var(--text);border-color:transparent}
 .sv-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);padding:26px;box-shadow:0 18px 44px rgba(0,0,0,.09)}
 .sv-card h2{font-family:var(--font-display);font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 16px}
 .sv-card .sp-f{margin-bottom:12px}
