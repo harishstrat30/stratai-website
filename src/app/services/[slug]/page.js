@@ -22,9 +22,13 @@ async function getService(slug) {
   const { data } = await sb.from('services').select('*').eq('slug',serviceDbSlug(slug)).eq('status','published').single()
   return data
 }
+// These four services have their own designed pages in code (src/app/services/<slug>/page.js). A fixed route wins on a dev server, but in a
+// production build a prerender of the same address from this [slug] page (built from the database row) can replace it, which is what put the
+// OLD service pages on stratai.io on 2026-12-08. So they are left out of the prerender list here, and the fixed pages are the only ones built.
+const FIXED_PAGE_SLUGS = new Set(['ai-strategy-consulting', 'zoho-crm-ai', 'marketing-automation', 'ecommerce-ai'])
 export async function generateStaticParams() {
   const { data } = await sb.from('services').select('slug').eq('status','published')
-  return (data || []).map(r => ({ slug: servicePublicSlug(r.slug) }))
+  return (data || []).map(r => servicePublicSlug(r.slug)).filter(s => !FIXED_PAGE_SLUGS.has(s)).map(slug => ({ slug }))
 }
 
 const SERVICES_SEO = {
