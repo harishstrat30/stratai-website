@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import { getSettings } from '@/lib/supabase'
 import StratAILogo from '@/components/ui/StratAILogo'
-import { SOLUTIONS, INDUSTRIES, SERVICES, AUDIT_HREF } from '@/lib/nav'
+import { SOLUTIONS, INDUSTRIES, SERVICES, AUDIT_HREF, RESOURCES } from '@/lib/nav'
+
+// The AI Handbook lives on its own site, so its footer link is a plain anchor that opens in a new tab (the address comes from the menu in nav.js).
+const HANDBOOK = RESOURCES.learn.find(r => r.external)
 
 export default async function Footer() {
   const s = await getSettings().catch(() => ({}))
@@ -87,6 +90,7 @@ export default async function Footer() {
                 ['/engagement-model/', 'How We Work'],
                 ['/claude-solutions/', 'Claude Zone'],
                 ['/knowledge-hub/', 'Knowledge Hub'],
+                ...(HANDBOOK ? [[HANDBOOK.href, HANDBOOK.name, true]] : []),
                 ['/contact/', 'Contact'],
               ],
             },
@@ -94,11 +98,18 @@ export default async function Footer() {
             <div key={col.label}>
               <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 600, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.7)', marginBottom: '14px' }}>{col.label}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                {col.links.map(([href, label]) => (
-                  <Link key={href} href={href} className="ft-link" style={{ color: 'rgba(255,255,255,0.9)', fontSize: 'var(--fs-small)', textDecoration: 'none', transition: 'color 0.15s' }}>
-                    {label}
-                  </Link>
-                ))}
+                {col.links.map(([href, label, external]) => {
+                  const style = { color: 'rgba(255,255,255,0.9)', fontSize: 'var(--fs-small)', textDecoration: 'none', transition: 'color 0.15s' }
+                  return external ? (
+                    <a key={href} href={href} className="ft-link" style={style} target="_blank" rel="noopener noreferrer">
+                      {label}<span aria-hidden="true">&nbsp;↗</span>
+                    </a>
+                  ) : (
+                    <Link key={href} href={href} className="ft-link" style={style}>
+                      {label}
+                    </Link>
+                  )
+                })}
               </div>
             </div>
           ))}
