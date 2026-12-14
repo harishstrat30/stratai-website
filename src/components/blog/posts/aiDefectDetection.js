@@ -158,7 +158,7 @@ export const BLOCKS = [
     { tag: 'Step 3', h: 'Pilot the closed loop on one line', p: 'Capture on mobile, diagnose, question the root cause, document and send the action plan to the worker in their language.' },
     { tag: 'Step 4', h: 'Scale on a scoped retainer', p: 'Extend to more lines and defect types. Add fixed cameras where the loop has earned them.', wide: true },
   ] },
-  { t: 'cta', h: 'See where defects cost your plant the most', p: 'In a free half-day audit, we show you your top quality loss areas and which data you already have to fix them. No fee, no commitment.', primary: { label: 'Book your free AI audit', href: AUDIT_HREF }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/919600971045', external: true } },
+  { t: 'cta', h: 'See where defects cost your plant the most', p: 'In a free half-day audit, we show you your top quality loss areas and which data you already have to fix them. No fee, no commitment.', primary: { label: 'Book your free AI audit', href: AUDIT_HREF }, secondary: { label: 'Chat on WhatsApp', href: 'https://wa.me/918925313148', external: true } },
 
   { t: 'h2', id: 'measure', toc: 'How to measure results', text: 'How do you measure the results of AI defect detection?' },
   { t: 'answer', text: 'Measure results in rupees against a baseline set before the pilot starts, not in model accuracy.' },

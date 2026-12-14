@@ -49,14 +49,14 @@ export default async function Footer() {
             <a href="mailto:hello@stratai.io" className="ft-contact" style={{ color: 'var(--orange-ink)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
               hello@stratai.io
             </a>
-            <a href="tel:+919600971045" className="ft-contact" style={{ color: 'rgba(255,255,255,0.92)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
-              +91 96009 71045
+            <a href="tel:+918925313148" className="ft-contact" style={{ color: 'rgba(255,255,255,0.92)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
+              +91 89253 13148
             </a>
             <div style={{ fontSize: 'var(--fs-small)', color: 'rgba(255,255,255,0.85)', lineHeight: '1.6', marginBottom: '12px' }}>
               Suite #P3A-025, Viya Workspace Phase 3,<br />No. 4-5/2, Shri Maharishi Tech Park,<br />Om Namasivaya Nagar, Thudiyalur Road,<br />Saravanampatti, Coimbatore 641035.
             </div>
             <a
-              href="https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems."
+              href="https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems."
               target="_blank" rel="noopener noreferrer"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '8px 14px', borderRadius: 'var(--r-btn)', background: '#25D366', color: '#000', fontSize: 'var(--fs-small)', fontWeight: 600, textDecoration: 'none' }}
             >

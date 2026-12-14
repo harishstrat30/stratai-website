@@ -85,7 +85,7 @@ function orgNode(people) {
       addressCountry: 'IN',
     },
     geo: { '@type': 'GeoCoordinates', latitude: 11.0786422, longitude: 76.9995455 },
-    telephone: '+91 96009 71045',
+    telephone: '+91 89253 13148',
     email: 'hello@stratai.io',
     founder: [{ '@id': by.palani['@id'] }, { '@id': by.harish['@id'] }],
     member: [{ '@id': by.arvin['@id'] }],

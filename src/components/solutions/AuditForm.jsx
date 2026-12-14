@@ -12,7 +12,8 @@ const get = (fd, k) => fd.get(k)?.toString().trim() || null
 // Used by the Solutions hub and the Services hub: the options of the last select, its label and the lead source are props.
 // `radio` shows the options as radio cards instead of a dropdown; `answerLabel` is how the answer reads in the note saved with the lead.
 // With no options (`options={[]}`) the choice is left out altogether (used for a "what would you like to talk about?" form).
-export default function AuditForm({ source = 'solutions', subject = 'Solutions page', label = 'System you’re interested in', options = AUDIT.systems, notesLabel = null, companyLabel = 'Company', button = 'Book my free AI audit', checksLabel = null, checks = [], select2Label = null, select2Options = [], radio = false, answerLabel = 'Interested in' }) {
+// `select2Radio` shows the second choice as radio buttons (none chosen at first) instead of a dropdown.
+export default function AuditForm({ source = 'solutions', subject = 'Solutions page', label = 'System you’re interested in', options = AUDIT.systems, notesLabel = null, companyLabel = 'Company', button = 'Book my free AI audit', checksLabel = null, checks = [], select2Label = null, select2Options = [], select2Radio = false, radio = false, answerLabel = 'Interested in' }) {
   const ref = useRef()
   const [state, setState] = useState('idle')
   const [err, setErr] = useState('')
@@ -72,7 +73,13 @@ Notes: ${notes}` : ''}`,
               <select id="sp-system" name="system" defaultValue={options[0]}>{options.map(o => <option key={o}>{o}</option>)}</select>
             </div>
           )}
-          {select2Label && <div className="sp-f sp-full"><label htmlFor="sp-select2">{select2Label}</label><select id="sp-select2" name="select2" defaultValue={select2Options[0]}>{select2Options.map(o => <option key={o}>{o}</option>)}</select></div>}
+          {select2Label && select2Radio && (
+            <fieldset className="sp-full sp-radios">
+              <legend>{select2Label}</legend>
+              <div>{select2Options.map(o => <label key={o}><input type="radio" name="select2" value={o} /> <span>{o}</span></label>)}</div>
+            </fieldset>
+          )}
+          {select2Label && !select2Radio && <div className="sp-f sp-full"><label htmlFor="sp-select2">{select2Label}</label><select id="sp-select2" name="select2" defaultValue={select2Options[0]}>{select2Options.map(o => <option key={o}>{o}</option>)}</select></div>}
           {checks.length > 0 && (
             <fieldset className="sp-full sp-checks">
               <legend>{checksLabel}</legend>

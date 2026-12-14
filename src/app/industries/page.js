@@ -1,41 +1,34 @@
 import { withSocial } from '@/lib/seo'
 import { DEFAULT_OG_IMAGE } from '@/lib/og'
-import { INDUSTRIES, AUDIT_HREF } from '@/lib/nav'
-import { Hero, Section, Btn, AuditCta, LinkCard, JsonLd } from '@/components/pages/blocks'
-import { pageServiceSchema } from '@/lib/schema'
+import { JsonLd } from '@/components/pages/blocks'
+import { supabase } from '@/lib/supabase'
+import IndustriesHub from '@/components/industries-hub/IndustriesHub'
+import { hubSchema } from '@/components/industries-hub/schema'
+import * as c from '@/components/industries-hub/content'
 
+// The Industries hub, built from "Industries hub (version B) — stratai.io industries-2.pdf" (10 Dec 2026), including its SEO spec: the title
+// (50 characters), the description, canonical https://stratai.io/industries/ (the URL stays), no meta keywords, and JSON-LD (CollectionPage +
+// ItemList of the five industry pages, BreadcrumbList, FAQPage, DefinedTermSet for the five AI Advantage Systems, reviewedBy and dateModified).
 export const metadata = withSocial({
-  title: { absolute: 'AI for Manufacturing Industries | Textile, Garment, Jewellery, D2C & FMCG, Medical Devices | StratAI™' },
-  description: 'AI built for your sector: textile spinning, garment manufacturing, jewellery manufacturing, D2C and FMCG manufacturing and medical devices. StratAI, Coimbatore.',
-  keywords: ['ai for textile manufacturing', 'ai for garment manufacturing', 'ai for jewellery manufacturing', 'ai for fmcg manufacturing', 'ai for medical device manufacturing'],
-  openGraph: {
-    title: 'AI for Manufacturing Industries | StratAI™',
-    description: 'AI built for your sector: textile, garment, jewellery, D2C and FMCG, and medical devices.',
-    images: [DEFAULT_OG_IMAGE],
-  },
-}, '/industries/')
+  title: { absolute: c.META.title },
+  description: c.META.description,
+  keywords: null, // the site layout sets keywords for every page; the industry page specs remove them, so this page does too
+  openGraph: { title: c.META.title, description: c.META.description, images: [DEFAULT_OG_IMAGE] },
+}, c.PATH)
 
-export default function IndustriesPage() {
+// A post's own cover (set in the CMS) when it has one, else the bundled /public/blog-covers file: same rule as the Knowledge Hub.
+async function getCovers() {
+  const slugs = c.GUIDES.items.map(g => g.slug)
+  const { data } = await supabase.from('v_published_posts').select('slug,featured_image_public_url').in('slug', slugs)
+  return Object.fromEntries((data ?? []).filter(p => p.featured_image_public_url).map(p => [p.slug, p.featured_image_public_url]))
+}
+
+export default async function IndustriesPage() {
+  const covers = await getCovers().catch(() => ({}))
   return (
-    <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
-      <JsonLd data={pageServiceSchema({ name: 'AI for manufacturing industries', description: metadata.description, serviceType: 'Industry AI Consulting', path: '/industries/' })} />
-      <Hero
-        dark
-        crumbs={[{ name: 'Industries', url: '/industries/' }]}
-        eyebrow="AI built for your sector"
-        title="AI for the industries we work in."
-        intro="The same five AI Advantage Systems, applied to the way each sector actually runs. Pick your industry to see where they apply and the case studies behind them."
-      >
-        <Btn href={AUDIT_HREF}>Book your free AI audit</Btn>
-      </Hero>
-
-      <Section eyebrow="Industries" title="Choose your sector">
-        <div className="cg">
-          {INDUSTRIES.map(i => <LinkCard key={i.slug} href={`/industries/${i.slug}/`} title={i.name} text={i.desc} cta={`AI for ${i.name} →`} align />)}
-        </div>
-      </Section>
-
-      <AuditCta title="Not sure which system fits your sector?" />
-    </div>
+    <>
+      <JsonLd data={hubSchema(c)} />
+      <IndustriesHub c={c} covers={covers} />
+    </>
   )
 }

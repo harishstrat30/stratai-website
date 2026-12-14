@@ -11,8 +11,13 @@ import { Hero, Section, Btn, AuditCta, CaseCards, PostCards, LinkCard, JsonLd } 
 // Lower-case a name inside a sentence but keep acronyms (D2C, FMCG) in capitals.
 const lowerName = s => s.split(' ').map(w => (/^[A-Z0-9&]+$/.test(w) ? w : w.toLowerCase())).join(' ')
 
+// These industries have their own page in a fixed folder (app/industries/{slug}/page.js). They must NOT be listed here: in a production
+// build a [slug] route that lists a slug prerenders the generic page over the fixed one (the dev server lets the fixed page win, so it
+// looks right locally and wrong live). Same fix as app/services/[slug].
+const FIXED_PAGE_SLUGS = new Set(['textile-spinning', 'garment-manufacturing', 'jewellery-manufacturing', 'd2c-fmcg-manufacturing', 'medical-devices'])
+
 export function generateStaticParams() {
-  return INDUSTRIES.map(i => ({ slug: i.slug }))
+  return INDUSTRIES.filter(i => !FIXED_PAGE_SLUGS.has(i.slug)).map(i => ({ slug: i.slug }))
 }
 
 export function generateMetadata({ params }) {

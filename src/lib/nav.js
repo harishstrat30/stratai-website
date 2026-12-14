@@ -2,10 +2,10 @@
 // Structure follows "StratAI Menu Structure" (Nov 2026); every address ends with a closing slash, as the
 // "StratAI 301 Redirect Sheet" asks (the `match` prefixes below are the exception: they are compared without it).
 
-export const PHONE_DISPLAY = '+91 96009 71045'
-export const PHONE_TEL = 'tel:+919600971045'
+export const PHONE_DISPLAY = '+91 89253 13148'
+export const PHONE_TEL = 'tel:+918925313148'
 export const EMAIL = 'hello@stratai.io'
-export const WHATSAPP_HREF = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems.'
+export const WHATSAPP_HREF = 'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems.'
 // Every "Book your free AI audit" button goes to the booking form on the free audit page (2026-12-08). That page keeps its address,
 // so the visitors and rankings it already has are not lost.
 export const AUDIT_HREF = '/free-ai-audit/#audit'
@@ -73,6 +73,8 @@ export const RESOURCES = {
   learn: [
     { href: '/blog/', name: 'Blog', desc: 'AI in manufacturing, explained plainly' },
     { href: '/knowledge-hub/?type=template', name: 'Templates', desc: 'Ready-to-use frameworks for AI projects' },
+    // The AI Handbook lives on its own site (2026-12-14), so it opens in a new tab.
+    { href: 'https://handbook.stratai.io/aiagents', name: 'Handbook', desc: 'AI agent use cases for business owners, by department', external: true },
   ],
 }
 

@@ -21,6 +21,7 @@ const HN_CSS = `
 .hn-partner:hover{color:#fff}
 .hn-strip-r{display:flex;gap:22px;color:#9A9B9D}
 .hn-strip-r a:hover{color:#fff}
+.hn-strip-r a[href^="mailto:"]{text-transform:none;letter-spacing:.03em}
 .hn-bar{position:sticky;top:0;z-index:200;height:67px;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center}
 .hn-bar-in{max-width:1280px;margin:0 auto;padding:0 20px;width:100%;height:100%;display:flex;align-items:center;gap:6px}
 .hn-logo{flex:none;margin-right:18px;text-decoration:none}
@@ -95,13 +96,16 @@ const Chevron = () => (
   </svg>
 )
 
-function Item({ href, name, desc, lead, onNavigate }) {
-  return (
-    <Link href={href} className="hn-item" onClick={onNavigate}>
+// A link to another site (the Handbook) is a plain anchor that opens in a new tab; every other menu link is a Next.js Link.
+function Item({ href, name, desc, lead, external, onNavigate }) {
+  const inner = (
+    <>
       {lead}
-      <span><b>{name}</b><span className="d">{desc}</span></span>
-    </Link>
+      <span><b>{name}{external ? <span aria-hidden="true"> ↗</span> : null}</b><span className="d">{desc}</span></span>
+    </>
   )
+  if (external) return <a href={href} className="hn-item" target="_blank" rel="noopener noreferrer" onClick={onNavigate}>{inner}</a>
+  return <Link href={href} className="hn-item" onClick={onNavigate}>{inner}</Link>
 }
 
 function Panel({ k, go }) {
@@ -204,7 +208,7 @@ function Panel({ k, go }) {
       return (
         <div className="hn-cols">
           <p className="hn-eyebrow" style={{ margin: 0, gridColumn: '1 / -1' }}>Learn</p>
-          {RESOURCES.learn.map(r => <Item key={r.href} href={r.href} name={r.name} desc={r.desc} onNavigate={go} />)}
+          {RESOURCES.learn.map(r => <Item key={r.href} href={r.href} name={r.name} desc={r.desc} external={r.external} onNavigate={go} />)}
         </div>
       )
     default:
@@ -214,9 +218,9 @@ function Panel({ k, go }) {
 
 // Mobile accordion contents (same structure as the desktop menu).
 function MobileSub({ k, go }) {
-  const L = ({ href, children, lead, all }) => (
-    <Link href={href} onClick={go} className={all ? 'all' : undefined}>{lead && <i>{lead}</i>}{children}</Link>
-  )
+  const L = ({ href, children, lead, all, external }) => external
+    ? <a href={href} onClick={go} target="_blank" rel="noopener noreferrer">{children}<span aria-hidden="true">↗</span></a>
+    : <Link href={href} onClick={go} className={all ? 'all' : undefined}>{lead && <i>{lead}</i>}{children}</Link>
   switch (k) {
     case 'solutions':
       return <>{SOLUTIONS.map(s => <L key={s.slug} href={`/solutions/${s.slug}/`} lead={s.abbr}>{s.name}</L>)}<L all href="/solutions/">All solutions →</L></>
@@ -237,7 +241,7 @@ function MobileSub({ k, go }) {
       return (
         <>
           <div className="g">Learn</div>
-          {RESOURCES.learn.map(r => <L key={r.href} href={r.href}>{r.name}</L>)}
+          {RESOURCES.learn.map(r => <L key={r.href} href={r.href} external={r.external}>{r.name}</L>)}
           <L all href="/knowledge-hub/">Knowledge Hub →</L>
         </>
       )

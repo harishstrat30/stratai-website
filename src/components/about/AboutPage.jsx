@@ -99,14 +99,16 @@ function Five() {
 function Levels() {
   return (
     <section className="sp-paper sp-sec" aria-labelledby="ab-levels">
-      <div className="sp-wrap">
-        <span className="sp-eyebrow">{LEVELS.eyebrow}</span>
-        <h2 className="sp-h2" id="ab-levels">{LEVELS.h2}</h2>
-        <p className="sp-lead"><Pieces list={LEVELS.p} /></p>
+      <div className="sp-wrap ab-lvgrid">
+        <div className="ab-lvtext">
+          <span className="sp-eyebrow">{LEVELS.eyebrow}</span>
+          <h2 className="sp-h2" id="ab-levels">{LEVELS.h2}</h2>
+          <p className="sp-lead"><Pieces list={LEVELS.p} /></p>
+          <p className="ab-lvlink"><Link href={LEVELS.link[1]} className="sp-a">{LEVELS.link[0]}</Link></p>
+        </div>
         <div className="ab-lv">
           {LEVELS.items.map(([h, p], i) => <div className={`ab-bar b${i + 1}`} key={h}><h3>{h}</h3><p>{p}</p></div>)}
         </div>
-        <p className="ab-lvlink"><Link href={LEVELS.link[1]} className="sp-a">{LEVELS.link[0]}</Link></p>
       </div>
     </section>
   )

@@ -4,9 +4,9 @@
 // Left out because the PDF marks them [CONFIRM]: "Zoho Campaigns" as a platform, and the "Led by ..." line under the proof section.
 // Platform names are shown as plain text, with no logos (the spec says logos only where each vendor's brand rules allow).
 
-export const PHONE_DISPLAY = '+91 96009 71045'
-export const PHONE_TEL = 'tel:+919600971045'
-export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20marketing%20automation%20audit.'
+export const PHONE_DISPLAY = '+91 89253 13148'
+export const PHONE_TEL = 'tel:+918925313148'
+export const WHATSAPP = 'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20marketing%20automation%20audit.'
 
 export const META = {
   title: 'AI Marketing Automation: WhatsApp, Email & Shopify | StratAI',

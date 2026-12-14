@@ -21,6 +21,7 @@ export const SERVICES_CSS = SOLUTIONS_CSS + `
 .sv-herodark .sv-card{color:var(--text);border-color:transparent}
 /* every page opens on this black hero (same as the home page): small orange label, light tags and platform names, white cards keep dark text */
 .sv-herodark .sp-eyebrow{color:var(--orange)}
+.sv-herodark .sv-card .sp-eyebrow{color:var(--orange-ink)}  /* the white form card re-sets --orange-ink to the dark orange: bright orange on white is only 2.9:1 */
 .sv-herodark .sp-hero .sp-lead .sp-a{color:var(--peach)}
 .sv-herodark .st-tag,.sv-herodark .mk-tag{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25);color:#fff}
 .sv-herodark .mk-plat-h{color:rgba(255,255,255,.7)}

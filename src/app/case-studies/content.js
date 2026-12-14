@@ -133,4 +133,4 @@ export const RESULT_OPTIONS = [
 ]
 
 export const WHATSAPP_HREF =
-  'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20saw%20your%20case%20studies%20and%20want%20results%20like%20these%20in%20my%20plant.'
+  'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20saw%20your%20case%20studies%20and%20want%20results%20like%20these%20in%20my%20plant.'

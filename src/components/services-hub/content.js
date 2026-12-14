@@ -1,9 +1,9 @@
 // Copy for the Services hub (/services/), taken from "Services hub — stratai.io services.pdf" (1 Dec 2026).
 // The PDF's first page is an SEO spec (title, description, fixes, structured data), not page content: see app/services/page.js.
 
-export const PHONE_DISPLAY = '+91 96009 71045'
-export const PHONE_TEL = 'tel:+919600971045'
-export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
+export const PHONE_DISPLAY = '+91 89253 13148'
+export const PHONE_TEL = 'tel:+918925313148'
+export const WHATSAPP = 'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
 
 export const META = {
   title: 'AI Consulting & Implementation Services in India | StratAI',

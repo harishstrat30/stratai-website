@@ -55,7 +55,7 @@ One button: Inter 15px / 600, padding 13px 24px, line height 1.2 (46px high), ra
 - **Three families only:** Chakra Petch (headings, numbers), Inter (text), IBM Plex Mono (labels and code). Inter loads 300, 400, 500, 600 and an **italic 400**, so italic text (quotes, "Source:" lines in articles) is a real italic and not a slanted copy. Bold 700 uses the 600 face.
 - **Article text:** body paragraphs and list items stop at **68ch** (`.bt-body` in `blog/templateStyles.js`), about 75 characters a line, so a wide screen never gives 100-character lines. Links in article text that carry no class use `--orange-ink` (readable orange).
 - **Card excerpts** (Knowledge Hub, Blog list) use `--fs-small` (14px). Hero sub-lines (`.sv-sub`) have line height 1.4.
-- **Phone link** on the contact page uses the international format, `tel:+919600971045`, so it dials correctly from any country.
+- **Phone link** on the contact page uses the international format, `tel:+918925313148`, so it dials correctly from any country.
 - **Knowledge Hub resources with no body text** are set to `noindex, follow` so thin pages do not weigh on search results.
 
 ## Articles and case studies from the CMS (cleaned when shown, nothing written to the database)

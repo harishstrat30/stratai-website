@@ -4,9 +4,9 @@
 // Left out because the PDF marks them [CONFIRM]: the "Amazon, Flipkart, Shopify" channels in the proof tag (the quote and case study
 // stay), and the FAQ "Is our seller account data safe?" (its data-handling details are unconfirmed).
 
-export const PHONE_DISPLAY = '+91 96009 71045'
-export const PHONE_TEL = 'tel:+919600971045'
-export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20marketplace%20audit.'
+export const PHONE_DISPLAY = '+91 89253 13148'
+export const PHONE_TEL = 'tel:+918925313148'
+export const WHATSAPP = 'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20marketplace%20audit.'
 
 export const META = {
   title: 'E-commerce AI for Amazon, Flipkart & Shopify | StratAI',

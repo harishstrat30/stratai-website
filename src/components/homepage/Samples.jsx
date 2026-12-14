@@ -453,6 +453,188 @@ const SAMPLES = {
       </div>
     </Frame>
   ),
+
+  // ── Garment manufacturing industry page ──
+  ipGQuality: () => (
+    <Frame title="Quality AI — voice QC & measurement">
+      <div className="hp-kpis ip-kpi2">
+        <Stat label="Measurement time / piece" value="1:45" delta="▼ from 3:45" />
+        <Stat label="DHU · Line 6" value="3.8" delta="▼ 1.2 this week" />
+      </div>
+      <Row a="PO 4471 · chest" b="+1.5 cm" pill="Out of tol." tone="risk" />
+      <Row a="PO 4471 · length" b="Within tol." pill="Pass" />
+      <Row a="PO 4480 · AQL 2.5" b="2 majors" pill="Pass" />
+    </Frame>
+  ),
+  ipGDelivery: () => (
+    <Frame title="Delivery AI — orders across factories">
+      <Row a="Unit 3 · PO 2381" b="Sewing 82%" pill="On track" />
+      <Row a="Unit 7 · PO 2384" b="Cutting late 3d" pill="At risk" tone="warn" />
+      <Row a="Unit 11 · PO 2390" b="Finishing" pill="On track" />
+      <Row a="Unit 2 · PO 2392" b="Fabric delayed" pill="Delayed" tone="risk" />
+      <Row a="Unit 5 · PO 2397" b="PP sample OK" pill="On track" />
+    </Frame>
+  ),
+  ipGThroughput: () => (
+    <Frame title="Throughput AI — line efficiency">
+      <Stat label="Line efficiency · today" value="58%" delta="▲ 6 pts vs last month" />
+      <Bars v={[46, 52, 50, 58, 62, 60, 78]} h={30} />
+      <Row a="Line 4 · collar attach" b="Bottleneck" pill="Balance" tone="warn" />
+      <Row a="Line 9" b="Balanced" pill="OK" />
+    </Frame>
+  ),
+  ipGDocument: () => (
+    <Frame title="Document AI — POs, tech packs, packing lists">
+      <Row a="Buyer PO · 1,240 pcs" b="Read in 40 s" pill="Extracted" tone="info" />
+      <Row a="Tech pack · spec sheet" b="42 POMs" pill="Extracted" tone="info" />
+      <Row a="Packing list vs PO" b="Qty mismatch" pill="Check" tone="warn" />
+      <Row a="Commercial invoice" b="Matches PO" pill="OK" />
+    </Frame>
+  ),
+
+  // ── Textile spinning industry page ──
+  ipTQuality: () => (
+    <Frame title="Quality AI — yarn quality watch">
+      <Stat label="IPI / km · 40s combed" value="62" delta="▼ 18 vs last month" />
+      <Bars v={[100, 94, 89, 84, 80, 76, 66]} h={40} />
+      <Row a="Ring frame 14" b="U% drifting" pill="Check" tone="risk" />
+      <Row a="Autoconer 3" b="Cuts normal" pill="OK" />
+    </Frame>
+  ),
+  ipTThroughput: () => (
+    <Frame title="Throughput AI — ring frame OEE">
+      <Stat label="Spindle utilisation" value="94.2%" delta="▲ 2.1 pts" />
+      <Line pts={[22, 28, 46, 38, 58, 66, 76]} h={40} />
+      <Row a="RF-22" b="End breaks ▲ 38%" pill="Service" tone="warn" />
+      <Row a="Simplex 4" b="Normal" pill="Running" />
+    </Frame>
+  ),
+  ipTProcurement: () => (
+    <Frame title="Procurement AI — cotton buying">
+      <Stat label="Mixing cost per kg of yarn" value="₹208" delta="▼ ₹4 vs last mixing" />
+      <Row a="Shankar-6 · lot A" b="2.9 mic · 29 mm" pill="Buy" />
+      <Row a="MCU-5 · lot B" b="Price ▲ 3%" pill="Wait" tone="info" />
+      <Row a="Imported · lot C" b="Lead 45 days" pill="Risk" tone="warn" />
+    </Frame>
+  ),
+  ipTEnergy: () => (
+    <Frame title="Power per kg — UKG by department">
+      <div className="hp-bars" style={{ minHeight: 64 }}>
+        {[56, 44, 38, 32, 100, 52].map((h, i) => <i key={i} className={i === 4 ? 'o' : ''} style={{ height: `${h}%` }} />)}
+      </div>
+      <div className="ip-lbl">{['Blow', 'Card', 'Draw', 'Simplex', 'Ring', 'Winding'].map(l => <span key={l}>{l}</span>)}</div>
+      <div className="hp-foot"><strong>Ring frame</strong> draws the most power — target first</div>
+    </Frame>
+  ),
+
+  // ── Jewellery manufacturing industry page ──
+  ipJCatalogue: () => (
+    <Frame title="Catalogue AI — design search">
+      <div className="hp-q">“22k temple necklace, under 40 g, kemp stones”</div>
+      <div className="hp-tiles"><i className="on" /><i /><i /><i /></div>
+      <div className="hp-foot ip-ft"><span><strong>4 matches</strong> of 64,000 · 38.2 g – 39.6 g</span><Pill t="1.8 s" /></div>
+    </Frame>
+  ),
+  ipJOrders: () => (
+    <Frame title="Order intelligence — retailer orders">
+      <Row a="Retailer A · 24 designs" b="1.2 kg" pill="Confirmed" />
+      <Row a="Retailer B · 11 designs" b="0.6 kg" pill="Pending" tone="warn" />
+      <Row a="Retailer C · WhatsApp" b="Design match 92%" pill="Suggested" tone="info" />
+      <Row a="Retailer D · repeat" b="Last ordered 60 d" pill="Remind" tone="warn" />
+    </Frame>
+  ),
+  ipJDelivery: () => (
+    <Frame title="Delivery AI — order to dispatch">
+      <Row a="ORD 812 · casting" b="Due 12 Dec" pill="On track" />
+      <Row a="ORD 815 · karigar K-14" b="Due 10 Dec" pill="At risk" tone="risk" />
+      <Row a="ORD 819 · hallmarking" b="HUID pending" pill="Waiting" tone="warn" />
+      <Row a="ORD 821 · polishing" b="Due 15 Dec" pill="On track" />
+    </Frame>
+  ),
+  ipJMetal: () => (
+    <Frame title="Metal accounting — gold loss by stage">
+      <div className="hp-bars" style={{ minHeight: 64 }}>
+        {[52, 100, 44, 60, 26].map((h, i) => <i key={i} className={i === 1 ? 'o' : ''} style={{ height: `${h}%` }} />)}
+      </div>
+      <div className="ip-lbl">{['Casting', 'Karigar', 'Filing', 'Polish', 'Setting'].map(l => <span key={l}>{l}</span>)}</div>
+      <div className="hp-foot"><strong>Karigar job work</strong> shows the highest loss this week</div>
+    </Frame>
+  ),
+
+  // ── D2C & FMCG manufacturing industry page ──
+  ipDRevenue: () => (
+    <Frame title="Customer intelligence — one view">
+      <Stat label="Customers unified" value="48,210" delta="Shopify + Amazon + WhatsApp" />
+      <Row a="Champions" b="Reorder due" pill="Nudge" tone="info" />
+      <Row a="At risk" b="No order 75 d" pill="Win back" tone="risk" />
+      <Row a="New" b="1st order 4 d ago" pill="Welcome" />
+    </Frame>
+  ),
+  ipDDelivery: () => (
+    <Frame title="Delivery AI — COD & RTO control">
+      <div className="hp-kpis ip-kpi2">
+        <Stat label="RTO rate · COD" value="24.1%" delta="▼ 6.3 pts in 8 weeks" />
+        <Stat label="Prepaid share" value="46%" delta="▲ 9 pts" />
+      </div>
+      <Row a="ORD 55812 · COD" b="Risk high" pill="Confirm" tone="risk" />
+      <Row a="ORD 55819 · COD" b="Pin code OK" pill="Ship" />
+      <Row a="ORD 55823 · NDR" b="Not reachable" pill="Re-attempt" tone="info" />
+    </Frame>
+  ),
+  ipDWhatsapp: () => (
+    <Frame title="WhatsApp journey — reorder">
+      <div className="hp-kpis">
+        <Stat label="Sent" value="12,480" />
+        <Stat label="Read" value="86%" />
+        <Stat label="Orders" value="1,034" delta="▲ 8.3% conv." />
+      </div>
+      <Bars v={[30, 38, 34, 46, 52, 58, 78]} h={34} />
+    </Frame>
+  ),
+  ipDDemand: () => (
+    <Frame title="Demand forecast — by channel">
+      <Row a="Oil 1L · Blinkit" b="Stock 4 days" pill="Reorder" tone="risk" />
+      <Row a="Oil 1L · Amazon" b="Stock 19 days" pill="OK" />
+      <Row a="Shampoo · Website" b="Spike +40% wk" pill="Plan" tone="warn" />
+      <Row a="Soap pack · GT" b="Expiry in 60 d" pill="Push" tone="info" />
+    </Frame>
+  ),
+
+  // ── Medical devices industry page ──
+  ipMPlanning: () => (
+    <Frame title="Procurement AI — one planning engine">
+      <Stat label="Marketplace sources joined" value="8" delta="Amazon · Flipkart · Meesho · site" />
+      <Row a="BP monitor · Amazon" b="Cover 9 days" pill="Reorder" tone="risk" />
+      <Row a="Nebuliser · Flipkart" b="Cover 41 days" pill="Hold" tone="info" />
+      <Row a="Thermometer · Meesho" b="Returns ↑ 2.4 pts" pill="Check" tone="warn" />
+    </Frame>
+  ),
+  ipMImport: () => (
+    <Frame title="Import vs make — landed cost">
+      <div className="hp-kpis ip-kpi2">
+        <Stat label="Landed cost · imported" value="₹1,184" />
+        <Stat label="Make in India" value="₹1,092" delta="▼ 7.8%" />
+      </div>
+      <Row a="PO 2291 · 3,000 pcs" b="Lead 52 days" pill="Order now" tone="risk" />
+      <Row a="PO 2294 · 1,200 pcs" b="Cover OK" pill="Wait" tone="info" />
+    </Frame>
+  ),
+  ipMQuality: () => (
+    <Frame title="Quality AI — reviews, returns, complaints">
+      <Stat label="Complaints this week" value="37" delta="▼ 12 vs last week" />
+      <Bars v={[100, 88, 74, 62, 58, 52, 37]} h={30} />
+      <Row a="Cuff leak · Batch B-0412" b="14 mentions" pill="CAPA" tone="risk" />
+      <Row a="App pairing" b="6 mentions" pill="Fix" tone="info" />
+    </Frame>
+  ),
+  ipMRevenue: () => (
+    <Frame title="Revenue AI — ACOS and price watch">
+      <Stat label="ACOS · BP monitors" value="17.8%" delta="▼ 4.1 pts" />
+      <Line pts={[30, 28, 27, 25, 23, 21, 19, 17.8]} h={30} />
+      <Row a="Oximeter" b="Competitor −₹90" pill="Review" tone="warn" />
+      <Row a="Heating pad" b="Buy Box 96%" pill="OK" />
+    </Frame>
+  ),
 }
 
 export function Sample({ id }) {

@@ -13,9 +13,9 @@ import { AUDIT_HREF } from '@/lib/nav'
 //  - the note asking whether each client is happy to be named (the names are the ones already on the site's case studies and logos).
 // Not built: the PDF's recommendation to give each person their own author page.
 
-export const PHONE_DISPLAY = '+91 96009 71045'
-export const PHONE_TEL = 'tel:+919600971045'
-export const WHATSAPP = 'https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
+export const PHONE_DISPLAY = '+91 89253 13148'
+export const PHONE_TEL = 'tel:+918925313148'
+export const WHATSAPP = 'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
 export const EMAIL = 'hello@stratai.io'
 export const MAP_SRC = 'https://www.google.com/maps?q=Viya+Workspace+Phase-3+Saravanampatti+Coimbatore&ll=11.0786422,76.9995455&z=17&output=embed'
 export const MAP_LINK = 'https://www.google.com/maps?cid=11204835657350253965'   // the office's Google listing (opens in Google Maps)
@@ -119,7 +119,6 @@ export const TEAM = {
       bio: 'Scales SMEs with strategic interventions; finds high-ROI opportunities and removes friction from growth.',
       tags: ['AI strategy', 'Growth', 'Use-case prioritisation'],
       linkedin: 'https://www.linkedin.com/in/palaniappan-sn-b10820108/',
-      more: ['AI strategy consulting', '/services/ai-strategy-consulting/'],
     },
     {
       key: 'harish', name: 'Harish Kumaar Anandaraj', role: 'AI Tech Strategist · MS, University of South Wales', photo: '/team/harish-stratai.webp', w: 405, h: 397, alt: 'Harish Kumaar Anandaraj, AI Tech Strategist, StratAI',

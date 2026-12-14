@@ -11,8 +11,8 @@ export const metadata = withSocial({
   ],
 }, '/contact/')
 
-const PHONE = '+919600971045'
-const PHONE_DISPLAY = '+91 96009 71045'
+const PHONE = '+918925313148'
+const PHONE_DISPLAY = '+91 89253 13148'
 const ADDRESS = 'Stratworks Consulting LLP, Suite #P3A-025, Viya Workspace Phase 3, No. 4-5/2, Shri Maharishi Tech Park, Om Namasivaya Nagar, Thudiyalur Road, Saravanampatti, Coimbatore 641035.'
 // Google Maps listing of the building the office is in (Viya Workspace Phase-3, Shri Maharishi Tech Park).
 const GMB = 'https://www.google.com/maps?cid=11204835657350253965'
@@ -52,7 +52,7 @@ export default function ContactPage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '6px' }}>
                   <a href={`tel:${PHONE}`} style={{ fontSize: 'var(--fs-card)', color: 'var(--text)', textDecoration: 'none' }}>{PHONE_DISPLAY}</a>
                   <a
-                    href="https://wa.me/919600971045?text=Hi%20StratAI%2C%20I%20came%20across%20your%20website%20and%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems%20for%20my%20business."
+                    href="https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20came%20across%20your%20website%20and%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems%20for%20my%20business."
                     target="_blank" rel="noopener noreferrer"
                     style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '11px 20px', borderRadius: 'var(--r-btn)', background: '#25D366', color: '#000', fontSize: 'var(--fs-card)', fontWeight: 600, textDecoration: 'none' }}
                   >
