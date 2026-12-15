@@ -53,6 +53,8 @@
   --dark-card:     #161616;  /* a card sitting on a dark section */
   --dark-line:     #262626;  /* hairline and border on a dark section */
   --on-dark-muted: #9A9B9D;  /* secondary text on dark */
+  --danger-on-dark: #FF6B5E; /* a loss figure on dark (the home calculator's "You lose every year"); --danger is too dark there */
+  --ok-on-dark:     #4ADE80; /* a saving figure on dark (the home calculator's "AI could save") */
 
   /* Typography */
   --font-display: 'Chakra Petch', sans-serif;
@@ -168,7 +170,7 @@ body:has(.own-cta) .footer-cta { display: none; }
 /* ── Dark backgrounds: small orange text uses the brand orange (7.2:1 on black), not the darker ink used on light ── */
 footer, .section-dark, .sp-dark, .hp-dark, .hp-herodark, .sv-herodark, .hp-calc { --orange-ink: var(--orange); --orange-lg: var(--orange); --text3: #9A9B9D; }
 /* ...but light cards that sit inside those dark sections go back to the darker ink */
-.sv-card, .ab-cr article { --orange-ink: #B84400; --text3: #5D5E60; }
+.sv-card, .ab-cr article, .hp-hf { --orange-ink: #B84400; --text3: #5D5E60; }
 
 /* ── Dark section helper ── */
 .section-dark {

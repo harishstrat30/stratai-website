@@ -12,15 +12,40 @@ export const ADDRESS_LINES = ['Suite #P3A-025, Viya Workspace Phase 3,', 'No. 4-
 export const MAP_SRC = 'https://www.google.com/maps?q=Viya+Workspace+Phase-3+Saravanampatti+Coimbatore&ll=11.0786422,76.9995455&z=17&output=embed'
 export const MAP_LINK = 'https://www.google.com/maps?cid=11204835657350253965'   // the office's Google listing (opens in Google Maps)
 
+// Hero, rebuilt 2026-12-15 from the owner's design image: headline + lead, four outcome chips, "Work that shipped", proof line and
+// partner badge on the left; the rejection calculator joined to the audit form in one card on the right.
 export const HERO = {
   eyebrow: 'AI consulting & implementation · Coimbatore, India',
-  tagline: 'StratAI is Coimbatore’s AI company for manufacturers.',
-  body: 'builds AI systems for India’s mid-market manufacturers to cut rejections, delays and cost, and stays until results show in your P&L, typically within 6 months.',
+  lead: 'StratAI is a Coimbatore-based AI company for manufacturers.',
+  body: 'We build AI systems for India’s mid-market factories and stay until the results show in your P&L, typically within 6 months.',
   reviewer: 'Harish Kumaar Anandaraj',
   reviewerRole: 'AI Tech Strategist',
   updated: '1 December 2026',
   updatedISO: '2026-12-01',
 }
+
+// The four outcomes in the hero, each linking to the AI Advantage System that delivers it.
+export const HERO_CHIPS = [
+  { t: 'Fewer rejections', href: '/solutions/quality-ai/', icon: 'search' },
+  { t: 'Less downtime', href: '/solutions/throughput-ai/', icon: 'gauge' },
+  { t: 'Lower buying cost', href: '/solutions/procurement-ai/', icon: 'cart' },
+  { t: 'More sales', href: '/solutions/revenue-ai/', icon: 'trend' },
+]
+
+// "Work that shipped": the three results from the owner's design image (second version, 2026-12-15), each tag linking to its case study.
+// Every figure is on the case study page: Tirupur 3 min 45 sec -> 1 min 45 sec per piece (measured at month 4); Symphony quotes
+// 30 min to 1.5 h -> 15 to 45 min (a 50% cut) over the 2-year build; med devices procurement AI in 4 months with zero scope changes.
+export const HERO_SHIPPED = {
+  label: 'Work that shipped',
+  items: [
+    { n: '3:45 → 1:45', t: 'QC time per garment', tag: 'Tirupur garments', href: '/case-studies/tirupur-buying-house-ai-shop-floor-pl-impact/' },
+    { n: '50%', t: 'faster quotes, 2-year build', tag: 'Furnishings', href: '/case-studies/symphony-furnishings-ai-transformation-case-study/' },
+    { n: '4 months', t: 'procurement AI live, zero scope changes', tag: 'Med devices', href: '/case-studies/domain-first-principle-ai-transformation/' },
+  ],
+}
+
+// The proof line under it (same figures as STATS below).
+export const HERO_PROOF = [['90%+', 'client retention'], ['12+', 'AI use cases in production'], ['1 lakh+', 'emails analysed by AI for Precot']]
 
 // "StratAI at a glance". The PDF also lists "Founded: [FOUNDING YEAR]", left out until the year is known.
 export const GLANCE = [
@@ -206,15 +231,3 @@ export const AUDIT = {
 
 // The savings calculator sits in its own band between Industries and Services
 // Card under the "talk now" links in the hero: the example numbers are the calculator's own starting values (100 Cr, 4%, 25%).
-export const CALC_CTA = {
-  kicker: 'AI savings calculator',
-  h: 'What are rejections costing your plant?',
-  p: 'Example: a ₹100 Cr plant at 4% rejections loses ₹4 Cr a year. Cutting that by 25% saves ₹1 Cr.',
-  link: 'Try it with your numbers →',
-}
-
-export const CALC = {
-  eyebrow: 'AI savings calculator',
-  h2: 'What are rejections costing your plant?',
-  p: 'Set your annual revenue, your rejection rate and the cut you expect from AI. The result updates as you move the sliders. It is indicative only: the free audit replaces it with your plant’s data.',
-}

@@ -18,7 +18,7 @@ The sections below the hero stay white and cream, so the page still alternates.
 - Everything else is unchanged from the business-card palette (orange `#FD6907`, grey `#5D5E60`, white `#FEFEFE`).
 - **One palette, checked.** Every hex colour typed in the source must be one of the `:root` tokens in `globals.css` (38 colours), plus pure white and the WhatsApp and LinkedIn brand colours. `node scripts/check-colours.mjs` lists any other hex with the closest palette colour. It skips `globals.css`, the CMS colour-rewrite rules in `components/blog/prepareHtml.js` (they match colours stored in old posts) and the rollback folders `components/home/` and `components/sections/`.
 - **Status colours** come in families, for pills, badges and the sample dashboards. Text: `--ok` #166534, `--warn-ink` #8A5A00, `--danger-ink` #A32619, `--info-ink` #1E4F9C. Soft panel: `--ok-bg`, `--warn-bg`, `--danger-bg`, `--info-bg`. Border: `--ok-line`, `--warn-line`, `--danger-line`. Plain dots, bars and icons use `--ok`, `--warn` #D97706, `--danger` #DC2626, `--info` #2563EB.
-- **On dark surfaces:** `--peach` #FF8A3D (orange text), `--dark-card` #161616, `--dark-line` #262626, `--on-dark-muted` #9A9B9D.
+- **On dark surfaces:** `--peach` #FF8A3D (orange text), `--dark-card` #161616, `--dark-line` #262626, `--on-dark-muted` #9A9B9D, `--danger-on-dark` #FF6B5E and `--ok-on-dark` #4ADE80 (a loss and a saving figure on dark, the home calculator).
 - **Knowledge Hub types** use one map, `src/lib/typeColors.js`, shared by the list and the detail page.
 - Need a new colour? Add a token to `:root` first, then use it. Typing a hex that is not in `:root` fails the check.
 

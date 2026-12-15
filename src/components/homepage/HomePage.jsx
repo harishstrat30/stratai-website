@@ -3,16 +3,13 @@ import { AUDIT_HREF } from '@/lib/nav'
 import { HOME_CSS } from './styles'
 import { Sample } from './Samples'
 import MapPin from '../ui/MapPin'
-import Calculator from './Calculator'
+import HeroCard from './HeroCard'
 import HeroBackdrop from './HeroBackdrop'
 import { AuditForm } from './AuditForms'
-import BookAuditForm from '../ui/BookAuditForm'
-import { BOOK_AUDIT_CSS } from '../ui/bookAuditStyles'
 import {
-  CALC_CTA,
   PHONE_DISPLAY, PHONE_TEL, EMAIL, WHATSAPP, ADDRESS_LINES, MAP_SRC, MAP_LINK,
-  HERO, GLANCE, STATS, CLIENTS, DIFFERENT, SOLUTIONS, INDUSTRIES, SERVICES, HOW, CASES, REVIEWS, TEAM,
-  LOCATION, HUB, FAQ, AUDIT, CALC,
+  HERO, HERO_CHIPS, HERO_SHIPPED, HERO_PROOF, GLANCE, STATS, CLIENTS, DIFFERENT, SOLUTIONS, INDUSTRIES, SERVICES, HOW, CASES, REVIEWS, TEAM,
+  LOCATION, HUB, FAQ, AUDIT,
 } from './content'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
@@ -28,7 +25,16 @@ function Head({ eyebrow, h2, p, id }) {
   )
 }
 
+// Outline icons for the four outcome chips (16px, drawn in the chip's orange)
+const CHIP_ICONS = {
+  search: <><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.6-4.6M11 8.5v5M8.5 11h5" /></>,
+  gauge: <><path d="M4 17a8 8 0 1116 0" /><path d="M12 17l3.6-5" /></>,
+  cart: <><circle cx="9" cy="20" r="1.4" /><circle cx="17" cy="20" r="1.4" /><path d="M3 4h2.5l2.2 11h10.2l2-8H6.4" /></>,
+  trend: <><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></>,
+}
+
 function Hero() {
+  const trusted = CLIENTS.slice(0, 4).map(c => c.name)
   return (
     <section className="hp-herodark" aria-labelledby="hp-h1">
       <HeroBackdrop />
@@ -43,36 +49,56 @@ function Hero() {
         <div className="hp-hero-grid">
           <div className="hp-hero-main">
             <p className="hp-eyebrow">{HERO.eyebrow}</p>
-            <h1 className="hp-h1" id="hp-h1">AI that shows up in your <em>P&amp;L.</em></h1>
-            <p className="hp-tag">{HERO.tagline}</p>
-            <p className="hp-lead"><b>StratAI</b> {HERO.body}</p>
-          </div>
-          {/* the audit form and the "talk now" links stay together in the right column and follow the page while the calculator is read */}
-          <div className="hp-hero-side">
-            <BookAuditForm source="homepage" subject="Homepage" />
-            <p className="hp-talk">
-              <span>Prefer to talk now?</span>
-              <a href={PHONE_TEL} className="hp-a">Call {PHONE_DISPLAY}</a>
-              <a href={WHATSAPP} className="hp-a" {...ext}>Chat on WhatsApp</a>
-              <Link href="/case-studies/" className="hp-a">See case studies</Link>
-            </p>
-            {/* fills the space under the form and leads to the calculator band further down the page */}
-            <a href="#savings-calculator" className="hp-ccta">
-              <span className="hp-ccta-k">{CALC_CTA.kicker}</span>
-              <b>{CALC_CTA.h}</b>
-              <span className="hp-ccta-p">{CALC_CTA.p}</span>
-              <span className="hp-ccta-go">{CALC_CTA.link}</span>
-            </a>
-          </div>
-          {/* the facts box reads top to bottom, one fact per row, under the headline */}
-          <section className="hp-glance" aria-labelledby="hp-glance-h">
-            <h2 id="hp-glance-h">StratAI at a glance</h2>
-            <dl>
-              {GLANCE.map(([k, v, href]) => (
-                <div key={k}><dt>{k}</dt><dd>{href ? <Link href={href}>{v}</Link> : v}</dd></div>
+            <h1 className="hp-h1" id="hp-h1">AI that shows up <span className="hp-nw">in your <em>P&amp;L.</em></span></h1>
+            <p className="hp-lead"><b>{HERO.lead}</b> {HERO.body}</p>
+            <ul className="hp-chips">
+              {HERO_CHIPS.map(c => (
+                <li key={c.t}>
+                  <Link href={c.href} className="hp-chip">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{CHIP_ICONS[c.icon]}</svg>
+                    {c.t}
+                  </Link>
+                </li>
               ))}
-            </dl>
-          </section>
+            </ul>
+            <p className="hp-shiplabel">{HERO_SHIPPED.label}</p>
+            <ul className="hp-ship">
+              {HERO_SHIPPED.items.map(s => (
+                <li key={s.n}>
+                  <b>{s.n}</b>
+                  <span>{s.t} · <Link href={s.href}>{s.tag}</Link></span>
+                </li>
+              ))}
+            </ul>
+            <p className="hp-proof">
+              {HERO_PROOF.map(([n, l], i) => <span key={l}>{i > 0 && ' · '}<b>{n}</b> {l}</span>)}
+            </p>
+            <Link href="/claude-partner/" className="hp-pbadge"><i aria-hidden="true" />Anthropic Registered Partner</Link>
+            <p className="hp-trust">Trusted by {trusted.map((n, i) => <span key={n}>{i > 0 && ' · '}<b>{n}</b></span>)}</p>
+          </div>
+          {/* the rejection calculator and the free-audit form, joined in one card */}
+          <div className="hp-hero-side">
+            <HeroCard />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// "StratAI at a glance": the facts box for readers and AI search engines. It sat inside the hero until the hero was rebuilt on
+// 2026-12-15; it now has its own band under the client logos.
+function Glance() {
+  return (
+    <section className="hp-white hp-glance-sec" aria-labelledby="hp-glance-h">
+      <div className="hp-wrap">
+        <div className="hp-glance">
+          <h2 id="hp-glance-h">StratAI at a glance</h2>
+          <dl>
+            {GLANCE.map(([k, v, href]) => (
+              <div key={k}><dt>{k}</dt><dd>{href ? <Link href={href}>{v}</Link> : v}</dd></div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
@@ -186,20 +212,6 @@ function Industries() {
           ))}
         </div>
         <div className="hp-more"><Link href="/industries/" className="hp-a">{INDUSTRIES.all}</Link></div>
-      </div>
-    </section>
-  )
-}
-
-// The savings calculator, moved out of the hero: its own dark band between Industries and Services
-function CalcBand() {
-  return (
-    <section className="hp-dark hp-sec" id="savings-calculator" aria-labelledby="hp-calcband">
-      <div className="hp-wrap hp-calcband-in">
-        <div>
-          <Head eyebrow={CALC.eyebrow} h2={CALC.h2} p={CALC.p} id="hp-calcband" />
-        </div>
-        <Calculator />
       </div>
     </section>
   )
@@ -427,14 +439,14 @@ function Audit() {
 export default function HomePage({ team = [], covers = {} }) {
   return (
     <div className="hp">
-      <style dangerouslySetInnerHTML={{ __html: HOME_CSS + BOOK_AUDIT_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: HOME_CSS }} />
       <Hero />
       <Stats />
       <Clients />
+      <Glance />
       <Different />
       <Solutions />
       <Industries />
-      <CalcBand />
       <Services />
       <How />
       <Cases />
