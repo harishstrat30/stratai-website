@@ -17,7 +17,8 @@ function isShortsUrl(url) {
   return /youtube\.com\/shorts\//.test(url || '')
 }
 
-export default function YouTubeFacade({ url, title = 'Client testimonial video' }) {
+// `shortsWidth` is the widest a vertical video may be (260px by default; the testimonials page asks for a little more).
+export default function YouTubeFacade({ url, title = 'Client testimonial video', shortsWidth = 260 }) {
   const [playing, setPlaying] = useState(false)
   const [vimeoThumb, setVimeoThumb] = useState(null)
 
@@ -44,7 +45,7 @@ export default function YouTubeFacade({ url, title = 'Client testimonial video' 
   const thumbSrc = ytId ? `https://img.youtube.com/vi/${ytId}/maxresdefault.jpg` : vimeoThumb
 
   const frameStyle = isShorts
-    ? { width: '100%', maxWidth: '260px', aspectRatio: '9/16', margin: '0 auto' }
+    ? { width: '100%', maxWidth: `${shortsWidth}px`, aspectRatio: '9/16', margin: '0 auto' }
     : { width: '100%', aspectRatio: '16/9' }
 
   if (playing) {

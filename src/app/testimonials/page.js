@@ -52,11 +52,13 @@ export default async function TestimonialsPage({ searchParams }) {
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
+      {/* the same page column as the header and every other page: 1232px of content, 24px sides (18px on a phone) */}
+      <style>{`.tm-in{max-width:1280px;margin:0 auto;padding:0 24px}@media (max-width:640px){.tm-in{padding:0 18px}}`}</style>
       <div style={{ padding: 'var(--sec-y) 0 var(--sec-y-sm)', background: 'var(--bg-dark)' }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 24px' }}>
+        <div className="tm-in">
           <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '12px' }}>CLIENT VOICES</div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h1)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.1, color: '#fff', marginBottom: '18px' }}>
-            What our clients<br />say.
+            What our clients <span style={{ color: 'var(--orange)' }}>say.</span>
           </h1>
           <p style={{ color: 'rgba(255,255,255,.82)', fontSize: '17px', maxWidth: '520px', lineHeight: '1.65' }}>
             Video, audio, and written testimonials from manufacturing leaders who put StratAI's AI Advantage Systems to work.
@@ -66,7 +68,7 @@ export default async function TestimonialsPage({ searchParams }) {
 
       {/* Filter bar — same ?type= pattern as Knowledge Hub */}
       <div style={{ borderBottom: '1px solid var(--border)', background: 'var(--bg)', position: 'sticky', top: '67px', zIndex: 100 }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '12px 24px', display: 'flex', gap: '4px', overflowX: 'auto' }}>
+        <div className="tm-in" style={{ paddingTop: '12px', paddingBottom: '12px', display: 'flex', gap: '4px', overflowX: 'auto' }}>
           {TYPE_TABS.map(t => {
             const active = type === t.key
             return (
@@ -82,11 +84,11 @@ export default async function TestimonialsPage({ searchParams }) {
         </div>
       </div>
 
-      <div style={{ padding: '64px 0' }}>
+      <div style={{ padding: '40px 0 var(--sec-y-sm)' }}>
         <TestimonialsPageGrid testimonials={testimonials} featured={featured} />
 
         {totalPages > 1 && (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', marginTop: '56px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '14px', marginTop: '40px' }}>
             {page > 1 && (
               <Link href={buildHref({ type, page: page - 1 })} style={{ padding: '8px 20px', border: '1px solid var(--border)', borderRadius: 'var(--r-btn)', fontSize: 'var(--fs-small)', color: 'var(--text2)', textDecoration: 'none' }}>
                 ← PREV
