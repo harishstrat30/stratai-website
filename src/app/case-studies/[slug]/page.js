@@ -5,17 +5,19 @@ import { polishHtml, polishText } from '@/lib/textFixes'
 import { fitMeta } from '@/lib/seoFit'
 import { harmonizeStyles } from '@/components/blog/prepareHtml'
 import { caseStudySchema, blogPostSchema, breadcrumbSchema, faqSchema, serializeSchema } from '@/lib/schema'
-import { getContentImages, supabase as sb } from '@/lib/supabase'
+import { supabase as sb, getTestimonials } from '@/lib/supabase'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import AuthorBlock from '@/components/ui/AuthorBlock'
 import DiagnosticForm from '../DiagnosticForm'
 import { CS_CSS, mono, display, orangeLink, CaseCard, firstSentence, caseCover } from '../shared'
 import { attachCovers } from '../covers'
-import { withClient } from '../clients'
+import { withClient, CLIENTS } from '../clients'
+import ClientVideo, { CLIENT_VIDEO_CSS } from '../ClientVideo'
 import { WHATSAPP_HREF, POST_CASES } from '../content'
 import { CASE_STRUCTURE, buildFallback } from '../structure'
-import { SECTIONS_CSS, CaseParts, Scoreboard, ChapterBar, visibleParts } from '../Sections'
+import { CASE_FAQS, withoutFaqSection } from '../faqs'
+import { SECTIONS_CSS, CaseParts, Scoreboard, ChapterBar, KeyTakeaways, visibleParts } from '../Sections'
 
 export async function generateStaticParams() {
   const { data } = await sb.from('case_studies').select('slug').eq('status','published')
@@ -31,6 +33,9 @@ const CASE_STUDIES_SEO = {
     title: 'Manufacturing AI Case Study — Measurable P&L Impact for Mid-Market Manufacturer | StratAI™',
     description: 'StratAI case study: how a mid-market manufacturer achieved measurable P&L impact through AI implementation across quality, throughput, and procurement operations.',
   },
+  // NOTE: the four client case studies (Symphony, jewellery, Tirupur, B-ARM) are NOT listed here any more. Their meta title and description
+  // were written into the CMS on 2026-12-15 (case_studies / posts `meta_title`, `meta_description`), so the CMS is the single source.
+  // An entry in this table beats the CMS, so do not add one for a page that is edited in the CMS.
 }
 
 async function getCaseStudyFull(slug) {
@@ -108,30 +113,34 @@ const CSD_CSS = `
 .csd-hero-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-card);border:1px solid var(--border2);box-shadow:0 18px 44px rgba(0,0,0,.14)}
 .csd-narrow{max-width:860px;margin:0 auto}
 .csd-narrow .csd-story{margin:0}
-.csd-takeaway{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--orange-border);border-radius:var(--r-card);background:var(--orange-light)}
 .csd-prose{max-width:760px}
 .csd-prose h2{margin-top:2.4rem}
+.csd-faq{margin:0 0 40px;scroll-margin-top:140px}
+.csd-faq h2{font-family:var(--font-display);font-size:var(--fs-h2-article);font-weight:600;line-height:1.2;color:var(--text);margin:0 0 20px}
+.csd-faq-list{display:flex;flex-direction:column;gap:12px}
+.csd-faq-item{border:1px solid var(--border);border-radius:var(--r-card);background:var(--bg);padding:18px 22px}
+.csd-faq-item summary h3{font-family:inherit;font-size:var(--fs-body);font-weight:600;line-height:1.4;letter-spacing:normal;color:var(--text);margin:0}
+.csd-faq-item p{font-size:var(--fs-card);line-height:1.7;color:var(--text2);margin:12px 0 0}
 `
 
-function Label({ children }) {
-  return <div style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', marginBottom: '12px' }}>{children}</div>
-}
-
 export default async function CaseStudyPage({ params }) {
-  const [cs, allCS] = await Promise.all([
+  const [cs, allCS, videoTestimonials] = await Promise.all([
     getAnyCaseStudy(params.slug),
     getAllCaseStudies(),
+    // the published video testimonials of the CMS; this page keeps the one that belongs to its client (see ../clients.js and ../ClientVideo.jsx)
+    getTestimonials({ type: 'video', limit: 50 }).then(r => r.testimonials).catch(() => []),
   ])
   if (!cs) notFound()
+  const videoMatch = CLIENTS[cs.slug]?.testimonial
+  const clientVideo = videoMatch ? videoTestimonials.find(t => t.video_url && videoMatch.test(t.company || '')) : null
 
-  const images = cs.id ? await getContentImages(cs.__fromPost ? 'post' : 'case_study', cs.id).catch(() => []) : []
   const kpis   = Array.isArray(cs.kpis) ? cs.kpis : []
   // The six-part structure (client industry, problem, solution, process, results, impact), see ../structure.js.
   const structure = CASE_STRUCTURE[cs.slug] || buildFallback(cs, kpis)
   const parts     = visibleParts(structure)
   // A structure entry may replace CMS fields that do not match the project's own text (see `override` in structure.js).
   const ov = structure.override || {}
-  const view = { ...cs, summary: ov.intro ?? cs.summary, tags: ov.tags ?? cs.tags, key_takeaways: ov.takeaways ?? cs.key_takeaways, faqs: ov.faqs ?? cs.faqs, kpis: structure.hideKpis ? [] : cs.kpis, ...(structure.override ? { short_answer: null } : {}) }
+  const view = { ...cs, summary: ov.intro ?? cs.summary, tags: ov.tags ?? cs.tags, key_takeaways: ov.takeaways ?? cs.key_takeaways, faqs: CASE_FAQS[cs.slug] ?? ov.faqs ?? cs.faqs, kpis: structure.hideKpis ? [] : cs.kpis, ...(structure.override ? { short_answer: null } : {}) }
   const tags   = Array.isArray(view.tags) ? view.tags : []
   const related = allCS.filter(c => c.slug !== cs.slug).slice(0, 3)
   const faqs          = Array.isArray(view.faqs) ? view.faqs : []
@@ -161,7 +170,7 @@ export default async function CaseStudyPage({ params }) {
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeSchema(s) }} />
       ))}
-      <style dangerouslySetInnerHTML={{ __html: CS_CSS + CSD_CSS + SECTIONS_CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: CS_CSS + CSD_CSS + SECTIONS_CSS + (clientVideo ? CLIENT_VIDEO_CSS : '') }} />
       <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
         {/* ── HERO ─────────────────────────────────────────────────── */}
@@ -192,64 +201,51 @@ export default async function CaseStudyPage({ params }) {
 
         {/* ── RESULTS FIRST: scoreboard across the hero edge, then the sticky chapter bar ── */}
         <Scoreboard items={scoreboard} />
+
+        {/* ── KEY TAKEAWAYS: above 01 Client industry (owner request 2026-12-15), same side-heading layout as the six parts ── */}
+        <KeyTakeaways items={keyTakeaways} />
+
         <ChapterBar parts={parts} />
 
         {/* ── THE SIX PARTS: one full-width band each (content in ../structure.js) ── */}
         <CaseParts structure={structure} parts={parts} />
 
-        {/* ── GALLERY, QUESTIONS, KEY TAKEAWAYS AND THE FULL WRITE-UP ── */}
+        {/* ── THE CLIENT'S VIDEO TESTIMONIAL (owner request 2026-12-17): a cream band after 06 Business impact, before the questions.
+            Shown only when the CMS has a published video testimonial for this client. ── */}
+        {clientVideo && <ClientVideo testimonial={clientVideo} client={cs.client} />}
+
+        {/* ── QUESTIONS AND THE FULL WRITE-UP (the key takeaways now sit above the six parts) ── */}
         <section style={{ padding: 'var(--sec-y) 0 40px' }}>
           <div className="cs-wrap csd-narrow">
 
-            {images.length > 0 && (
-              <div style={{ marginBottom: '56px' }}>
-                <Label>Project gallery</Label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(240px,1fr))', gap: '12px' }}>
-                  {images.map(img => (
-                    <div key={img.id} style={{ border: '1px solid var(--border)', borderRadius: 'var(--r-card)', overflow: 'hidden' }}>
-                      <img src={img.public_url} alt={img.alt_text || ''} style={{ width: '100%', aspectRatio: '4/3', objectFit: 'cover', display: 'block' }} />
-                      {img.caption && <div style={{ padding: '8px 12px', fontSize: '12px', color: 'var(--text2)', background: 'var(--bg2)' }}>{img.caption}</div>}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* The "Project gallery" (the images the CMS attaches to a case study) was removed on 2026-12-15 at the owner's request; only the
+                Symphony page had any (a hero card and a checklist card). The images are still in the database, they are just not shown. */}
 
-            {faqs.length > 0 && !cs.__fromPost && (
-              <div style={{ marginBottom: '40px' }}>
-                <h2 style={{ ...display, fontSize: 'var(--fs-h2-article)', fontWeight: 600, margin: '0 0 20px', color: 'var(--text)' }}>Questions about this project</h2>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {/* FAQ (owner request 2026-12-17): the card look the site already had ("Questions about this project", the first card open and a
+                ▶/▼ marker, see .cs-faq in ../shared.jsx), now on every case study including the blog-backed Symphony one. The markup is the
+                heading outline the owner asked for: h2 for the section, an h3 for each question (inside the clickable row) and a paragraph for
+                each answer. A closed card keeps its answer in the HTML, so search engines read every answer. Text lives in ../faqs.js; a case
+                study without an entry there shows the `faqs` of its CMS row. The same list feeds the FAQPage data above. */}
+            {faqs.length > 0 && (
+              <section id="faq" className="csd-faq" aria-labelledby="faq-h">
+                <h2 id="faq-h">Questions about this project</h2>
+                <div className="csd-faq-list">
                   {faqs.map((f, i) => (
-                    <details key={i} className="cs-faq" open={i === 0} style={{ border: '1px solid var(--border)', borderRadius: 'var(--r-card)', background: 'var(--bg)', padding: '18px 22px' }}>
-                      <summary style={{ fontWeight: 600, fontSize: '16px', color: 'var(--text)' }}>{f.question}</summary>
-                      <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'var(--text2)', margin: '12px 0 0' }}>{f.answer}</p>
+                    <details key={i} className="cs-faq csd-faq-item" open={i === 0}>
+                      <summary><h3>{f.question}</h3></summary>
+                      <p>{f.answer}</p>
                     </details>
                   ))}
                 </div>
-              </div>
+              </section>
             )}
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              {keyTakeaways.length > 0 && (
-                <details className="csd-story">
-                  <summary>Key takeaways</summary>
-                  <div className="csd-story-body">
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '14px' }}>
-                      {keyTakeaways.map((t, i) => (
-                        <div key={i} className="csd-takeaway">
-                          <span style={{ ...mono, fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', marginTop: '2px' }}>{String(i + 1).padStart(2, '0')}</span>
-                          <span style={{ fontSize: '15px', lineHeight: 1.65, color: 'var(--text2)' }}>{t}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </details>
-              )}
               {cs.content?.html && (
                 <details className="csd-story">
                   <summary>Full write-up</summary>
                   <div className="csd-story-body">
-                    <div className="prose csd-prose" dangerouslySetInnerHTML={{ __html: polishHtml(harmonizeStyles(rewriteInternalLinks(cs.content.html))) }} />
+                    <div className="prose csd-prose" dangerouslySetInnerHTML={{ __html: polishHtml(harmonizeStyles(rewriteInternalLinks(faqs.length > 0 ? withoutFaqSection(cs.content.html) : cs.content.html))) }} />
                   </div>
                 </details>
               )}

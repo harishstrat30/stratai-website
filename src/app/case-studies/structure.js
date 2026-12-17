@@ -261,7 +261,7 @@ export const CASE_STRUCTURE = {
   // short_answer names Precot), while its challenge, solution and story describe this client's chatbot and CRM
   // project. Those figures are not shown as this client's results: `hideKpis` drops the tiles and `override`
   // replaces the mismatched CMS fields with text taken from this project's own story. Remove `override` and
-  // `hideKpis` once the CMS row has been corrected.
+  // `hideKpis` once the CMS row has been corrected. (This case study's FAQs are written in faqs.js, which wins over the CMS ones.)
   'ai-ecommerce-customer-intelligence-automation': {
     basis: 'reported',
     basisNote: 'Outcomes reported · no figures published',

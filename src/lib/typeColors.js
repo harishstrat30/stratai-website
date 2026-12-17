@@ -4,6 +4,8 @@
 export const TYPE_COLORS = {
   blog: '#FD6907',
   checklist: '#8A5A00',
+  handbook: '#1E4F9C',      // card on the Knowledge Hub page that links to the AI Handbook
+  testimonial: '#166534',   // card on the Knowledge Hub page that links to Testimonials
   ebook: '#2563EB',
   podcast: '#166534',
   template: '#262626',

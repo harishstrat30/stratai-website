@@ -58,6 +58,12 @@ function Hero({ d }) {
   )
 }
 
+// "37.5% vs 5.3%": the "vs" is set smaller and in orange, as on the Industries hub cards
+const bigNumber = n => {
+  const parts = n.split(' vs ')
+  return parts.length === 2 ? <>{parts[0]} <i>vs</i> {parts[1]}</> : n
+}
+
 function Numbers({ d: { NUMBERS: N } }) {
   return (
     <section className="sp-paper sp-sec" aria-labelledby="ip-numbers">
@@ -65,7 +71,7 @@ function Numbers({ d: { NUMBERS: N } }) {
         <div className="ip-numhead">
           <Head eyebrow={N.eyebrow} h2={N.h2} id="ip-numbers"><p className="ip-p"><Pieces list={N.p} /></p></Head>
         </div>
-        <ul className="ip-nums">{N.items.map(([n, l, src]) => <li key={n}><b>{n}</b><span><Pieces list={l} /></span>{src && <em className="ip-sn">Source: <SrcLink s={src} /></em>}</li>)}</ul>
+        <ul className="ip-nums">{N.items.map(([n, l, src]) => <li key={n}><b>{bigNumber(n)}</b><span><Pieces list={l} /></span>{src && <em className="ip-sn">Source: <SrcLink s={src} /></em>}</li>)}</ul>
         {N.note && <p className="ip-fn"><Pieces list={N.note} /></p>}
       </div>
     </section>

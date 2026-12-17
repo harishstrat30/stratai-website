@@ -8,7 +8,7 @@
 // Only the rows that MOVE a page are listed here. The sheet's "slash added" rows need no entry: the closing-slash
 // rule in the middleware covers them. Keys are lowercase addresses without the closing slash; targets are final.
 
-import { AUDIT_HREF } from './nav'
+import { AUDIT_HREF, SHOW_TEMPLATES } from './nav'
 
 export const REDIRECTS = {
   '/about': '/about-us/',
@@ -80,6 +80,14 @@ export function finalInternalHref(href) {
       const qs = params.toString()
       return base + r.to + (qs ? '?' + qs : '') + hash
     }
+  }
+
+  // Templates are hidden (SHOW_TEMPLATES in nav.js): a link to the Templates filter goes to the Knowledge Hub itself, so a reader
+  // is not sent through a redirect. Only links shown on pages are rewritten; the redirect sheet rows and the middleware are not touched.
+  if (!SHOW_TEMPLATES && key === '/knowledge-hub' && params.get('type') === 'template') {
+    params.delete('type')
+    const qs = params.toString()
+    return base + '/knowledge-hub/' + (qs ? '?' + qs : '') + hash
   }
 
   if (CLAUDE_SOLUTION_PATH.test(key)) return base + '/claude-solutions/' + query + hash

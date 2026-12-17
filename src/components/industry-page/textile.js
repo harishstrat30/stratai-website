@@ -5,8 +5,13 @@
 // placeholder Precot quote in the case study block. Written here, not in the PDF: the problem / data / AI / metric panels of the six process
 // stages the PDF does not show open (it shows "04 · Speed frame & ring frame" only), the middle readiness messages, and the options of the
 // "Installed spindles" field. The PDF's two em dashes in one FAQ answer ("Coimbatore — in India's largest spinning cluster — and works") are
-// commas here, because the copy style sheet allows one em dash per paragraph. Source 8 (Tamil Nadu textile policy) is listed in the PDF but
-// not linked from any line, so it is listed here without a [8] link. The calculator figures come from SITRA's table (all mills' average
+// commas here, because the copy style sheet allows one em dash per paragraph.
+// Sources (2026-12-17, owner: "remove the sources, just interlink with the content"): the page has no separate Sources list and no [n]
+// markers any more. The PDF's eight numbered sources are links inside the sentences they back (the addresses are in SRC below), the way
+// the page already links "SAP and the shop floor". Source 8 (Tamil Nadu textile policy) was listed in the PDF but linked from no line; I
+// read its text and it states "46% of Spinning capacity" for Tamil Nadu (section 1, and again in 7.1), so it is linked from "spinning
+// capacity" in the first number and nowhere else: it gives 2,013 of 3,376 mills (not the 1,861 of Apparel Resources) and calls
+// Coimbatore the hub for yarn, not India's largest cluster. The calculator figures come from SITRA's table (all mills' average
 // Rs 5,140 and top 20% Rs 9,850 contribution per spindle per year, 14.0% and 21.0% of yarn sales, wages 10.0% and 7.3%): checked against the
 // e-Techletter itself, 38th CPQ study, April to June 2024.
 
@@ -15,6 +20,18 @@ export const PATH = '/industries/textile-spinning/'
 export const NAME = 'Textile spinning'
 export const SOURCE = 'industries-textile-spinning'
 export const PAGE_LABEL = 'Textile spinning industry page'
+
+// Where each claim on the page comes from. A claim links to its source from inside the sentence (outside pages open in a new tab).
+const SRC = {
+  mills: 'https://apparelresources.com/?p=307154',                       // Apparel Resources: Tamil Nadu spinning mills (2026)
+  tnGov: 'https://tntextiles.tn.gov.in/wp-content/uploads/2024/04/TT-Conference-Book.pdf',   // Government of Tamil Nadu, Dept. of Handlooms & Textiles: Technical Textiles Conference Book (2024)
+  citi: 'https://www.pulse.bot/manufacturing/news/textile-body-urges-inclusion-of-spinning-segment-in-teem-to-boost-competitiveness-ab72bb19-b534-4bc2-95e7-9d32790bb3ad/',   // CITI-commissioned report, via Pulse / KNN India (2026)
+  icra: 'https://www.icra.in/Rating/GetRatingMethodologyFile/382~Textiles%20(Spinning),%20Rating%20Methodology,%20Sep%202015%20(Archived).pdf',   // ICRA: Textiles (Spinning) rating methodology
+  sitra: 'https://sitra.org.in/wp-content/uploads/2025/07/Etechletter-Jan2024b.pdf',   // SITRA e-Techletter: Fibre to yarn conversion cost in 2024
+  cpq: 'https://www.slideshare.net/slideshow/cost-control-in-spinning-mills-datasmppt/266394057',   // Cost control in spinning mills (based on SITRA CPQ studies)
+  precot: '/claude-partner/',                                            // StratAI: Precot deployment
+  policy: 'https://tntextiles.tn.gov.in/wp-content/uploads/filr/12550/Tamilnadu%20new%20integrated%20textile%20policy%202019.pdf',   // Tamil Nadu New Integrated Textile Policy 2019
+}
 
 export const META = {
   title: 'AI for Textile Spinning Mills | Yarn Quality & OEE | StratAI',
@@ -30,8 +47,9 @@ export const HERO = {
   h1: ['Your spindles already hold the margin. ', 'AI finds it.'],
   sub: 'AI for textile spinning mills in Tamil Nadu and across India — yarn quality, ring frame OEE, power per kg and cotton buying.',
   lead: [
-    { b: 'In SITRA’s 2024 inter-mill study, the top 20% of spinning mills earned about twice the contribution per spindle of the average mill' },
-    { r: 5 },
+    { b: 'In ' },
+    ['SITRA’s 2024 inter-mill study', SRC.sitra],
+    { b: ', the top 20% of spinning mills earned about twice the contribution per spindle of the average mill' },
     '. StratAI builds AI systems from your Uster, ring frame, ERP and cotton data that close that gap — one P&L line at a time.',
   ],
   stats: [
@@ -58,11 +76,11 @@ export const NUMBERS = {
   h2: 'Textile spinning in India and Tamil Nadu: the facts',
   p: ['Coimbatore and the Tiruppur–Erode–Dindigul belt spin a large share of India’s cotton yarn. The pressure on these mills is real: idle spindles, older machines and cotton that takes most of every rupee.'],
   items: [
-    ['46%', ['of India’s spinning capacity is in Tamil Nadu — 1,861 of the country’s 3,376 spinning mills', { r: 1 }]],
-    ['#1', ['Coimbatore is India’s largest spinning cluster, per the Government of Tamil Nadu', { r: 2 }]],
-    ['~25%', ['of India’s installed spindles are estimated to be idle', { r: 3 }]],
-    ['26%', ['of India’s spindles are modern, against a 33% global average and 40% in China', { r: 3 }]],
-    ['~⅔', ['of a spinning mill’s revenue goes on fibre — the biggest cost by far', { r: 4 }]],
+    ['46%', ['of India’s ', ['spinning capacity', SRC.policy], ' is in Tamil Nadu — ', ['1,861 of the country’s 3,376 spinning mills', SRC.mills]]],
+    ['#1', ['Coimbatore is India’s largest spinning cluster, per ', ['the Government of Tamil Nadu', SRC.tnGov]]],
+    ['~25%', ['of India’s installed spindles are ', ['estimated to be idle', SRC.citi]]],
+    ['26%', ['of India’s ', ['spindles are modern', SRC.citi], ', against a 33% global average and 40% in China']],
+    ['~⅔', ['of a spinning mill’s ', ['revenue goes on fibre', SRC.icra], ' — the biggest cost by far']],
   ],
 }
 
@@ -71,16 +89,16 @@ export const MARGIN = {
   h2: 'Why do two mills spinning the same count earn such different margins?',
   lead: 'Because margin in spinning is decided by small numbers repeated millions of times — a fraction of a percent of waste, a few end breaks per hundred spindle-hours, a few paise of power per kilo.',
   bullets: [
-    [{ b: 'Fibre ' }, 'is about two-thirds of revenue', { r: 4 }, ', so a better cotton mixing decision moves more money than any other.'],
-    [{ b: 'Power ' }, 'is the largest part of conversion cost, at up to about 15% of sales turnover', { r: 6 }, '.'],
-    [{ b: 'Even packing counts: ' }, '10 paise less per kg of yarn saves about ₹3 lakh a year in a 30,000-spindle mill', { r: 6 }, '.'],
+    [{ b: 'Fibre ' }, 'is about ', ['two-thirds of revenue', SRC.icra], ', so a better cotton mixing decision moves more money than any other.'],
+    [{ b: 'Power ' }, 'is the largest part of conversion cost, at ', ['up to about 15% of sales turnover', SRC.cpq], '.'],
+    [{ b: 'Even packing counts: ' }, '10 paise less per kg of yarn saves ', ['about ₹3 lakh a year in a 30,000-spindle mill', SRC.cpq], '.'],
   ],
   after: ['Your mill already records most of these numbers — in Uster reports, ring frame logs, the EB meter and SAP. AI connects them so the gap is visible every shift, not at month-end.'],
   chart: {
-    title: ['Contribution per spindle per year', { r: 5 }],
+    title: ['Contribution per spindle per year'],
     rows: [['Average mill', 5140, '₹5,140', false], ['Top 20% of mills', 9850, '₹9,850', true]],
     minis: [['Contribution, % of yarn sales', '14%', '21%'], ['Wages, % of yarn sales', '10%', '7.3%']],
-    notes: ['Average vs top-20% mills in SITRA’s inter-mill conversion-cost study.'],
+    notes: [['Average vs top-20% mills in ', ['SITRA’s inter-mill conversion-cost study', SRC.sitra], '.']],
   },
 }
 
@@ -88,7 +106,7 @@ export const CALC = {
   kind: 'textile',
   eyebrow: 'Calculator',
   h2: 'What is the margin gap worth at your mill?',
-  p: ['Move the sliders to your spindleage and your mill’s contribution per spindle. We compare it with SITRA’s top-20% benchmark of ₹9,850 per spindle per year', { r: 5 }, '.'],
+  p: ['Move the sliders to your spindleage and your mill’s contribution per spindle. We compare it with ', ['SITRA’s top-20% benchmark of ₹9,850 per spindle per year', SRC.sitra], '.'],
   p2: ['Don’t know your contribution per spindle? Most mills don’t track it monthly — it is one of the first numbers the free audit gives you.'],
   button: 'Get my real number in the audit',
 }
@@ -152,7 +170,7 @@ export const SOLUTIONS = {
 export const CASE = {
   eyebrow: 'Case study · Precot',
   h2: 'How a listed cotton spinner runs AI in production',
-  p: [{ b: 'Precot, a listed cotton spinning and value-added textiles company, runs StratAI systems in day-to-day production.' }, { r: 7 }],
+  p: [{ b: 'Precot, a listed cotton spinning and value-added textiles company, runs ' }, ['StratAI systems in day-to-day production', SRC.precot], { b: '.' }],
   bullets: [
     [{ b: 'Email intelligence ' }, 'across more than 1 lakh customer and supplier emails.'],
     [{ b: 'Procurement AI ' }, 'that identified ₹1 crore in annual savings.'],
@@ -283,13 +301,4 @@ export const OTHERS = {
   all: ['All industries', '/industries/'],
 }
 
-export const SOURCES = [
-  ['Apparel Resources — Tamil Nadu spinning mills (2026)', 'https://apparelresources.com/?p=307154'],
-  ['Government of Tamil Nadu, Dept. of Handlooms & Textiles — Technical Textiles Conference Book (2024)', 'https://tntextiles.tn.gov.in/wp-content/uploads/2024/04/TT-Conference-Book.pdf'],
-  ['CITI-commissioned report, via Pulse / KNN India (2026)', 'https://www.pulse.bot/manufacturing/news/textile-body-urges-inclusion-of-spinning-segment-in-teem-to-boost-competitiveness-ab72bb19-b534-4bc2-95e7-9d32790bb3ad/'],
-  ['ICRA — Textiles (Spinning) rating methodology', 'https://www.icra.in/Rating/GetRatingMethodologyFile/382~Textiles%20(Spinning),%20Rating%20Methodology,%20Sep%202015%20(Archived).pdf'],
-  ['SITRA e-Techletter — Fibre to yarn conversion cost in 2024', 'https://sitra.org.in/wp-content/uploads/2025/07/Etechletter-Jan2024b.pdf'],
-  ['Cost control in spinning mills (based on SITRA CPQ studies)', 'https://www.slideshare.net/slideshow/cost-control-in-spinning-mills-datasmppt/266394057'],
-  ['StratAI — Precot deployment', '/claude-partner/'],
-  ['Tamil Nadu New Integrated Textile Policy 2019', 'https://tntextiles.tn.gov.in/wp-content/uploads/filr/12550/Tamilnadu%20new%20integrated%20textile%20policy%202019.pdf'],
-]
+// No SOURCES list: the page has no separate Sources section (see the note at the top and SRC above).

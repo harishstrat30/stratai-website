@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase'
-import { INDUSTRIES, HIDDEN_SERVICES } from '@/lib/nav'
+import { INDUSTRIES, HIDDEN_SERVICES, SHOW_TEMPLATES } from '@/lib/nav'
 import { SOLUTION_ORDER } from '@/lib/solutionsData'
 import { servicePublicSlug } from '@/lib/serviceSlugs'
 import { canonicalUrl } from '@/lib/seo'
@@ -23,7 +23,7 @@ export default async function sitemap() {
     published('posts'),
     published('case_studies'),
     published('services'),
-    published('resources', 'slug,updated_at,content'),
+    published('resources', 'slug,updated_at,content,resource_type'),
   ])
 
   const staticPages = [
@@ -56,6 +56,7 @@ export default async function sitemap() {
     // Services taken off the site (HIDDEN_SERVICES) redirect to /services/, so they are not listed.
     ...services.filter(r => !HIDDEN_SERVICES.includes(servicePublicSlug(r.slug))).map(r => entry(`/services/${servicePublicSlug(r.slug)}`, r, 'monthly', 0.8)),
     // Resource pages are placeholders until they have body content; listing empty pages would invite thin-content signals.
-    ...resources.filter(r => r.content).map(r => entry(`/knowledge-hub/${r.slug}`, r, 'monthly', 0.6)),
+    // Template pages are left out while Templates are hidden (SHOW_TEMPLATES in nav.js).
+    ...resources.filter(r => r.content && (SHOW_TEMPLATES || r.resource_type !== 'template')).map(r => entry(`/knowledge-hub/${r.slug}`, r, 'monthly', 0.6)),
   ]
 }

@@ -40,6 +40,8 @@ export const SECTIONS_CSS = `
 .csd-items li + li{border-top:1px solid var(--border)}
 .csd-idx{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--orange-light);border:1px solid var(--orange-border);font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--orange-ink)}
 .csd-items p{margin:0;font-size:15px;line-height:1.7;color:var(--text2)}
+.csd-take{padding:56px 0 0}
+.csd-take .csd-items p{padding-top:3px}
 
 .csd-tag{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:var(--r-pill);border:1px solid var(--border2);background:var(--bg3);font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text2);vertical-align:middle;white-space:nowrap}
 .csd-tag.est{background:var(--orange-light);border-color:var(--orange-border);color:var(--orange-ink)}
@@ -187,6 +189,32 @@ export function Part({ id, n, title, children }) {
           {BLURB[id] && <p>{BLURB[id]}</p>}
         </header>
         <div className="csd-chap-body">{children}</div>
+      </div>
+    </section>
+  )
+}
+
+// "Key takeaways": a band above the six parts, laid out like them (title and one-line description on the left, the list on the right).
+// It has no number because it is not one of the six parts, and it is left out of the chapter bar.
+export function KeyTakeaways({ items }) {
+  if (!Array.isArray(items) || items.length === 0) return null
+  return (
+    <section id="takeaways" className="csd-sec csd-band csd-take" aria-labelledby="takeaways-h">
+      <div className="cs-wrap csd-chap">
+        <header className="csd-chap-head">
+          <h2 id="takeaways-h">Key takeaways</h2>
+          <p>The main points, in short</p>
+        </header>
+        <div className="csd-chap-body">
+          <ol className="csd-items">
+            {items.map((t, i) => (
+              <li key={i}>
+                <span className="csd-idx">{i + 1}</span>
+                <p>{t}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   )

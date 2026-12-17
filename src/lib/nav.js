@@ -6,6 +6,13 @@ export const PHONE_DISPLAY = '+91 89253 13148'
 export const PHONE_TEL = 'tel:+918925313148'
 export const EMAIL = 'hello@stratai.io'
 export const WHATSAPP_HREF = 'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems.'
+// StratAI company page on LinkedIn (footer icon; the round floating buttons were taken off on 2026-12-17, only WhatsApp floats). Address given by the owner on 2026-12-15.
+export const LINKEDIN_HREF = 'https://www.linkedin.com/company/strataiio/posts/?feedView=all'
+// StratAI profile on Instagram (footer icon). Given by the owner on 2026-12-15; the "?bqrl=" part of the
+// pasted link is only a share-tracking tag, so it is left off.
+export const INSTAGRAM_HREF = 'https://www.instagram.com/stratai.io/'
+// StratAI channel on YouTube (footer icon). Given by the owner on 2026-12-17.
+export const YOUTUBE_HREF = 'https://www.youtube.com/@strat_ai'
 // Every "Book your free AI audit" button goes to the booking form on the free audit page (2026-12-08). That page keeps its address,
 // so the visitors and rankings it already has are not lost.
 export const AUDIT_HREF = '/free-ai-audit/#audit'
@@ -68,13 +75,21 @@ export const HOW_WE_WORK = [
   { n: '05', href: '/engagement-model/#measure-expand',    name: 'Measure & Expand',        desc: 'Track P&L impact, then add the next system' },
 ]
 
+// THE TEMPLATES SWITCH (2026-12-17). false = Templates are hidden everywhere on the site: the menu card, the Knowledge Hub
+// filter pill, "Browse by type" card and list, the template pages (/knowledge-hub/<slug>/ answers 404) and the sitemap.
+// The template rows stay in the database (the `resources` table, resource_type 'template'), untouched. To show Templates
+// again, change this to true and nothing else.
+export const SHOW_TEMPLATES = false
+
 // Contact was taken out of this menu on 2 Dec 2026 and Templates added (Contact stays in the footer and behind the "Book your free AI audit" button).
 export const RESOURCES = {
   learn: [
     { href: '/blog/', name: 'Blog', desc: 'AI in manufacturing, explained plainly' },
-    { href: '/knowledge-hub/?type=template', name: 'Templates', desc: 'Ready-to-use frameworks for AI projects' },
+    ...(SHOW_TEMPLATES ? [{ href: '/knowledge-hub/?type=template', name: 'Templates', desc: 'Ready-to-use frameworks for AI projects' }] : []),
     // The AI Handbook lives on its own site (2026-12-14), so it opens in a new tab.
     { href: 'https://handbook.stratai.io/aiagents', name: 'Handbook', desc: 'AI agent use cases for business owners, by department', external: true },
+    // Testimonials added to this menu on 2026-12-17, under the Knowledge Hub.
+    { href: '/testimonials/', name: 'Testimonials', desc: 'What clients say about working with StratAI' },
   ],
 }
 
@@ -87,7 +102,7 @@ export const TOP_MENU = [
   { key: 'claude-zone', label: 'Claude Zone', href: '/claude-solutions/', menu: true, dot: true, match: ['/claude-solutions', '/claude-implementation', '/claude-training', '/claude-partner'] },
   { key: 'case-studies', label: 'Case Studies', href: '/case-studies/', match: ['/case-studies'] },
   { key: 'how-we-work', label: 'How We Work', href: '/engagement-model/', menu: true, match: ['/engagement-model', '/free-ai-audit'] },
-  { key: 'resources',   label: 'Knowledge Hub', href: '/knowledge-hub/',   menu: true, match: ['/knowledge-hub', '/blog'] },
+  { key: 'resources',   label: 'Knowledge Hub', href: '/knowledge-hub/',   menu: true, match: ['/knowledge-hub', '/blog', '/testimonials'] },
 ]
 
 // Page addresses end with a closing slash (/blog/ai-post/), the `match` prefixes do not, so compare without it.

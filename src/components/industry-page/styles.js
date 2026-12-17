@@ -32,8 +32,14 @@ export const INDUSTRY_CSS = MARKETING_CSS + `
 .ip-numhead{max-width:900px}
 .ip-nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;margin:36px 0 0;padding:0;list-style:none}
 .ip-nums li{padding-top:18px;border-top:2px solid var(--text)}
-.ip-nums b{display:block;font-family:var(--font-display);font-size:var(--fs-stat);line-height:1.1;letter-spacing:-.03em}
+.ip-nums b{display:block;font-family:var(--font-display);font-size:clamp(26px,2.2vw,30px);line-height:1.12;letter-spacing:-.03em}
+.ip-nums b i{font-style:normal;font-size:.55em;font-weight:600;color:var(--orange-ink);margin:0 .12em}
 .ip-nums span{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:var(--text2)}
+/* Each figure is three rows (number, caption, source). Where the browser can share the rows between the columns, the captions and the
+   sources start at the same height all along the strip, even when one number needs two lines ("37.5% vs 5.3%"). */
+@supports (grid-template-rows:subgrid){
+  .ip-nums li{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start}
+}
 
 /* margin */
 .ip-two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
@@ -227,7 +233,8 @@ export const INDUSTRY_CSS = MARKETING_CSS + `
 .ip-src li{padding-left:4px}
 
 @media (max-width:1180px){
-  .ip-nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .ip-nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+  .ip-nums li{padding-bottom:28px}
   .ip-five{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ip-myths{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ip-pan{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -240,7 +247,8 @@ export const INDUSTRY_CSS = MARKETING_CSS + `
   .ip-gl{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .ip-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .ip-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .ip-nums li{padding-bottom:24px}
   .ip-five,.ip-myths,.ip-pan,.ip-sl-grid,.ip-out,.ip-cs,.ip-cs.three{grid-template-columns:1fr}
   .ip-ctabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ip-cls{padding:20px 18px 22px}

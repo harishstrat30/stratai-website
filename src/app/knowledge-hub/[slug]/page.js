@@ -5,15 +5,20 @@ import Link from 'next/link'
 import AuthorBlock from '@/components/ui/AuthorBlock'
 import { rewriteInternalLinks } from '@/lib/urlRules'
 import { TYPE_COLORS } from '@/lib/typeColors'
+import { SHOW_TEMPLATES } from '@/lib/nav'
+
+// While the Templates switch (SHOW_TEMPLATES in nav.js) is off, template pages are not built and answer 404.
+// The rows stay in the database.
+const hidden = type => type === 'template' && !SHOW_TEMPLATES
 
 export async function generateStaticParams() {
-  const { data } = await sb.from('resources').select('slug').eq('status','published')
-  return (data || []).map(r => ({ slug: r.slug }))
+  const { data } = await sb.from('resources').select('slug,resource_type').eq('status','published')
+  return (data || []).filter(r => !hidden(r.resource_type)).map(r => ({ slug: r.slug }))
 }
 
 export async function generateMetadata({ params }) {
   const { data } = await sb.from('resources').select('title,excerpt,resource_type,content').eq('slug', params.slug).eq('status','published').single()
-  if (!data) return {}
+  if (!data || hidden(data.resource_type)) return {}
   return withSocial({
     title: { absolute: `${data.title} | StratAI™` },
     description: data.excerpt || '',
@@ -27,7 +32,7 @@ export async function generateMetadata({ params }) {
 
 export default async function HubItemPage({ params }) {
   const { data: raw } = await sb.from('resources').select('*').eq('slug', params.slug).eq('status', 'published').single()
-  if (!raw) notFound()
+  if (!raw || hidden(raw.resource_type)) notFound()
 
   // Normalise resource fields to match the view shape used in the template
   const item = {

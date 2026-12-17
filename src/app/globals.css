@@ -246,6 +246,11 @@ main:focus { outline: none; }
 /* ── Footer links: at least 28px tall (WCAG asks for 24px) so they are easy to tap on a phone ── */
 .ft-link { display: inline-flex; align-items: center; min-height: 28px; }
 .ft-contact { display: flex !important; align-items: center; min-height: 28px; margin-bottom: 0 !important; }
+/* Footer social icons (WhatsApp, LinkedIn, Instagram, YouTube): the picture alone, no box, 40px square, a small lift on hover. */
+.ft-social { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; transition: transform 0.15s ease; }
+.ft-social:hover { transform: scale(1.1); }
+.ft-social img { display: block; width: 40px; height: 40px; }
+@media (prefers-reduced-motion: reduce) { .ft-social { transition: none; } .ft-social:hover { transform: none; } }
 
 /* ── Prose ── */
 .prose { color: var(--text2); font-size: 17px; line-height: 1.75; }

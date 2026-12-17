@@ -66,6 +66,14 @@ async function finalStatus(path) {
 // now redirects to /services/ instead of only gaining a closing slash.
 const CHANGED_AFTER_SHEET = { '/services/autonomous-agent-systems': '/services/' }
 
+// Templates are hidden while SHOW_TEMPLATES is false in src/lib/nav.js (2026-12-17). The sheet's template rows keep their 301, but the
+// address they land on is meant to answer 404 (a template page) or 307 to the Knowledge Hub (the Templates filter), not 200.
+const TEMPLATES_HIDDEN = /export const SHOW_TEMPLATES\s*=\s*false/.test(readFileSync(new URL('../src/lib/nav.js', import.meta.url), 'utf8'))
+const heldStatus = row => !TEMPLATES_HIDDEN ? 0
+  : /^\/knowledge-hub\/\?type=template(&|$)/.test(row.new) ? 307
+  : /^\/knowledge-hub\/(sales-automation-templates|content-marketing-template)\/$/.test(row.new) ? 404
+  : 0
+
 await pool(sheet.redirects, PARALLEL, async sheetRow => {
   const row = CHANGED_AFTER_SHEET[sheetRow.old] ? { ...sheetRow, new: CHANGED_AFTER_SHEET[sheetRow.old] } : sheetRow
   const label = `${row.type.padEnd(11)} ${row.old}  ->  ${row.new}`
@@ -95,6 +103,12 @@ await pool(sheet.redirects, PARALLEL, async sheetRow => {
     return
   }
   const last = await finalStatus(row.new)
+  const held = heldStatus(row)
+  if (held) {
+    const ok = last.status === held
+    record('Redirects', label, ok, ok ? `301 is right; Templates are hidden, so ${row.new} answers ${held} as intended` : `Templates are hidden, so ${row.new} should answer ${held}, got ${last.status || last.error}`, row.old)
+    return
+  }
   if (last.status !== 200) {
     record('Redirects', label, false, `301 is right, but ${row.new} answers ${last.status || last.error}${last.location ? ' to ' + last.location : ''}`, row.old)
     return
