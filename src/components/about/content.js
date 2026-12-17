@@ -7,7 +7,7 @@ import { AUDIT_HREF } from '@/lib/nav'
 //  - the founding year (the "Founded" row, the FAQ "When was StratAI founded?", foundingDate in the structured data);
 //  - the founding story paragraph (the PDF shows only a bracketed note asking for the founders' own words);
 //  - Arvin's full name (the page shows his first name, as the live page does; Harish's full name is already published). Palani's name
-//    was changed to "Palaniappan" on 2026-12-17 at the owner's request (the card, the photo's alt text and the structured data all read it
+//    was changed to "Palaniappan SN" on 2026-12-17 at the owner's request (the card, the photo's alt text and the structured data all read it
 //    from TEAM below);
 //  - the Zoho Partner tier (the "Zoho Partner" card and "6 years" are claims the live site already makes; the structured data does
 //    not list Zoho under memberOf);
@@ -110,14 +110,14 @@ export const NUMBERS = {
   link: ['Read what our clients say →', '/testimonials/'],
 }
 
-// The team: first names as on the live page (Palaniappan and Arvin), Harish's full name. Photos live in /public/team with descriptive names; the alt text names the person and role.
+// The team: Palaniappan's card carries his full name with initials (Palaniappan SN), Arvin is first name only, Harish's full name. Photos live in /public/team with descriptive names; the alt text names the person and role.
 export const TEAM = {
   eyebrow: 'The team',
   h2: 'Who leads StratAI?',
   p: 'Strategy, technology and people: the three skills AI in a factory needs, in one founding team.',
   members: [
     {
-      key: 'palani', name: 'Palaniappan', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-stratai.webp', w: 401, h: 321, alt: 'Palaniappan, Strategy & Growth, StratAI',
+      key: 'palani', name: 'Palaniappan SN', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-stratai.webp', w: 401, h: 321, alt: 'Palaniappan SN, Strategy & Growth, StratAI',
       bio: 'Scales SMEs with strategic interventions; finds high-ROI opportunities and removes friction from growth.',
       tags: ['AI strategy', 'Growth', 'Use-case prioritisation'],
       linkedin: 'https://www.linkedin.com/in/palaniappan-sn-b10820108/',

@@ -169,7 +169,7 @@ export const TEAM = {
   link: ['Meet the StratAI team →', '/about-us/'],
   members: [
     { key: 'harish', name: 'Harish Kumaar Anandaraj', role: 'AI Tech Strategist · MS, University of South Wales', photo: '/team/harish-avatar.webp' },
-    { key: 'palani', name: 'Palaniappan', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-avatar.webp' },
+    { key: 'palani', name: 'Palaniappan SN', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-avatar.webp' },
   ],
 }
 

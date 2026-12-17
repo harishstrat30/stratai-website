@@ -166,7 +166,7 @@ const WHY = [
 
 const TRAINERS = [
   {
-    name: 'Palaniappan',
+    name: 'Palaniappan SN',
     role: 'Founder, StratAI · Strategy & training lead',
     tags: ['MBA, IIM Bangalore', 'BE, PSG Tech', 'JCI Certified Trainer', 'Toastmasters International', 'Strategy Consultant'],
     desc: 'Brings strategic frameworks and business application thinking to AI adoption. Designs training with P&L impact in mind, not just tool familiarity. Has helped SMEs and mid-market firms apply AI to real business problems.',

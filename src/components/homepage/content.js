@@ -170,7 +170,7 @@ export const TEAM = {
   p: 'Strategy, technology and people-change expertise in one team, because AI in a factory fails when any of the three is missing.',
   link: 'About StratAI and how we work →',
   members: [
-    { key: 'palani', name: 'Palaniappan', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-avatar.webp' },
+    { key: 'palani', name: 'Palaniappan SN', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-avatar.webp' },
     { key: 'harish', name: 'Harish Kumaar Anandaraj', role: 'AI Tech Strategist · MS, University of South Wales', photo: '/team/harish-avatar.webp' },
     { key: 'arvin', name: 'Arvin', role: 'People operations · MBA, IIM Trichy', photo: '/team/arvin-avatar.webp' },
   ],

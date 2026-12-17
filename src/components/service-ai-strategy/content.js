@@ -23,7 +23,7 @@ export const HERO = {
   intro: 'AI strategy services tell you which AI use cases to build first, in what order and with what data — ranked by P&L impact —',
   intro2: 'then our team builds the top one with you.',
   tags: ['Starts with a free half-day audit', 'Use cases ranked by P&L', 'Strategy + build, one team', 'Anthropic Registered Partner'],
-  reviewer: 'Palaniappan',
+  reviewer: 'Palaniappan SN',
   reviewerRole: 'Strategy & Growth (MBA, IIM Bangalore)',
   formEyebrow: 'Free · half a day · no commitment',
   formH: 'Start your AI strategy with a free audit',
@@ -134,7 +134,7 @@ export const TEAM = {
   // fills the right side of the row: the two leads, then a prompt to meet them in the free audit
   cta: { h: 'Meet them in a free half-day audit', p: 'They join the plant visit and present the ranked use cases. No fee, no commitment.', label: 'Book your free AI audit →', href: AUDIT_HREF },
   members: [
-    { key: 'palani', name: 'Palaniappan', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-avatar.webp' },
+    { key: 'palani', name: 'Palaniappan SN', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-avatar.webp' },
     { key: 'harish', name: 'Harish Kumaar Anandaraj', role: 'AI Tech Strategist · MS, University of South Wales', photo: '/team/harish-avatar.webp' },
   ],
 }
