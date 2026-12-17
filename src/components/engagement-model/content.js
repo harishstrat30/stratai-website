@@ -26,7 +26,7 @@ export const HERO = {
   sub: 'How StratAI works as your AI implementation roadmap consultant, from free audit to results you can measure.',
   flow: 'Free half-day audit → 1-month deep dive → management prioritisation → build and retainer → measure and expand.',
   flow2: ' No experiments. Only outcomes: first results from month 4, typically visible in your P&L within 6 months.',
-  reviewer: 'Palani',
+  reviewer: 'Palaniappan',
   reviewerRole: 'Strategy & Growth (MBA, IIM Bangalore)',
 }
 
