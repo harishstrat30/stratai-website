@@ -6,8 +6,8 @@ import { AUDIT_HREF } from '@/lib/nav'
 // Left out because the PDF marks them [CONFIRM] (or shows a placeholder), so nothing here states them:
 //  - the founding year (the "Founded" row, the FAQ "When was StratAI founded?", foundingDate in the structured data);
 //  - the founding story paragraph (the PDF shows only a bracketed note asking for the founders' own words);
-//  - Arvin's full name (the page shows his first name, as the live page does; Harish's full name is already published). Palani's name
-//    was changed to "Palaniappan SN" on 2026-12-17 at the owner's request (the card, the photo's alt text and the structured data all read it
+//  - Arvin's full surname (the PDF marks it [CONFIRM]; the owner gave only the initial on 2026-12-17, so the page says "Arvin M"). Palani's name
+//    was changed to "Palaniappan SN" the same day at the owner's request (the card, the photo's alt text and the structured data all read it
 //    from TEAM below);
 //  - the Zoho Partner tier (the "Zoho Partner" card and "6 years" are claims the live site already makes; the structured data does
 //    not list Zoho under memberOf);
@@ -110,7 +110,7 @@ export const NUMBERS = {
   link: ['Read what our clients say →', '/testimonials/'],
 }
 
-// The team: Palaniappan's card carries his full name with initials (Palaniappan SN), Arvin is first name only, Harish's full name. Photos live in /public/team with descriptive names; the alt text names the person and role.
+// The team: Palaniappan's card carries his full name with initials (Palaniappan SN), Arvin's card carries his first name and initial (Arvin M), Harish's full name. Photos live in /public/team with descriptive names; the alt text names the person and role.
 export const TEAM = {
   eyebrow: 'The team',
   h2: 'Who leads StratAI?',
@@ -129,7 +129,7 @@ export const TEAM = {
       linkedin: 'https://www.linkedin.com/in/harish-kumaar-anandaraj-341b5721/',
     },
     {
-      key: 'arvin', name: 'Arvin', role: 'People operations · MBA, IIM Trichy', photo: '/team/arvin-stratai.webp', w: 355, h: 309, alt: 'Arvin, People operations, StratAI',
+      key: 'arvin', name: 'Arvin M', role: 'People operations · MBA, IIM Trichy', photo: '/team/arvin-stratai.webp', w: 355, h: 309, alt: 'Arvin M, People operations, StratAI',
       bio: 'Champions people and culture change so the human side of AI transformation succeeds.',
       tags: ['Change management', 'Adoption', 'Operations'],
       linkedin: 'https://www.linkedin.com/in/arvinm/',

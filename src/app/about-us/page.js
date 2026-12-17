@@ -11,7 +11,7 @@ import { META, TEAM, FAQ } from '@/components/about/content'
 // @id as the site-wide one, with legalName, address, geo, founder, member, memberOf, knowsAbout, sameAs and disambiguatingDescription),
 // Person x3 (jobTitle, alumniOf, sameAs LinkedIn, image), FAQPage and BreadcrumbList.
 // Not stated in the structured data because the PDF marks them [CONFIRM]: foundingDate, the Zoho Partner membership, Arvin's full
-// name. (Palani's name is "Palaniappan SN", set in components/about/content.js on 2026-12-17.) Arvin is listed as a `member` (not
+// name beyond his initial ("Arvin M"). (Palani's name is "Palaniappan SN", set in components/about/content.js on 2026-12-17.) Arvin is listed as a `member` (not
 // `founder`) until the PDF's founders question is answered; the live site names Palaniappan and Harish as co-founders.
 export const metadata = withSocial({
   title: { absolute: META.title },

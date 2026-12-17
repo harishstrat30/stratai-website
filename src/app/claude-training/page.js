@@ -173,7 +173,7 @@ const TRAINERS = [
     avatar: '/palani.jpeg',
   },
   {
-    name: 'Harish',
+    name: 'Harish Kumaar Anandaraj',
     role: 'AI technical architect & Claude expert, StratAI',
     tags: ['MS, University of South Wales, UK', 'BE, PSG Tech', 'Claude Expert', 'AI Technical Architect'],
     desc: 'Leads all live demonstrations and real-world architecture sessions. Builds and deploys Claude systems for clients daily, so every example in the training comes from live production implementations, not slides.',
