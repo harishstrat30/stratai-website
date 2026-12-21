@@ -41,6 +41,8 @@ body:has(.hp) .footer-cta{display:none}
 .hp-h1 em{font-style:normal;color:var(--orange)}
 /* "in your P&L." never splits: the headline breaks as "AI that shows up / in your P&L." */
 .hp-hero .hp-h1{text-wrap:wrap}
+/* The hero headline is now the page title (59 characters). In the two-column layout it is sized by the column (44px at 1366 and wider, smaller as the column narrows) so it sets in two even lines instead of four. */
+@media (min-width:961px){.hp-hero .hp-h1{font-size:min(44px,calc(3.74vw - 6.9px))}}
 .hp-nw{white-space:nowrap}
 .hp-hero .hp-eyebrow{display:flex;align-items:center;gap:10px}
 .hp-hero .hp-eyebrow::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px var(--dark-line)}

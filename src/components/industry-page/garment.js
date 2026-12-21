@@ -22,7 +22,6 @@ export const META = {
 }
 
 export const HERO = {
-  eyebrow: 'Industry · Garment manufacturing & buying houses',
   h1: ['Less retyping. Fewer late shipments. ', 'More garments out the door.'],
   sub: 'AI for garment manufacturers and buying houses in Tiruppur and across India — QC, line efficiency, order tracking and export documents.',
   lead: [

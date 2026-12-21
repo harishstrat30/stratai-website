@@ -18,7 +18,6 @@ export const META = {
 const post = slug => `/blog/${slug}/`
 
 export const HERO = {
-  eyebrow: 'Service · E-commerce AI',
   sub: 'E-commerce AI services for Amazon, Flipkart and Shopify sellers in India.',
   intro: 'builds AI systems that run your ads, listings, prices and stock across Amazon, Flipkart and Shopify',
   intro2: '— and report profit per SKU, so growth shows up in margin, not just GMV.',

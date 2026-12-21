@@ -18,7 +18,6 @@ export const META = {
 const post = slug => `/blog/${slug}/`
 
 export const HERO = {
-  eyebrow: 'Service · AI marketing automation',
   sub: 'AI marketing automation services for D2C brands and manufacturers in India — WhatsApp, email, SMS and Shopify.',
   intro: 'builds automated customer journeys that send the right WhatsApp, email or SMS to each customer at the right moment',
   intro2: '— cart reminders, reorders, win-backs, dealer updates — and uses AI to decide who gets what, and when.',

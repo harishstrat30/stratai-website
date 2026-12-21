@@ -6,17 +6,19 @@ import { supabase, getTeam } from '@/lib/supabase'
 
 // Built from "Home page — stratai.io (1).pdf" (1 Dec 2026). The earlier preview routes /home-old and /home-new were removed on 4 Dec 2026
 // (the live home page is on main; the first redesign lives in src/components/home).
+// Title and description are the owner's text (21 Dec 2026), written exactly as given. The description is 187 characters: seoFit.js keeps it as written (KEEP_DESC).
+// Search results show about the first 160 characters, so the closing "Book a free AI audit" may be cut off there.
 export const metadata = withSocial({
-  title: 'AI for Manufacturing Companies in India | StratAI™ — AI Advantage Systems',
-  description: 'StratAI builds AI Advantage Systems for mid-market manufacturing companies in India. Quality, Throughput, Delivery, Revenue & Procurement Advantage — measurable in your P&L within 6 months.',
+  title: 'AI Company for Manufacturers in Coimbatore, India | StratAI',
+  description: 'StratAI is an AI company for manufacturers, based in Coimbatore. We build AI that cuts rejections, speeds up quotes and improves delivery for factories across India. Book a free AI audit.',
   keywords: [
     'ai for manufacturing companies', 'manufacturing ai solutions', 'ai implementation partner',
     'manufacturer ai partner', 'ai transformation manufacturing', 'ai-as-a-service manufacturing',
     'AI Advantage Systems', 'mid-market manufacturing AI', 'AI consulting India',
   ],
   openGraph: {
-    title: 'AI for Manufacturing Companies in India | StratAI™',
-    description: 'StratAI builds AI Advantage Systems for mid-market manufacturing companies in India. Measurable in your P&L within 6 months.',
+    title: 'AI Company for Manufacturers in Coimbatore, India | StratAI',
+    description: 'StratAI is an AI company for manufacturers, based in Coimbatore. We build AI that cuts rejections, speeds up quotes and improves delivery for factories across India. Book a free AI audit.',
     images: [DEFAULT_OG_IMAGE],
   },
 }, '/')

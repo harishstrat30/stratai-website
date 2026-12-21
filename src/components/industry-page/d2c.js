@@ -40,7 +40,6 @@ export const META = {
 }
 
 export const HERO = {
-  eyebrow: 'Industry · D2C & FMCG manufacturing',
   h1: ['Stop paying for orders that come back. ', 'Win the second order.'],
   sub: 'AI for D2C and FMCG manufacturers in India — one customer view, COD and RTO control, WhatsApp reorders and demand forecasting across every channel.',
   lead: [

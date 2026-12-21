@@ -22,7 +22,6 @@ export const META = {
 }
 
 export const HERO = {
-  eyebrow: 'Industry · Gold jewellery manufacturing',
   h1: ['64,000 designs. One retailer waiting. ', 'Find it in seconds.'],
   sub: 'AI for gold jewellery manufacturers in Coimbatore and across India — design search, retailer orders, gold loss and hallmarking.',
   lead: [

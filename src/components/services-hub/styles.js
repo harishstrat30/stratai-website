@@ -6,6 +6,11 @@ export const SERVICES_CSS = SOLUTIONS_CSS + `
 .sv-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
 .sv-hero-grid .sp-h1{font-size:var(--fs-h1)}
 .sv-sub{font-family:var(--font-display);font-size:clamp(18px,1.8vw,22px);font-weight:500;letter-spacing:-.02em;line-height:1.4;margin:0 0 16px}
+.sv-sub em{font-style:normal;color:var(--orange-lg)}
+/* On the Services pages the keyword line is the page's H1 but looks like the sub line under the brand headline: undo the site-wide heading weight, line height and balanced wrapping for it. */
+h1.sv-sub{font-weight:500 !important;line-height:1.4 !important;text-wrap:pretty}
+/* One size for every hero headline that is the page's keyword line (and the Blog headline beside the Knowledge Hub one): sized so these sentences fill the hero column in 2-4 lines. */
+.sv-hero-grid .sp-h1.sp-h1-kw{font-size:var(--fs-h1-kw)}
 /* the Services page hero sits on the website's own black (--bg-dark, #000000: the footer and top bar colour) with light text; the white form
    card keeps its dark text */
 .sv-herodark{background:var(--bg-dark);color:#fff}

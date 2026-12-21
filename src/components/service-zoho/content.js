@@ -23,7 +23,6 @@ export const META = {
 const post = slug => `/blog/${slug}/`
 
 export const HERO = {
-  eyebrow: 'Service · Zoho CRM AI',
   sub: 'Zoho CRM implementation with AI lead scoring and sales forecasting for manufacturers and distributors in India.',
   intro: 'sets up, migrates and integrates Zoho CRM, then adds AI that tells your sales team which leads to call first and which deals are slipping',
   intro2: '— so the CRM becomes the place work happens, not a data-entry chore.',

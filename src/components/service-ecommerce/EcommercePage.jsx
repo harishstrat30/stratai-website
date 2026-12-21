@@ -33,9 +33,9 @@ function Hero() {
           <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/services/">Services</Link> › E-commerce AI</nav>
           <div className="sv-hero-grid">
             <div>
-              <span className="sp-eyebrow">{HERO.eyebrow}</span>
-              <h1 className="sp-h1" id="sp-h1">Grow marketplace sales — <em>without burning margin.</em></h1>
-              <p className="sv-sub">{HERO.sub}</p>
+              {/* The page's one H1 is the keyword line, shown under the brand headline with the look of the sub line; the brand headline keeps the look of the big headline (as a paragraph). */}
+              <p className="sp-h1">Grow marketplace sales — <em>without burning margin.</em></p>
+              <h1 className="sv-sub" id="sp-h1">{HERO.sub}</h1>
               <p className="sp-lead"><b>StratAI {HERO.intro}</b> {HERO.intro2}</p>
               <p className="mk-plat-h">{HERO.platformsH}</p>
               <div className="mk-tags">{HERO.platforms.map(p => <span key={p} className="mk-tag">{p}</span>)}</div>

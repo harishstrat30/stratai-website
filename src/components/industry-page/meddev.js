@@ -38,7 +38,6 @@ export const META = {
 }
 
 export const HERO = {
-  eyebrow: 'Industry · Medical devices',
   h1: ['Plan every channel from one engine. ', 'Hear every complaint.'],
   sub: 'AI for medical device manufacturers in India — for consumer and home-care devices you make or import, and sell on Amazon, Flipkart, Meesho and through pharmacies.',
   lead: [

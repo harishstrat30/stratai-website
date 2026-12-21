@@ -34,7 +34,6 @@ export const META = {
 const WHATSAPP = 'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%27d%20like%20a%20free%20AI%20audit%20for%20my%20sector.'
 
 export const HERO = {
-  eyebrow: 'Industries',
   h1: ['AI that speaks ', 'your industry’s language.'],
   sub: 'AI for manufacturing industries in India — textile spinning, garments, gold jewellery, D2C & FMCG and medical devices. Built in Coimbatore, measured in your P&L.',
   lead: ['A spinning mill talks in UKG and IPI. A jewellery unit counts grams lost at every karigar. A D2C brand counts parcels that come back. ', { b: 'We learn your numbers on your floor before we build anything' }, ' — then we build AI that moves them.'],

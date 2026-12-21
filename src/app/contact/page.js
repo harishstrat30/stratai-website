@@ -32,7 +32,6 @@ export default function ContactPage() {
 
           {/* Left — info */}
           <div style={{ paddingBottom: 'var(--sec-y)', '--text': '#fff', '--text2': 'rgba(255,255,255,.78)', '--text3': '#9A9B9D', '--orange-ink': 'var(--orange)', '--border': 'rgba(255,255,255,.16)' }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange-ink)', letterSpacing: '0.1em', marginBottom: '12px' }}>GET IN TOUCH</div>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h1)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.1, color: 'var(--text)', marginBottom: '18px' }}>Book your free<br />half-day AI audit —<br />talk to StratAI.</h1>
             <p style={{ fontSize: '17px', color: 'var(--text2)', lineHeight: '1.7', marginBottom: '36px', maxWidth: '400px' }}>
               AI consulting services for manufacturing companies in India. Tell us about your business — we identify 3–5 high-value AI use cases, no fee, no commitment. Your manufacturer AI partner responds within one working day.

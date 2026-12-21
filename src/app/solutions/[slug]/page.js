@@ -35,7 +35,6 @@ export default function SolutionPage({ params }) {
 
       <Hero dark
         crumbs={[{ name: 'Solutions', url: '/solutions/' }, { name: s.name, url: `/solutions/${params.slug}/` }]}
-        eyebrow={`${s.abbr} · ${s.system}`}
         title={s.heading}
         intro={s.purpose}
       >

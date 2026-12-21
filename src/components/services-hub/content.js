@@ -13,7 +13,6 @@ export const META = {
 }
 
 export const HERO = {
-  eyebrow: 'AI consulting & implementation · Coimbatore, India',
   sub: 'AI strategy, development and implementation services for manufacturers in India.',
   intro: 'offers four AI services (strategy, Zoho CRM AI, marketing automation and e-commerce AI), delivered by one Coimbatore team from roadmap to a system your people use every day.',
   askH: 'What do you need help with?',

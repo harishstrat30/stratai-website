@@ -43,7 +43,6 @@ export default function FreeAuditPage() {
 
       <Hero dark
         crumbs={[{ name: 'How We Work', url: '/engagement-model/' }, { name: 'Free AI Audit', url: '/free-ai-audit/' }]}
-        eyebrow="Step 1 · How we work"
         title="Free half-day AI audit for your plant."
         intro="We spend half a day with your leadership and operations teams. No fee. No commitment. You leave with 3–5 AI use cases ranked by P&L impact."
       >

@@ -44,14 +44,13 @@ export default function HubHero({ blogPage = false, posts = [], categories = [],
         </nav>
         <div className="sv-hero-grid">
           <div>
-            <span className="sp-eyebrow">{blogPage ? 'Blog' : 'Knowledge hub'}</span>
             {blogPage
-              ? <h1 className="sp-h1" id="kh-h1">AI for manufacturing: <em>blog and insights.</em></h1>
-              : <h1 className="sp-h1" id="kh-h1">AI for manufacturing, <em>explained plainly.</em></h1>}
+              ? <h1 className="sp-h1 sp-h1-kw" id="kh-h1">AI for manufacturing: <em>blog and insights.</em></h1>
+              : <h1 className="sp-h1 sp-h1-kw" id="kh-h1">The AI for manufacturing knowledge hub: guides, the AI Handbook and what clients say.</h1>}
             <p className="sv-sub">
               {blogPage
                 ? 'AI in manufacturing, explained plainly.'
-                : 'The AI for manufacturing knowledge hub: guides, the AI Handbook and what clients say.'}
+                : <>AI for manufacturing, <em>explained plainly.</em></>}
             </p>
             <p className="sp-lead">
               {blogPage ? (

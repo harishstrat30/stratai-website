@@ -51,9 +51,8 @@ function Hero() {
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › How we work</nav>
         <div className="sv-hero-grid">
           <div>
-            <span className="sp-eyebrow">{HERO.eyebrow}</span>
-            <h1 className="sp-h1" id="sp-h1">From first conversation to <em>P&amp;L impact.</em></h1>
-            <p className="sv-sub">{HERO.sub}</p>
+            <h1 className="sp-h1 sp-h1-kw" id="sp-h1">{HERO.sub}</h1>
+            <p className="sv-sub">From first conversation to <em>P&amp;L impact.</em></p>
             <p className="sp-lead"><b>{HERO.flow}</b>{HERO.flow2}</p>
             <div className="sp-btns">
               <a href="#audit" className="sp-btn audit-btn">Book your free AI audit</a>

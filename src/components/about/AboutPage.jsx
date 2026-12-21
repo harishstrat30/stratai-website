@@ -30,9 +30,8 @@ function Hero() {
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › About us</nav>
         <div className="sv-hero-grid">
           <div>
-            <span className="sp-eyebrow">{HERO.eyebrow}</span>
-            <h1 className="sp-h1" id="sp-h1">We build AI that factory floors <em>actually use.</em></h1>
-            <p className="sv-sub">{HERO.sub}</p>
+            <h1 className="sp-h1 sp-h1-kw" id="sp-h1">{HERO.sub}</h1>
+            <p className="sv-sub">We build AI that factory floors <em>actually use.</em></p>
             <p className="sp-lead"><b>{HERO.lead}</b>{HERO.lead2}</p>
             <div className="sp-btns">
               <a href="#team" className="sp-btn sp-btn-line">Meet the team</a>

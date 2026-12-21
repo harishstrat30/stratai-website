@@ -67,6 +67,7 @@
   --fs-h1:         clamp(34px, 4.6vw, 56px);   /* page heading */
   --fs-h1-hero:    clamp(40px, 5.6vw, 68px);   /* home hero only */
   --fs-h1-article: clamp(30px, 3.6vw, 44px);   /* blog and case-study titles */
+  --fs-h1-kw:      clamp(26px, 2.6vw, 35px);   /* hero headline that is the page's keyword line (services, industries, about, how we work, knowledge hub) */
   --fs-h2:         clamp(26px, 3vw, 38px);     /* section heading */
   --fs-h2-article: clamp(24px, 2.4vw, 28px);   /* section heading inside an article, case study or other long read */
   --fs-stat:       clamp(30px, 3.4vw, 38px);   /* big figures in stat strips */

@@ -18,7 +18,6 @@ function Hero({ stats }) {
         </nav>
         <div className="cs-hero-grid">
           <div>
-            <div style={{ ...mono, fontSize: '13px', fontWeight: 600, color: 'var(--orange2)', marginBottom: '18px' }}>Case studies · Measured in the P&amp;L</div>
             <h1 style={{ ...display, fontSize: 'var(--fs-h1)', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.1, margin: '0 0 22px' }}>AI Case Studies: Results From Real Manufacturing Projects</h1>
             <p style={{ fontSize: '18px', lineHeight: 1.6, color: 'rgba(255,255,255,0.75)', margin: 0 }}>{HERO_COPY}</p>
           </div>

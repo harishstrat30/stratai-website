@@ -46,7 +46,6 @@ export default function IndustryPage({ params }) {
 
       <Hero dark
         crumbs={[{ name: 'Industries', url: '/industries/' }, { name: nav.name, url: `/industries/${params.slug}/` }]}
-        eyebrow={`Industries · ${nav.name}`}
         title={p.heading}
         intro={p.lead}
       >

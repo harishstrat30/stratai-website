@@ -32,7 +32,6 @@ export const META = {
 const post = slug => `/blog/${slug}/`
 
 export const HERO = {
-  eyebrow: 'About StratAI',
   sub: 'About StratAI: the AI implementation partner for manufacturing firms in India, based in Coimbatore.',
   lead: 'StratAI is an AI consulting and implementation company run by Stratworks Consulting LLP in Coimbatore.',
   lead2: ' We design, build and implement AI Advantage Systems for mid-market manufacturers, measurable in the P&L within 6 months, and 90%+ of our clients stay with us.',

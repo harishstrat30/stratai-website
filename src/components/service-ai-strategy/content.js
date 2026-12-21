@@ -18,7 +18,6 @@ export const META = {
 const post = slug => `/blog/${slug}/`
 
 export const HERO = {
-  eyebrow: 'Service · AI strategy consulting',
   sub: 'AI strategy consulting & transformation roadmaps for manufacturers in India.',
   intro: 'AI strategy services tell you which AI use cases to build first, in what order and with what data — ranked by P&L impact —',
   intro2: 'then our team builds the top one with you.',

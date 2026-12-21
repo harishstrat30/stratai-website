@@ -106,7 +106,6 @@ export default function ClaudeImplementationPage() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
       <Hero dark
-        eyebrow="Claude AI implementation for enterprise and team deployments"
         title={<>Claude isn’t just a chat tool. In the right hands, it becomes <span style={{ color: 'var(--orange-lg)' }}>infrastructure.</span></>}
         intro="Claude AI implementation for organisations that want AI embedded into how work actually gets done, not just available to use."
       >

@@ -56,7 +56,6 @@ export default async function TestimonialsPage({ searchParams }) {
       <style>{`.tm-in{max-width:1280px;margin:0 auto;padding:0 24px}@media (max-width:640px){.tm-in{padding:0 18px}}`}</style>
       <div style={{ padding: 'var(--sec-y) 0 var(--sec-y-sm)', background: 'var(--bg-dark)' }}>
         <div className="tm-in">
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--orange)', letterSpacing: '0.1em', marginBottom: '12px' }}>CLIENT VOICES</div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h1)', fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1.1, color: '#fff', marginBottom: '18px' }}>
             What our clients <span style={{ color: 'var(--orange)' }}>say.</span>
           </h1>

@@ -30,7 +30,6 @@ function Hero() {
     <section className="sp-dark" aria-labelledby="sp-h1">
       <div className="sp-wrap sp-hero">
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › Solutions</nav>
-        <span className="sp-eyebrow">{HERO.eyebrow}</span>
         <h1 className="sp-h1" id="sp-h1">Manufacturing AI solutions that each fix one <em>P&amp;L line.</em></h1>
         <p className="sp-lead"><b>StratAI</b> {HERO.intro}</p>
         <p className="sp-ask">{HERO.askH}</p>

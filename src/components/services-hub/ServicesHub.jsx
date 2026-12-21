@@ -35,9 +35,9 @@ function Hero() {
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › Services</nav>
         <div className="sv-hero-grid">
           <div>
-            <span className="sp-eyebrow">{HERO.eyebrow}</span>
-            <h1 className="sp-h1" id="sp-h1">AI consulting that doesn’t stop at <em>the slide deck.</em></h1>
-            <p className="sv-sub">{HERO.sub}</p>
+            {/* The page's one H1 is the keyword line, shown under the brand headline with the look of the sub line; the brand headline keeps the look of the big headline (as a paragraph). */}
+            <p className="sp-h1">AI consulting that doesn’t stop at <em>the slide deck.</em></p>
+            <h1 className="sv-sub" id="sp-h1">{HERO.sub}</h1>
             <p className="sp-lead"><b>StratAI</b> {HERO.intro}</p>
             <p className="sp-ask">{HERO.askH}</p>
             <div className="sp-chips">{HERO.chips.map(([t, h]) => <a key={t} href={h} className="sp-chip">{t}</a>)}</div>

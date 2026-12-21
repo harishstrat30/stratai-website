@@ -30,9 +30,8 @@ function Hero({ c: { HERO, SECTORS, META, SOURCE, PAGE_LABEL, SECTOR_OPTIONS } }
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › Industries</nav>
         <div className="sv-hero-grid">
           <div>
-            <span className="sp-eyebrow">{HERO.eyebrow}</span>
-            <h1 className="sp-h1" id="sp-h1">{HERO.h1[0]}<em>{HERO.h1[1]}</em></h1>
-            <p className="sv-sub">{HERO.sub}</p>
+            <h1 className="sp-h1 sp-h1-kw" id="sp-h1">{HERO.sub}</h1>
+            <p className="sv-sub">{HERO.h1[0]}<em>{HERO.h1[1]}</em></p>
             <p className="sp-lead"><Pieces list={HERO.lead} /></p>
             <div className="ih-jump">
               <p id="ih-jump">{HERO.jump}</p>

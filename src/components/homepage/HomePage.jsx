@@ -48,8 +48,7 @@ function Hero() {
       <div className="hp-wrap hp-hero">
         <div className="hp-hero-grid">
           <div className="hp-hero-main">
-            <p className="hp-eyebrow">{HERO.eyebrow}</p>
-            <h1 className="hp-h1" id="hp-h1">AI that shows up <span className="hp-nw">in your <em>P&amp;L.</em></span></h1>
+            <h1 className="hp-h1" id="hp-h1">AI Company for Manufacturers in Coimbatore, <span className="hp-nw">India | StratAI</span></h1>
             <p className="hp-lead"><b>{HERO.lead}</b> {HERO.body}</p>
             <ul className="hp-chips">
               {HERO_CHIPS.map(c => (

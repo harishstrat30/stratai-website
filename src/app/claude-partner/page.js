@@ -58,7 +58,6 @@ export default function ClaudePartnerPage() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
       <Hero dark
-        eyebrow="Anthropic Registered Partner"
         title={<>StratAI is an Anthropic <span style={{ color: 'var(--orange-lg)' }}>Registered Partner.</span></>}
         intro="StratAI is an Anthropic Registered Partner, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India. Claude training and implementation are open to any industry."
       >

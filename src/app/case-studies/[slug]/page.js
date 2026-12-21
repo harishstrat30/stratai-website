@@ -181,9 +181,6 @@ export default async function CaseStudyPage({ params }) {
             </nav>
             <div className="cs-hero-grid">
               <div>
-                <div style={{ ...mono, fontSize: '12px', fontWeight: 600, color: 'var(--orange-ink)', marginBottom: '18px' }}>
-                  Case study{cs.industry ? ` · ${cs.industry}` : ''}
-                </div>
                 <h1 style={{ ...display, fontSize: cs.title.length > 80 ? 'clamp(24px,2.8vw,32px)' : 'var(--fs-h1-article)', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.15, margin: '0 0 22px' }}>{polishText(cs.title)}</h1>
                 {intro && <p style={{ fontSize: '17px', lineHeight: 1.7, color: 'var(--text2)', maxWidth: '600px', margin: '0 0 22px' }}>{intro}</p>}
                 {structure.basis && <div className={`csd-basis ${structure.basis}`}>{structure.basisNote}</div>}

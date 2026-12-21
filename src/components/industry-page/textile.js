@@ -43,7 +43,6 @@ export const META = {
 }
 
 export const HERO = {
-  eyebrow: 'Industry · Textile spinning & cotton yarn',
   h1: ['Your spindles already hold the margin. ', 'AI finds it.'],
   sub: 'AI for textile spinning mills in Tamil Nadu and across India — yarn quality, ring frame OEE, power per kg and cotton buying.',
   lead: [

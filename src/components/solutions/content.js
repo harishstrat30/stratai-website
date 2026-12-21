@@ -13,7 +13,6 @@ export const META = {
 }
 
 export const HERO = {
-  eyebrow: 'AI Advantage Systems · Built for Indian manufacturers',
   intro: 'builds five AI systems for mid-market manufacturers in India — Quality AI, Throughput AI, Delivery AI, Revenue AI and Procurement AI. Each targets one cost or revenue line and is measured in your P&L, typically within 6 months.',
   askH: 'What’s costing you most right now?',
   chips: [

@@ -238,12 +238,6 @@ export default function ClaudeSolutionsPage({ initial = [] }) {
 
             {/* Left copy */}
             <div>
-              <div style={{ animation: 'slideUp .5s ease both' }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '28px' }}>
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: CZ, animation: 'czpulse 2.5s ease infinite', display: 'inline-block' }}/>
-                  <span style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: '12px', fontWeight: 500, letterSpacing: '.16em', color: 'var(--orange)', textTransform: 'uppercase' }}>Claude Zone · StratAI</span>
-                </div>
-              </div>
 
               <div style={{ animation: 'slideUp .5s .08s ease both' }}>
                 <h1 className="cz-hero-title">

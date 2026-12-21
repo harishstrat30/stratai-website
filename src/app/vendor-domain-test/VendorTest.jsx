@@ -57,7 +57,6 @@ function Hero() {
         </nav>
         <div className="vt-hero-grid">
           <div>
-            <div style={{ ...mono, fontSize: '12px', fontWeight: 600, color: 'var(--orange-ink)', marginBottom: '18px' }}>Free tool · AI vendor scorecard</div>
             <h1 style={{ ...display, fontSize: 'var(--fs-h1)', fontWeight: 700, lineHeight: 1.1, margin: '0 0 22px' }}>Score your AI vendors with the 5-Layer Domain Test</h1>
             <p style={{ fontSize: '17px', lineHeight: 1.7, color: 'var(--text2)', maxWidth: '600px', margin: '0 0 28px' }}>
               Most AI failures in manufacturing are domain failures, not technology failures. Rate up to three vendors on five layers of domain knowledge and get a ranked verdict, your biggest domain risk and two follow-up questions per vendor for your next meeting.

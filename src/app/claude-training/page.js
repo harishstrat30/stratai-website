@@ -195,7 +195,6 @@ export default function ClaudeTrainingPage() {
       <style dangerouslySetInnerHTML={{ __html: SOLUTIONS_CSS }} />
 
       <Hero dark
-        eyebrow="Claude AI training for corporate teams in India"
         title={<>The highest-ROI learning initiative your organisation can run <span style={{ color: 'var(--orange-lg)' }}>right now.</span></>}
         intro="Instructor-led Claude AI training for teams in any industry in India. The content comes from what we implement for 12+ organisations, so your team learns workflows it can use from the first day."
       >
