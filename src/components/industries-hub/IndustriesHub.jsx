@@ -30,8 +30,9 @@ function Hero({ c: { HERO, SECTORS, META, SOURCE, PAGE_LABEL, SECTOR_OPTIONS } }
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › Industries</nav>
         <div className="sv-hero-grid">
           <div>
-            <h1 className="sp-h1 sp-h1-kw" id="sp-h1">{HERO.sub}</h1>
-            <p className="sv-sub">{HERO.h1[0]}<em>{HERO.h1[1]}</em></p>
+            {/* The page's one H1 is the keyword line, shown under the brand headline with the look of the sub line; the brand headline keeps the look of the big headline (as a paragraph), same as the Services and industry pages. */}
+            <p className="sp-h1">{HERO.h1[0]}<em>{HERO.h1[1]}</em></p>
+            <h1 className="sv-sub" id="sp-h1">{HERO.sub}</h1>
             <p className="sp-lead"><Pieces list={HERO.lead} /></p>
             <div className="ih-jump">
               <p id="ih-jump">{HERO.jump}</p>

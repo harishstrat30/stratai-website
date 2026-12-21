@@ -43,8 +43,9 @@ function Hero({ d }) {
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/industries/">Industries</Link> › {NAME}</nav>
         <div className="sv-hero-grid">
           <div>
-            <h1 className="sp-h1 sp-h1-kw" id="sp-h1">{HERO.sub}</h1>
-            <p className="sv-sub">{HERO.h1[0]}<em>{HERO.h1[1]}</em></p>
+            {/* The page's one H1 is the keyword line, shown under the brand headline with the look of the sub line; the brand headline keeps the look of the big headline (as a paragraph), same as the Services pages. */}
+            <p className="sp-h1">{HERO.h1[0]}<em>{HERO.h1[1]}</em></p>
+            <h1 className="sv-sub" id="sp-h1">{HERO.sub}</h1>
             <p className="sp-lead"><Pieces list={HERO.lead} /></p>
             <ul className="ip-hstats">{HERO.stats.map(([n, l]) => <li key={n}><b>{n}</b><span>{l}</span></li>)}</ul>
             <div className="sp-btns">{HERO.buttons.map(([t, h]) => <a key={h} href={h} className="sp-btn sp-btn-line">{t}</a>)}</div>
