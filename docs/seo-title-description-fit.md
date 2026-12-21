@@ -3,6 +3,8 @@
 Written 7 December 2026. Search results cut a title at about 60 characters and a description at about 160. Before this change 62 page titles and 65 descriptions were over.
 The shortening is done when the page is built (src/lib/seoFit.js); nothing in the database was changed. Text that already fits is never touched, so a later edit in the CMS that is short enough passes through exactly as written.
 
+**21 December 2026:** the home page's title and description were replaced by the owner's text (title 59 characters; description 187 characters, kept as written through `KEEP_DESC` in seoFit.js, so a search engine may cut its last words). The `/` rows in the two tables below show the earlier cut, from 7 December.
+
 How it works:
 - A title that is too long first loses its trailing segment (" — …", ": …"). Where that would lose the point or make two pages share a title, the shorter title is written by hand in `HAND_TITLES` in src/lib/seoFit.js.
 - A description is cut only between whole sentences. Where the first sentence alone is too long, the shorter one is written by hand in `HAND_DESCS`. Only facts from the original text are kept.
