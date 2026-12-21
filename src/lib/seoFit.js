@@ -53,10 +53,6 @@ export const HAND_TITLES = {
   '/vendor-domain-test/': 'Score Your AI Vendors: 5-Layer Domain Test',
 }
 
-// Pages whose description is kept exactly as the owner wrote it, even though it is longer than MAX_DESC (a search engine may cut the end in its results).
-// The home page: owner's text of 21 Dec 2026 (187 characters).
-export const KEEP_DESC = new Set(['/'])
-
 // page address → shorter description, for descriptions whose first sentence alone is over 160 characters or that would be left too short by cutting.
 // Only the facts of the original text are kept.
 export const HAND_DESCS = {
@@ -128,7 +124,6 @@ export function fitTitle(full, path) {
 // the hand-written one in HAND_DESCS is used; for an unknown page it is cut at a word with an ellipsis, as a search engine would do.
 export function fitDescription(d, path) {
   if (!d || d.length <= MAX_DESC) return d
-  if (path && KEEP_DESC.has(path)) return d
   if (path && HAND_DESCS[path]) return HAND_DESCS[path]
   const sentences = d.split(/(?<=[.!?])\s+(?=[A-Z0-9“"'‘₹])/)
   let out = ''
