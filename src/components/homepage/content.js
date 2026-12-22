@@ -15,8 +15,9 @@ export const MAP_LINK = 'https://www.google.com/maps?cid=11204835657350253965'  
 // Hero, rebuilt 2026-12-15 from the owner's design image: headline + lead, four outcome chips, "Work that shipped", proof line and
 // partner badge on the left; the rejection calculator joined to the audit form in one card on the right.
 export const HERO = {
-  lead: 'StratAI is a Coimbatore-based AI company for manufacturers.',
-  body: 'We build AI systems for India’s mid-market factories and stay until the results show in your P&L, typically within 6 months.',
+  // The visible description under the headline is the owner's meta description text (22 Dec 2026), word for word: lead = first sentence (bold), body = the rest.
+  lead: 'StratAI is an AI company for manufacturers, based in Coimbatore.',
+  body: 'We build AI that cuts rejections, speeds up quotes and improves delivery for factories across India. Book a free AI audit.',
   reviewer: 'Harish Kumaar Anandaraj',
   reviewerRole: 'AI Tech Strategist',
   updated: '1 December 2026',
