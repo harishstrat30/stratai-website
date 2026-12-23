@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase as sb } from '@/lib/supabase'
-import { sendLeadToCrm, readPlace, placeError, placeLine } from '@/lib/crmLead'
+import { sendLeadToCrm } from '@/lib/crmLead'
 import { FORM, PHONE_DISPLAY, WHATSAPP } from './content'
 
 // Hero form: "Tell us where it hurts". Saves a row in `leads` (email is NOT NULL there, so the PDF's
@@ -19,16 +19,14 @@ export default function AuditForm({ source = 'homepage' }) {
     const email = (get('email') || '').toLowerCase()
     if (!get('name') || !get('phone') || !email) { setState('error'); setErr('Name, mobile number and email are required.'); return }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setState('error'); setErr('Please enter a valid email address.'); return }
-    const place = readPlace(fd)
-    if (placeError(place)) { setState('error'); setErr(placeError(place)); return }
     const row = {
       name: get('name'), email, phone: get('phone'), company: get('company'),
-      service_interest: get('costs'), message: `Homepage free audit request. ${placeLine(place)} What costs them most: "${get('costs')}"`,
+      service_interest: get('costs'), message: `Homepage free audit request. What costs them most: "${get('costs')}"`,
       source, lead_source_page: source, lead_source_url: window.location.href,
     }
     const { error } = await sb.from('leads').insert(row)
     if (error) { setState('error'); setErr('Something went wrong. Please try again, or WhatsApp us.'); return }
-    sendLeadToCrm({ ...row, ...place })
+    sendLeadToCrm(row)
     setState('success'); ref.current?.reset()
   }
 
@@ -51,9 +49,6 @@ export default function AuditForm({ source = 'homepage' }) {
         <div className="hm-field"><label htmlFor="hm-phone">Mobile / WhatsApp</label><input className="hm-input" id="hm-phone" name="phone" type="tel" autoComplete="tel" required /></div>
         <div className="hm-field"><label htmlFor="hm-email">Work email</label><input className="hm-input" id="hm-email" name="email" type="email" autoComplete="email" required /></div>
         <div className="hm-field"><label htmlFor="hm-company">Company</label><input className="hm-input" id="hm-company" name="company" type="text" autoComplete="organization" /></div>
-        <div className="hm-field"><label htmlFor="hm-city">City</label><input className="hm-input" id="hm-city" name="city" type="text" autoComplete="address-level2" maxLength={100} required /></div>
-        <div className="hm-field"><label htmlFor="hm-state">State</label><input className="hm-input" id="hm-state" name="state" type="text" autoComplete="address-level1" maxLength={100} required /></div>
-        <div className="hm-field full"><label htmlFor="hm-country">Country</label><input className="hm-input" id="hm-country" name="country" type="text" autoComplete="country-name" defaultValue="India" maxLength={100} required /></div>
         <div className="hm-field full"><label htmlFor="hm-costs">What costs you most?</label>
           <select className="hm-input" id="hm-costs" name="costs" defaultValue={FORM.options[0]}>{FORM.options.map(o => <option key={o}>{o}</option>)}</select>
         </div>

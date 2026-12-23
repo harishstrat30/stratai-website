@@ -33,8 +33,6 @@ export function describe(l) {
   const lines = [cut(l.message, 4000) || 'Free AI audit request from the website.']
   const url = /^https?:\/\//i.test(l.url || '') ? cut(l.url, 450) : ''
   if (url) lines.push('', `Page: ${url}`)
-  // City, state and country normally arrive inside the message ("Location: ..."); add the line when a caller sent them separately only
-  if ((l.city || l.state || l.country) && !/Location:/.test(lines[0])) lines.splice(1, 0, `Location: ${[l.city, l.state, l.country].map(v => cut(v, 100)).filter(Boolean).join(', ')}`)
   if (l.source) lines.push(`Form: ${cut(l.source, 60)}`)
   return lines.join('\n')
 }
@@ -54,7 +52,6 @@ export function buildLead(l) {
   }
   if (phone) { rec.Phone = phone; rec.Mobile = phone }
   if (url) rec.Landing_Page = url
-  if (cut(l.city, 100)) rec.City = cut(l.city, 100)   // the Leads layout has a City field but no State or Country field: those go in the Note
   return rec
 }
 

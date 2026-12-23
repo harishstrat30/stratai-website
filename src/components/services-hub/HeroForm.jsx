@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm, readPlace, placeError, placeLine } from '@/lib/crmLead'
+import { sendLeadToCrm } from '@/lib/crmLead'
 import { HERO, PHONE_TEL, WHATSAPP } from './content'
 
 // Short audit form in the hero card. It saves a row in the `leads` table like the contact form does; `email` is required
@@ -26,20 +26,18 @@ export default function HeroForm({ eyebrow = HERO.formEyebrow, heading = HERO.fo
     const fail = msg => { setState('error'); setErr(msg) }
     if (!name || !phone || !email) return fail('Name, work email and mobile number are required.')
     if (!EMAIL_OK.test(email)) return fail('Please enter a valid email address.')
-    const place = readPlace(fd)
-    if (placeError(place)) return fail(placeError(place))
     const choice = get(fd, 'choice')
     const row = {
       name, email, phone, company: get(fd, 'company'),
       ...(selectOptions.length ? { service_interest: choice } : {}),
-      message: `${subject} free audit request (short form in the hero). ${placeLine(place)}${selectOptions.length ? ` ${selectLabel}: ${choice || 'not chosen'}.` : ''}`,
+      message: `${subject} free audit request (short form in the hero).${selectOptions.length ? ` ${selectLabel}: ${choice || 'not chosen'}.` : ''}`,
       source,
       lead_source_page: source,
       lead_source_url: window.location.href,
     }
     const { error } = await supabase.from('leads').insert(row)
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
-    sendLeadToCrm({ ...row, ...place })
+    sendLeadToCrm(row)
     setState('success'); ref.current?.reset()
   }
 
@@ -62,9 +60,6 @@ export default function HeroForm({ eyebrow = HERO.formEyebrow, heading = HERO.fo
       {selectOptions.length > 0 && <div className="sp-f"><label htmlFor="sv-choice">{selectLabel}</label><select id="sv-choice" name="choice" defaultValue={selectOptions[0]}>{selectOptions.map(o => <option key={o}>{o}</option>)}</select></div>}
       <div className="sp-f"><label htmlFor="sv-email">Work email</label><input id="sv-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></div>
       <div className="sp-f"><label htmlFor="sv-phone">Mobile / WhatsApp</label><input id="sv-phone" name="phone" type="tel" autoComplete="tel" placeholder="+91" required /></div>
-      <div className="sp-f"><label htmlFor="sv-city">City</label><input id="sv-city" name="city" type="text" autoComplete="address-level2" placeholder="City" maxLength={100} required /></div>
-      <div className="sp-f"><label htmlFor="sv-state">State</label><input id="sv-state" name="state" type="text" autoComplete="address-level1" placeholder="State" maxLength={100} required /></div>
-      <div className="sp-f"><label htmlFor="sv-country">Country</label><input id="sv-country" name="country" type="text" autoComplete="country-name" defaultValue="India" placeholder="Country" maxLength={100} required /></div>
       {state === 'error' && <div role="alert" className="sp-err">{err}</div>}
       <button type="submit" className="sp-btn sv-block" disabled={state === 'loading'}>{state === 'loading' ? 'Sending…' : button}</button>
       <p className="sv-reply">We reply within 1 working day.</p>
