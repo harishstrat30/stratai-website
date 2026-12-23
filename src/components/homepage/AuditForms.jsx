@@ -1,6 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import { sendLeadToCrm } from '@/lib/crmLead'
 import { AUDIT } from './content'
 
 // Both forms on the home page save a row in the `leads` table, like the contact form does. `email` is required by that
@@ -8,12 +9,14 @@ import { AUDIT } from './content'
 const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 async function saveLead(row) {
-  const { error } = await supabase.from('leads').insert({
+  const lead = {
     ...row,
     source: 'homepage',
     lead_source_page: 'homepage',
     lead_source_url: typeof window === 'undefined' ? null : window.location.href,
-  })
+  }
+  const { error } = await supabase.from('leads').insert(lead)
+  if (!error) sendLeadToCrm(lead) // creates the lead in Zoho CRM too; never waited for
   return !error
 }
 

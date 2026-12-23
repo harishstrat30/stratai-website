@@ -1,6 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import { sendLeadToCrm } from '@/lib/crmLead'
 import { AUDIT } from './content'
 import AuditProof from './AuditProof'
 
@@ -28,7 +29,7 @@ export default function AuditForm({ source = 'solutions', subject = 'Solutions p
     if (!EMAIL_OK.test(email)) return fail('Please enter a valid email address.')
     if (!fd.get('consent')) return fail('Please tick the box to agree to be contacted.')
     const system = get(fd, 'system'), notes = get(fd, 'notes'), tools = fd.getAll('check').map(String), second = get(fd, 'select2')
-    const { error } = await supabase.from('leads').insert({
+    const row = {
       name, email, phone, company,
       service_interest: system,
       message: `${subject} free audit request.${options.length ? ` ${answerLabel}: ${system || 'not chosen'}.` : ''}${second ? `
@@ -38,8 +39,10 @@ Notes: ${notes}` : ''}`,
       source,
       lead_source_page: source,
       lead_source_url: window.location.href,
-    })
+    }
+    const { error } = await supabase.from('leads').insert(row)
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
+    sendLeadToCrm(row)
     setState('success'); ref.current?.reset()
   }
 

@@ -1,6 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
+import { sendLeadToCrm } from '@/lib/crmLead'
 import { HERO, PHONE_TEL, WHATSAPP } from './content'
 
 // Short audit form in the hero card. It saves a row in the `leads` table like the contact form does; `email` is required
@@ -26,15 +27,17 @@ export default function HeroForm({ eyebrow = HERO.formEyebrow, heading = HERO.fo
     if (!name || !phone || !email) return fail('Name, work email and mobile number are required.')
     if (!EMAIL_OK.test(email)) return fail('Please enter a valid email address.')
     const choice = get(fd, 'choice')
-    const { error } = await supabase.from('leads').insert({
+    const row = {
       name, email, phone, company: get(fd, 'company'),
       ...(selectOptions.length ? { service_interest: choice } : {}),
       message: `${subject} free audit request (short form in the hero).${selectOptions.length ? ` ${selectLabel}: ${choice || 'not chosen'}.` : ''}`,
       source,
       lead_source_page: source,
       lead_source_url: window.location.href,
-    })
+    }
+    const { error } = await supabase.from('leads').insert(row)
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
+    sendLeadToCrm(row)
     setState('success'); ref.current?.reset()
   }
 

@@ -2,6 +2,7 @@
 import { useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
+import { sendLeadToCrm } from '@/lib/crmLead'
 
 // "Book your free AI audit" form, taken from the form on handbook.stratai.io (same fields, note and thank-you), in this site's colours.
 // Used in the home hero and in the "Book your free AI audit" section of the How we work page. Saves a row in the `leads` table like
@@ -28,7 +29,7 @@ export default function BookAuditForm({ source = 'website', subject = 'Website',
     if (!EMAIL_OK.test(email)) return fail('Please enter a valid email address.')
     setState('loading')
     const about = get(fd, 'message')
-    const { error } = await supabase.from('leads').insert({
+    const row = {
       name, email,
       phone: get(fd, 'phone'),
       company: get(fd, 'company'),
@@ -36,8 +37,10 @@ export default function BookAuditForm({ source = 'website', subject = 'Website',
       source,
       lead_source_page: source,
       lead_source_url: window.location.href,
-    })
+    }
+    const { error } = await supabase.from('leads').insert(row)
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
+    sendLeadToCrm(row)
     setState('success')
     ref.current?.reset()
   }

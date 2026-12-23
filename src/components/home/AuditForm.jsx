@@ -1,6 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase as sb } from '@/lib/supabase'
+import { sendLeadToCrm } from '@/lib/crmLead'
 import { FORM, PHONE_DISPLAY, WHATSAPP } from './content'
 
 // Hero form: "Tell us where it hurts". Saves a row in `leads` (email is NOT NULL there, so the PDF's
@@ -18,12 +19,14 @@ export default function AuditForm({ source = 'homepage' }) {
     const email = (get('email') || '').toLowerCase()
     if (!get('name') || !get('phone') || !email) { setState('error'); setErr('Name, mobile number and email are required.'); return }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setState('error'); setErr('Please enter a valid email address.'); return }
-    const { error } = await sb.from('leads').insert({
+    const row = {
       name: get('name'), email, phone: get('phone'), company: get('company'),
       service_interest: get('costs'), message: `Homepage free audit request. What costs them most: "${get('costs')}"`,
       source, lead_source_page: source, lead_source_url: window.location.href,
-    })
+    }
+    const { error } = await sb.from('leads').insert(row)
     if (error) { setState('error'); setErr('Something went wrong. Please try again, or WhatsApp us.'); return }
+    sendLeadToCrm(row)
     setState('success'); ref.current?.reset()
   }
 
