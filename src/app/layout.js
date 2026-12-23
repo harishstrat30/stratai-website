@@ -3,6 +3,7 @@ import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import ScrollCue from '@/components/layout/ScrollCue'
+import Attribution from '@/components/layout/Attribution'
 import { getSettings } from '@/lib/supabase'
 import { orgSchema, localBusinessSchema, websiteSchema, serializeSchema } from '@/lib/schema'
 
@@ -124,6 +125,7 @@ export default async function RootLayout({ children }) {
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
         <ScrollCue />
+        <Attribution />
         {/* WhatsApp Float Button */}
         <a
           href="https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20came%20across%20your%20website%20and%20would%20like%20to%20know%20more%20about%20AI%20Advantage%20Systems%20for%20my%20business."

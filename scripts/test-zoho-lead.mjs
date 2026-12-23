@@ -55,6 +55,24 @@ await test('long and odd values are cut to the Zoho field lengths', () => {
   assert.ok(r.First_Name.length <= 40 && r.Last_Name.length <= 80 && r.Company.length <= 200 && r.Phone.length <= 30 && r.Description.length <= 32000)
   assert.equal('Landing_Page' in r, false, 'only http(s) addresses are kept')
 })
+await test('where the visitor came from goes to the Zoho fields and the note text', () => {
+  const attr = { landing: 'https://stratai.io/?utm_source=linkedin&utm_medium=social&utm_campaign=diwali', referrer: 'https://www.linkedin.com/feed/', prev: '/services/hr-ai/', utm: { source: 'linkedin', medium: 'social', campaign: 'diwali' } }
+  const r = buildLead({ ...lead, attr })
+  assert.equal(r.Landing_Page, 'https://stratai.io/free-ai-audit/')
+  assert.equal(r.First_Visited_URL, attr.landing); assert.equal(r.Referrer, attr.referrer); assert.equal(r.UTM_sources, 'linkedin / social / free-ai-audit / diwali'); assert.match(r.Description, /Form page: Book audit page/)
+  for (const re of [/Page: https:\/\/stratai\.io\/free-ai-audit\//, /First page visited: https:\/\/stratai\.io\/\?utm_source=linkedin/, /Came from page: \/services\/hr-ai\//, /Referrer: https:\/\/www\.linkedin\.com/, /UTM: source=linkedin, medium=social, campaign=diwali/]) assert.match(r.Description, re)
+})
+await test('a visit with no tracking data adds nothing, and localhost addresses are left out', () => {
+  const r = buildLead({ ...lead, attr: { landing: '', referrer: '', prev: '', utm: {} } })
+  for (const k of ['First_Visited_URL', 'Referrer']) assert.equal(k in r, false, k)
+  assert.equal(r.UTM_sources, 'website / audit-form / free-ai-audit')
+  assert.doesNotMatch(r.Description, /First page visited|Came from|Referrer|UTM/)
+  for (const [u, slug, label] of [['https://stratai.io/', 'home', 'Home page'], ['https://stratai.io/about-us/', 'about-us', 'About page'], ['https://stratai.io/free-ai-audit/#audit', 'free-ai-audit', 'Book audit page'], ['https://stratai.io/services/hr-ai/', 'services-hr-ai', 'Services / hr ai page']]) {
+    const b = buildLead({ ...lead, url: u }); assert.equal(b.UTM_sources, `website / audit-form / ${slug}`); assert.match(b.Description, new RegExp('Form page: ' + label))
+  }
+  const d = buildLead({ ...lead, url: 'http://localhost:3000/free-ai-audit/', attr: { landing: 'http://localhost:3000/', referrer: 'http://127.0.0.1:3000/x' } })
+  for (const k of ['Landing_Page', 'First_Visited_URL', 'Referrer']) assert.equal(k in d, false, k)
+})
 
 console.log('talking to Zoho')
 await test('creates a lead: token first, then the lead', async () => {

@@ -28,11 +28,49 @@ export function splitName(full) {
   return { first: parts[0], last: parts.slice(1).join(' ') }
 }
 
+// An address Zoho's Website-type fields accept: http(s) and a real host (Zoho refuses localhost with INVALID_DATA, checked 2026-12-22).
+export function publicUrl(v) {
+  const s = cut(v, 450)
+  try {
+    const u = new URL(s)
+    if (!/^https?:$/.test(u.protocol)) return ''
+    if (/^(localhost|127\.|\[::1\])/.test(u.hostname) || u.hostname.endsWith('.localhost')) return ''
+    return s
+  } catch { return '' }
+}
+
+// Which page of the site a form was filled in, from its address: { slug: 'home', label: 'Home page' }.
+const PAGE_NAMES = {
+  '': ['home', 'Home page'], 'about-us': ['about-us', 'About page'], 'free-ai-audit': ['free-ai-audit', 'Book audit page'],
+  'engagement-model': ['engagement-model', 'How we work page'], services: ['services', 'Services page'],
+  solutions: ['solutions', 'Solutions page'], industries: ['industries', 'Industries page'], 'case-studies': ['case-studies', 'Case studies page'],
+  blog: ['blog', 'Blog'], testimonials: ['testimonials', 'Testimonials page'],
+}
+export function pageOf(url) {
+  try {
+    const parts = new URL(String(url)).pathname.split('/').filter(Boolean)
+    const slug = parts.join('-') || 'home'
+    const hit = PAGE_NAMES[parts.join('/')]
+    if (hit) return { slug: hit[0], label: hit[1] }
+    const words = parts.map(p => p.replace(/-/g, ' ')).join(' / ')
+    return { slug, label: `${words.charAt(0).toUpperCase()}${words.slice(1)} page` }
+  } catch { return null }
+}
+
 // The text kept on the lead (and in the note when the person is already in Zoho).
 export function describe(l) {
   const lines = [cut(l.message, 4000) || 'Free AI audit request from the website.']
   const url = /^https?:\/\//i.test(l.url || '') ? cut(l.url, 450) : ''
   if (url) lines.push('', `Page: ${url}`)
+  const pg = pageOf(l.url)
+  if (pg) lines.splice(1, 0, `Form page: ${pg.label}`)
+  const a = l.attr || {}
+  const first = /^https?:\/\//i.test(a.landing || '') ? cut(a.landing, 450) : ''
+  if (first && first !== url) lines.push(`First page visited: ${first}`)
+  if (a.prev) lines.push(`Came from page: ${cut(a.prev, 120)}`)
+  if (/^https?:\/\//i.test(a.referrer || '')) lines.push(`Referrer: ${cut(a.referrer, 450)}`)
+  const utm = Object.entries(a.utm || {}).filter(([, v]) => v).map(([k, v]) => `${k}=${cut(v, 100)}`).join(', ')
+  if (utm) lines.push(`UTM: ${utm}`)
   if (l.source) lines.push(`Form: ${cut(l.source, 60)}`)
   return lines.join('\n')
 }
@@ -41,7 +79,8 @@ export function describe(l) {
 export function buildLead(l) {
   const { first, last } = splitName(l.name)
   const phone = cut(l.phone, 30)
-  const url = /^https?:\/\//i.test(l.url || '') ? cut(l.url, 450) : ''
+  const url = publicUrl(l.url)
+  const a = l.attr || {}
   const rec = {
     First_Name: first.slice(0, 40),
     Last_Name: last.slice(0, 80),
@@ -51,7 +90,16 @@ export function buildLead(l) {
     Description: describe(l).slice(0, 32000),
   }
   if (phone) { rec.Phone = phone; rec.Mobile = phone }
-  if (url) rec.Landing_Page = url
+  if (url) rec.Landing_Page = url                      // the page the form was filled in
+  const firstUrl = publicUrl(a.landing)
+  if (firstUrl) rec.First_Visited_URL = firstUrl             // Zoho "First Page Visited": where the visit started
+  const ref = publicUrl(a.referrer)
+  if (ref) rec.Referrer = ref                          // the outside site they came from
+  // "UTM sources" always says where the request came from: <source> / <medium> / <page>[ / <campaign>]. With no tagged link the
+  // source is "website" and the medium "audit-form", so the CRM list shows e.g. "website / audit-form / home" or
+  // "linkedin / social / about-us / diwali" for a visitor who arrived through a tagged link.
+  const pg = pageOf(l.url)
+  if (pg) rec.UTM_sources = cut([a.utm?.source || 'website', a.utm?.medium || 'audit-form', pg.slug, a.utm?.campaign].filter(Boolean).join(' / '), 255)
   return rec
 }
 

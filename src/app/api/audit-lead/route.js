@@ -35,6 +35,14 @@ function sameSite(req) {
 
 const text = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '')
 
+// Where the visitor came from (sent by src/lib/attribution.js): first page of the visit, outside referrer, previous page, UTM tags.
+function attribution(a) {
+  if (!a || typeof a !== 'object') return {}
+  const utm = {}
+  for (const k of ['source', 'medium', 'campaign', 'term', 'content']) { const v = text(a.utm?.[k], 100); if (v) utm[k] = v }
+  return { landing: text(a.landing, 450), referrer: text(a.referrer, 450), prev: text(a.prev, 120), utm }
+}
+
 export async function POST(req) {
   if (!sameSite(req)) return reply({ ok: false }, 403)
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown'
@@ -48,7 +56,7 @@ export async function POST(req) {
 
   const lead = {
     name: text(b.name, 120), email: text(b.email, 200).toLowerCase(), phone: text(b.phone, 30), company: text(b.company, 160),
-    message: text(b.message, 4000), source: text(b.source, 60), url: text(b.url, 450),
+    message: text(b.message, 4000), source: text(b.source, 60), url: text(b.url, 450), attr: attribution(b.attr),
   }
   if (!lead.name || !lead.email || !EMAIL_OK.test(lead.email)) return reply({ ok: false }, 400)
 
