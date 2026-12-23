@@ -59,15 +59,19 @@ await test('where the visitor came from goes to the Zoho fields and the note tex
   const attr = { landing: 'https://stratai.io/?utm_source=linkedin&utm_medium=social&utm_campaign=diwali', referrer: 'https://www.linkedin.com/feed/', prev: '/services/hr-ai/', utm: { source: 'linkedin', medium: 'social', campaign: 'diwali' } }
   const r = buildLead({ ...lead, attr })
   assert.equal(r.Landing_Page, 'https://stratai.io/free-ai-audit/')
-  assert.equal(r.First_Visited_URL, attr.landing); assert.equal(r.Referrer, attr.referrer); assert.equal(r.UTM_sources, 'linkedin / social / free-ai-audit / diwali'); assert.match(r.Description, /Form page: Book audit page/)
-  for (const re of [/Page: https:\/\/stratai\.io\/free-ai-audit\//, /First page visited: https:\/\/stratai\.io\/\?utm_source=linkedin/, /Came from page: \/services\/hr-ai\//, /Referrer: https:\/\/www\.linkedin\.com/, /UTM: source=linkedin, medium=social, campaign=diwali/]) assert.match(r.Description, re)
+  assert.equal(r.First_Visited_URL, attr.landing); assert.equal(r.Referrer, attr.referrer); assert.equal(r.UTM_sources, 'linkedin / social / free-ai-audit / diwali / from services/hr-ai'); assert.match(r.Description, /Form page: Book audit page/)
+  for (const re of [/Page: https:\/\/stratai\.io\/free-ai-audit\//, /First page visited: https:\/\/stratai\.io\/\?utm_source=linkedin/, /Came from page: Service: hr-ai \(\/services\/hr-ai\/\)/, /Referrer: https:\/\/www\.linkedin\.com/, /UTM: source=linkedin, medium=social, campaign=diwali/]) assert.match(r.Description, re)
 })
 await test('a visit with no tracking data adds nothing, and localhost addresses are left out', () => {
   const r = buildLead({ ...lead, attr: { landing: '', referrer: '', prev: '', utm: {} } })
   for (const k of ['First_Visited_URL', 'Referrer']) assert.equal(k in r, false, k)
   assert.equal(r.UTM_sources, 'website / audit-form / free-ai-audit')
   assert.doesNotMatch(r.Description, /First page visited|Came from|Referrer|UTM/)
-  for (const [u, slug, label] of [['https://stratai.io/', 'home', 'Home page'], ['https://stratai.io/about-us/', 'about-us', 'About page'], ['https://stratai.io/free-ai-audit/#audit', 'free-ai-audit', 'Book audit page'], ['https://stratai.io/services/hr-ai/', 'services-hr-ai', 'Services / hr ai page']]) {
+  const blog = buildLead({ ...lead, attr: { prev: '/blog/ai-quality-inspection/' } })
+  assert.equal(blog.UTM_sources, 'website / audit-form / free-ai-audit / from blog/ai-quality-inspection')
+  assert.match(blog.Description, /Came from page: Blog post: ai-quality-inspection \(\/blog\/ai-quality-inspection\/\)/)
+  assert.equal(buildLead({ ...lead, attr: { prev: '/' } }).UTM_sources, 'website / audit-form / free-ai-audit / from home')
+  for (const [u, slug, label] of [['https://stratai.io/', 'home', 'Home page'], ['https://stratai.io/about-us/', 'about-us', 'About page'], ['https://stratai.io/free-ai-audit/#audit', 'free-ai-audit', 'Book audit page'], ['https://stratai.io/services/hr-ai/', 'services-hr-ai', 'Service: hr-ai'], ['https://stratai.io/case-studies/tirupur-buying-house/', 'case-studies-tirupur-buying-house', 'Case study: tirupur-buying-house'], ['https://stratai.io/industries/textile-spinning/', 'industries-textile-spinning', 'Industry: textile-spinning'], ['https://stratai.io/solutions/quality-ai/', 'solutions-quality-ai', 'Solution: quality-ai'], ['https://stratai.io/blog/ai-quality-inspection/', 'blog-ai-quality-inspection', 'Blog post: ai-quality-inspection'], ['https://stratai.io/claude-training/', 'claude-training', 'Claude training page'], ['https://stratai.io/contact/', 'contact', 'Contact page']]) {
     const b = buildLead({ ...lead, url: u }); assert.equal(b.UTM_sources, `website / audit-form / ${slug}`); assert.match(b.Description, new RegExp('Form page: ' + label))
   }
   const d = buildLead({ ...lead, url: 'http://localhost:3000/free-ai-audit/', attr: { landing: 'http://localhost:3000/', referrer: 'http://127.0.0.1:3000/x' } })

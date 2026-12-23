@@ -44,14 +44,20 @@ const PAGE_NAMES = {
   '': ['home', 'Home page'], 'about-us': ['about-us', 'About page'], 'free-ai-audit': ['free-ai-audit', 'Book audit page'],
   'engagement-model': ['engagement-model', 'How we work page'], services: ['services', 'Services page'],
   solutions: ['solutions', 'Solutions page'], industries: ['industries', 'Industries page'], 'case-studies': ['case-studies', 'Case studies page'],
-  blog: ['blog', 'Blog'], testimonials: ['testimonials', 'Testimonials page'],
+  blog: ['blog', 'Blog'], testimonials: ['testimonials', 'Testimonials page'], contact: ['contact', 'Contact page'],
+  'knowledge-hub': ['knowledge-hub', 'Knowledge Hub page'], 'vendor-domain-test': ['vendor-domain-test', 'Vendor domain test page'],
+  'claude-training': ['claude-training', 'Claude training page'], 'claude-solutions': ['claude-solutions', 'Claude solutions page'],
+  'claude-partner': ['claude-partner', 'Claude partner page'], 'claude-implementation': ['claude-implementation', 'Claude implementation page'],
 }
+// A page inside a section: /blog/<post>/, /case-studies/<study>/, /services/<service>/, /industries/<industry>/, /solutions/<solution>/
+const SECTIONS = { blog: 'Blog post', 'case-studies': 'Case study', services: 'Service', industries: 'Industry', solutions: 'Solution' }
 export function pageOf(url) {
   try {
     const parts = new URL(String(url)).pathname.split('/').filter(Boolean)
     const slug = parts.join('-') || 'home'
     const hit = PAGE_NAMES[parts.join('/')]
     if (hit) return { slug: hit[0], label: hit[1] }
+    if (SECTIONS[parts[0]] && parts.length === 2) return { slug, label: `${SECTIONS[parts[0]]}: ${parts[1]}` }
     const words = parts.map(p => p.replace(/-/g, ' ')).join(' / ')
     return { slug, label: `${words.charAt(0).toUpperCase()}${words.slice(1)} page` }
   } catch { return null }
@@ -67,7 +73,7 @@ export function describe(l) {
   const a = l.attr || {}
   const first = /^https?:\/\//i.test(a.landing || '') ? cut(a.landing, 450) : ''
   if (first && first !== url) lines.push(`First page visited: ${first}`)
-  if (a.prev) lines.push(`Came from page: ${cut(a.prev, 120)}`)
+  if (a.prev) { const from = pageOf('https://x.invalid' + cut(a.prev, 120)); lines.push(`Came from page: ${from ? from.label + ' (' + cut(a.prev, 120) + ')' : cut(a.prev, 120)}`) }
   if (/^https?:\/\//i.test(a.referrer || '')) lines.push(`Referrer: ${cut(a.referrer, 450)}`)
   const utm = Object.entries(a.utm || {}).filter(([, v]) => v).map(([k, v]) => `${k}=${cut(v, 100)}`).join(', ')
   if (utm) lines.push(`UTM: ${utm}`)
@@ -99,7 +105,8 @@ export function buildLead(l) {
   // source is "website" and the medium "audit-form", so the CRM list shows e.g. "website / audit-form / home" or
   // "linkedin / social / about-us / diwali" for a visitor who arrived through a tagged link.
   const pg = pageOf(l.url)
-  if (pg) rec.UTM_sources = cut([a.utm?.source || 'website', a.utm?.medium || 'audit-form', pg.slug, a.utm?.campaign].filter(Boolean).join(' / '), 255)
+  const from = a.prev ? cut(a.prev, 120).split('/').filter(Boolean).join('/') || 'home' : '' // the page they were on just before, e.g. blog/<post>
+  if (pg) rec.UTM_sources = cut([a.utm?.source || 'website', a.utm?.medium || 'audit-form', pg.slug, a.utm?.campaign, from && `from ${from}`].filter(Boolean).join(' / '), 255)
   return rec
 }
 
