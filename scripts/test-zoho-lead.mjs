@@ -45,6 +45,14 @@ await test('full lead maps to the Zoho fields', () => {
   assert.equal(r.Lead_Source, 'Inbound Campaign'); assert.equal(r.Landing_Page, 'https://stratai.io/free-ai-audit/')
   assert.match(r.Description, /About their business: ring frames/); assert.match(r.Description, /Page: https:\/\/stratai\.io\/free-ai-audit\//); assert.match(r.Description, /Form: free-ai-audit/)
 })
+await test('city goes to the Zoho City field, state and country to the note text', () => {
+  const r = buildLead({ ...lead, city: 'Coimbatore', state: 'Tamil Nadu', country: 'India' })
+  assert.equal(r.City, 'Coimbatore'); assert.equal('State' in r, false); assert.equal('Country' in r, false)
+  assert.match(r.Description, /Location: Coimbatore, Tamil Nadu, India/) // added because the message does not carry it
+  const own = buildLead({ ...lead, message: 'Free audit request. Location: Tirupur, Tamil Nadu, India.', city: 'Tirupur', state: 'Tamil Nadu', country: 'India' })
+  assert.equal((own.Description.match(/Location:/g) || []).length, 1, 'no second Location line')
+  assert.equal('City' in buildLead(lead), false, 'no city, no City field')
+})
 await test('Lead Source can be changed with ZOHO_LEAD_SOURCE', () => {
   process.env.ZOHO_LEAD_SOURCE = 'Paid Ads'
   assert.equal(buildLead(lead).Lead_Source, 'Paid Ads')

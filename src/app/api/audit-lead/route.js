@@ -49,6 +49,7 @@ export async function POST(req) {
   const lead = {
     name: text(b.name, 120), email: text(b.email, 200).toLowerCase(), phone: text(b.phone, 30), company: text(b.company, 160),
     message: text(b.message, 4000), source: text(b.source, 60), url: text(b.url, 450),
+    city: text(b.city, 100), state: text(b.state, 100), country: text(b.country, 100),
   }
   if (!lead.name || !lead.email || !EMAIL_OK.test(lead.email)) return reply({ ok: false }, 400)
 

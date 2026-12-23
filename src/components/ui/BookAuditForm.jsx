@@ -2,7 +2,7 @@
 import { useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, readPlace, placeError, placeLine } from '@/lib/crmLead'
 
 // "Book your free AI audit" form, taken from the form on handbook.stratai.io (same fields, note and thank-you), in this site's colours.
 // Used in the home hero and in the "Book your free AI audit" section of the How we work page. Saves a row in the `leads` table like
@@ -27,20 +27,22 @@ export default function BookAuditForm({ source = 'website', subject = 'Website',
     const fail = msg => { setState('error'); setErr(msg) }
     if (!name || !email) return fail('Full name and work email are required.')
     if (!EMAIL_OK.test(email)) return fail('Please enter a valid email address.')
+    const place = readPlace(fd)
+    if (placeError(place)) return fail(placeError(place))
     setState('loading')
     const about = get(fd, 'message')
     const row = {
       name, email,
       phone: get(fd, 'phone'),
       company: get(fd, 'company'),
-      message: `${subject} free audit request.${about ? `\nAbout their business: ${about}` : ''}`,
+      message: `${subject} free audit request. ${placeLine(place)}${about ? `\nAbout their business: ${about}` : ''}`,
       source,
       lead_source_page: source,
       lead_source_url: window.location.href,
     }
     const { error } = await supabase.from('leads').insert(row)
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
-    sendLeadToCrm(row)
+    sendLeadToCrm({ ...row, ...place })
     setState('success')
     ref.current?.reset()
   }
@@ -63,6 +65,11 @@ export default function BookAuditForm({ source = 'website', subject = 'Website',
         <label>Phone<input name="phone" type="tel" autoComplete="tel" maxLength={30} /></label>
         <label>Company<input name="company" type="text" autoComplete="organization" maxLength={160} /></label>
       </div>
+      <div className="ba-row">
+        <label>City *<input name="city" type="text" autoComplete="address-level2" maxLength={100} required /></label>
+        <label>State *<input name="state" type="text" autoComplete="address-level1" maxLength={100} required /></label>
+      </div>
+      <label>Country *<input name="country" type="text" autoComplete="country-name" defaultValue="India" maxLength={100} required /></label>
       <label>Tell us about your business<textarea name="message" rows={3} maxLength={2000} /></label>
       <input className="ba-hp" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button type="submit" className="ba-btn" disabled={state === 'loading'}>{state === 'loading' ? 'Sending…' : 'Send message →'}</button>

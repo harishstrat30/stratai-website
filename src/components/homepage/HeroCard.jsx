@@ -2,7 +2,7 @@
 import { useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, readPlace, placeError, placeLine } from '@/lib/crmLead'
 import { WHATSAPP } from './content'
 
 // The home hero's right-hand card (2026-12-15, from the owner's design image): the rejection calculator on top and the free-audit form
@@ -47,21 +47,23 @@ export default function HeroCard() {
     if (fd.get('website')) { setState('success'); return }   // spam trap: people never fill it in
     const name = get(fd, 'name'), company = get(fd, 'company'), email = get(fd, 'email').toLowerCase(), phone = get(fd, 'phone')
     const fail = msg => { setState('error'); setErr(msg) }
-    if (!name || !company || !email || !phone) return fail('Please fill in all four fields.')
+    if (!name || !company || !email || !phone) return fail('Please fill in all the fields.')
     if (!EMAIL_OK.test(email)) return fail('Please enter a valid email address.')
     if (phone.replace(/\D/g, '').length < 8) return fail('Please enter a valid mobile number.')
+    const place = readPlace(fd)
+    if (placeError(place)) return fail(placeError(place))
     setState('loading')
     const row = {
       name, email, phone, company,
       // the numbers they set on the calculator go with the lead, so the first call can start from their figure
-      message: `Homepage free audit request (hero). Calculator: ₹${revenue} Cr revenue at ${rate}% rejections loses ${money(cost)} a year; a ${CUT}% cut saves ${money(saving)}.`,
+      message: `Homepage free audit request (hero). ${placeLine(place)} Calculator: ₹${revenue} Cr revenue at ${rate}% rejections loses ${money(cost)} a year; a ${CUT}% cut saves ${money(saving)}.`,
       source: 'homepage',
       lead_source_page: 'homepage',
       lead_source_url: window.location.href,
     }
     const { error } = await supabase.from('leads').insert(row)
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
-    sendLeadToCrm(row)
+    sendLeadToCrm({ ...row, ...place })
     setState('success')
     formRef.current?.reset()
   }
@@ -97,6 +99,9 @@ export default function HeroCard() {
             <input name="company" type="text" placeholder="Company *" aria-label="Company" autoComplete="organization" maxLength={160} required />
             <input name="email" type="email" placeholder="Work email *" aria-label="Work email" autoComplete="email" maxLength={200} required />
             <input name="phone" type="tel" placeholder="Mobile / WhatsApp *" aria-label="Mobile or WhatsApp number" autoComplete="tel" maxLength={30} required />
+            <input name="city" type="text" placeholder="City *" aria-label="City" autoComplete="address-level2" maxLength={100} required />
+            <input name="state" type="text" placeholder="State *" aria-label="State" autoComplete="address-level1" maxLength={100} required />
+            <input name="country" type="text" placeholder="Country *" aria-label="Country" autoComplete="country-name" defaultValue="India" maxLength={100} required style={{ gridColumn: '1 / -1' }} />
           </div>
           <input className="hp-hf-trap" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <button type="submit" className="hp-btn hp-btn-block" disabled={state === 'loading'}>{state === 'loading' ? 'Sending…' : 'Book my free AI audit →'}</button>

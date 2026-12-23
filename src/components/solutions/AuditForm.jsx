@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, readPlace, placeError, placeLine } from '@/lib/crmLead'
 import { AUDIT } from './content'
 import AuditProof from './AuditProof'
 
@@ -27,12 +27,14 @@ export default function AuditForm({ source = 'solutions', subject = 'Solutions p
     const fail = msg => { setState('error'); setErr(msg) }
     if (!name || !company || !phone || !email) return fail('Name, company, work email and mobile number are required.')
     if (!EMAIL_OK.test(email)) return fail('Please enter a valid email address.')
+    const place = readPlace(fd)
+    if (placeError(place)) return fail(placeError(place))
     if (!fd.get('consent')) return fail('Please tick the box to agree to be contacted.')
     const system = get(fd, 'system'), notes = get(fd, 'notes'), tools = fd.getAll('check').map(String), second = get(fd, 'select2')
     const row = {
       name, email, phone, company,
       service_interest: system,
-      message: `${subject} free audit request.${options.length ? ` ${answerLabel}: ${system || 'not chosen'}.` : ''}${second ? `
+      message: `${subject} free audit request. ${placeLine(place)}${options.length ? ` ${answerLabel}: ${system || 'not chosen'}.` : ''}${second ? `
 ${select2Label}: ${second}` : ''}${tools.length ? `
 ${checksLabel}: ${tools.join(', ')}` : ''}${notes ? `
 Notes: ${notes}` : ''}`,
@@ -42,7 +44,7 @@ Notes: ${notes}` : ''}`,
     }
     const { error } = await supabase.from('leads').insert(row)
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
-    sendLeadToCrm(row)
+    sendLeadToCrm({ ...row, ...place })
     setState('success'); ref.current?.reset()
   }
 
@@ -66,6 +68,9 @@ Notes: ${notes}` : ''}`,
           <div className="sp-f"><label htmlFor="sp-company">{companyLabel} *</label><input id="sp-company" name="company" type="text" autoComplete="organization" required /></div>
           <div className="sp-f"><label htmlFor="sp-email">Work email *</label><input id="sp-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required /></div>
           <div className="sp-f"><label htmlFor="sp-phone">Mobile / WhatsApp *</label><input id="sp-phone" name="phone" type="tel" autoComplete="tel" placeholder="+91" required /></div>
+          <div className="sp-f"><label htmlFor="sp-city">City *</label><input id="sp-city" name="city" type="text" autoComplete="address-level2" maxLength={100} required /></div>
+          <div className="sp-f"><label htmlFor="sp-state">State *</label><input id="sp-state" name="state" type="text" autoComplete="address-level1" maxLength={100} required /></div>
+          <div className="sp-f sp-full"><label htmlFor="sp-country">Country *</label><input id="sp-country" name="country" type="text" autoComplete="country-name" defaultValue="India" maxLength={100} required /></div>
           {options.length === 0 ? null : radio ? (
             <fieldset className="sp-full sp-radios">
               <legend>{label}</legend>
