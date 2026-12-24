@@ -10,7 +10,7 @@ export const EMAIL = 'hello@stratai.io'
 export const WHATSAPP = 'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
 export const ADDRESS_LINES = ['Suite #P3A-025, Viya Workspace Phase 3,', 'No. 4-5/2, Shri Maharishi Tech Park,', 'Om Namasivaya Nagar, Thudiyalur Road,', 'Saravanampatti, Coimbatore 641035, Tamil Nadu, India']
 export const MAP_SRC = 'https://www.google.com/maps?q=Viya+Workspace+Phase-3+Saravanampatti+Coimbatore&ll=11.0786422,76.9995455&z=17&output=embed'
-export const MAP_LINK = 'https://www.google.com/maps?cid=11204835657350253965'   // the office's Google listing (opens in Google Maps)
+export const MAP_LINK = 'https://share.google/U20h9EMbxrjQC2HPw'   // the office's Google listing (opens in Google Maps)
 
 // Hero, rebuilt 2026-12-15 from the owner's design image: headline + lead, four outcome chips, "Work that shipped", proof line and
 // partner badge on the left; the rejection calculator joined to the audit form in one card on the right.

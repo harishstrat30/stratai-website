@@ -20,7 +20,7 @@ export const PHONE_TEL = 'tel:+918925313148'
 export const WHATSAPP = 'https://wa.me/918925313148?text=Hi%20StratAI%2C%20I%20would%20like%20to%20book%20a%20free%20half-day%20AI%20audit.'
 export const EMAIL = 'hello@stratai.io'
 export const MAP_SRC = 'https://www.google.com/maps?q=Viya+Workspace+Phase-3+Saravanampatti+Coimbatore&ll=11.0786422,76.9995455&z=17&output=embed'
-export const MAP_LINK = 'https://www.google.com/maps?cid=11204835657350253965'   // the office's Google listing (opens in Google Maps)
+export const MAP_LINK = 'https://share.google/U20h9EMbxrjQC2HPw'   // the office's Google listing (opens in Google Maps)
 
 export const META = {
   title: 'About StratAI | Stratworks Consulting LLP, Team & Story',

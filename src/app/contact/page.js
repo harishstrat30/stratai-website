@@ -15,7 +15,7 @@ const PHONE = '+918925313148'
 const PHONE_DISPLAY = '+91 89253 13148'
 const ADDRESS = 'Stratworks Consulting LLP, Suite #P3A-025, Viya Workspace Phase 3, No. 4-5/2, Shri Maharishi Tech Park, Om Namasivaya Nagar, Thudiyalur Road, Saravanampatti, Coimbatore 641035.'
 // Google Maps listing of the building the office is in (Viya Workspace Phase-3, Shri Maharishi Tech Park).
-const GMB = 'https://www.google.com/maps?cid=11204835657350253965'
+const GMB = 'https://share.google/U20h9EMbxrjQC2HPw'
 const HOURS = [
   { day: 'Monday – Friday', time: '9:30 AM – 6:00 PM', open: true },
   { day: 'Saturday',        time: 'Closed',             open: false },

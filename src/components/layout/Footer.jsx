@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getSettings } from '@/lib/supabase'
 import StratAILogo from '@/components/ui/StratAILogo'
 import { SOLUTIONS, INDUSTRIES, SERVICES, AUDIT_HREF, RESOURCES, LINKEDIN_HREF, INSTAGRAM_HREF, YOUTUBE_HREF, WHATSAPP_HREF } from '@/lib/nav'
+import { MAP_LINK } from '@/components/about/content'
 
 // The four icons in the footer, in this order. The pictures are in public/social/<key>.webp.
 const SOCIAL = [
@@ -63,9 +64,10 @@ export default async function Footer() {
             <a href="tel:+918925313148" className="ft-contact" style={{ color: 'rgba(255,255,255,0.92)', fontSize: 'var(--fs-small)', textDecoration: 'none', display: 'block', marginBottom: '8px' }}>
               +91 89253 13148
             </a>
-            <div style={{ fontSize: 'var(--fs-small)', color: 'rgba(255,255,255,0.85)', lineHeight: '1.6', marginBottom: '12px' }}>
+            {/* the address opens the office's Google listing (same link as the Contact, About and Home pages) */}
+            <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" aria-label="Open the StratAI office in Google Maps" style={{ display: 'block', fontSize: 'var(--fs-small)', color: 'rgba(255,255,255,0.85)', lineHeight: '1.6', marginBottom: '12px', textDecoration: 'none' }}>
               Suite #P3A-025, Viya Workspace Phase 3,<br />No. 4-5/2, Shri Maharishi Tech Park,<br />Om Namasivaya Nagar, Thudiyalur Road,<br />Saravanampatti, Coimbatore 641035.
-            </div>
+            </a>
             {/* Social and contact icons, no boxes (the owner's own icon set, cut into public/social/): WhatsApp, LinkedIn, Instagram, YouTube.
                 Each link keeps a text label for screen readers, and each icon sits in a 40px square, a comfortable tap size on a phone. */}
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px' }}>
