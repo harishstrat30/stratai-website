@@ -221,6 +221,15 @@ const SAMPLES = {
     </Frame>
   ),
 
+  // ── HR AI page and cards (made-up figures, as in the mockup's before/after story) ──
+  hrforecast: () => (
+    <Frame title="HR AI — Monday forecast">
+      <Row2 a="Ring frames, 6 am" b="38 likely to extend leave" pill="Plan cover" tone="warn" />
+      <Row2 a="Doffers" b="3 on the attrition watchlist" pill="HR to talk" tone="info" />
+      <Row2 a="Payslip questions" b="Answered on WhatsApp" pill="Done" />
+    </Frame>
+  ),
+
   // ── Zoho CRM AI page ──
   blueprint: () => (
     <Frame title="Blueprint · Enquiry to order">

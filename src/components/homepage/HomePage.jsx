@@ -221,7 +221,7 @@ function Services() {
     <section className="hp-cream hp-sec" id="services" aria-labelledby="hp-svc">
       <div className="hp-wrap">
         <Head eyebrow={SERVICES.eyebrow} h2={SERVICES.h2} p={SERVICES.p} id="hp-svc" />
-        <div className="hp-grid hp-g4">
+        <div className="hp-grid hp-g5">
           {SERVICES.items.map(s => (
             <Link href={s.href} className="hp-card" key={s.name}>
               <Sample id={s.sample} />

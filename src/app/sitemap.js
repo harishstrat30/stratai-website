@@ -30,10 +30,12 @@ export default async function sitemap() {
     ['', 'weekly', 1.0],
     ['/solutions', 'monthly', 0.95],
     ...SOLUTION_ORDER.map(s => [`/solutions/${s}`, 'monthly', 0.9]),
+    ['/solutions/engineering-drawing-ai', 'monthly', 0.9],   // fixed page (added 2026-12-22), not one of the five systems in SOLUTION_ORDER
     ['/industries', 'monthly', 0.9],
     ...INDUSTRIES.map(i => [`/industries/${i.slug}`, 'monthly', 0.85]),
     ['/free-ai-audit', 'monthly', 0.95],
     ['/services', 'monthly', 0.9],
+    ['/services/hr-ai', 'monthly', 0.8],   // fixed page (added 2026-12-22), not a row in the `services` table, so it is listed by hand
     ['/engagement-model', 'monthly', 0.9],
     ['/claude-partner', 'monthly', 0.9],
     ['/claude-implementation', 'monthly', 0.85],

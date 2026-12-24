@@ -124,6 +124,7 @@ export const SERVICES = {
     { name: 'Zoho CRM AI', p: 'Zoho implementations with AI scoring and pipeline forecasting.', href: '/services/zoho-crm-ai/', sample: 'kanban' },
     { name: 'AI marketing automation', p: 'Lifecycle journeys on MoEngage, WATI, Interakt and Shopify.', href: '/services/marketing-automation/', sample: 'whatsapp' },
     { name: 'E-commerce AI', p: 'Amazon, Flipkart and Shopify ad, inventory and pricing AI.', href: '/services/ecommerce-ai/', sample: 'repricing' },
+    { name: 'HR AI', p: 'Attendance, attrition and hiring AI for factory workforces.', href: '/services/hr-ai/', sample: 'hrforecast' },
   ],
 }
 

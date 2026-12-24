@@ -163,7 +163,7 @@ export const SOLUTIONS = {
     { sample: 'ipTProcurement', kicker: 'Procurement AI', h3: 'Cotton buying, mixing and price forecasting', p: 'Compares bale lots on fibre properties, price and lead time, and suggests the lowest-cost mixing that still meets your count’s quality. At Precot it found ₹1 crore in yearly savings.', chips: ['Cotton procurement', 'Mixing optimisation', 'Price watch'], link: ['Explore Procurement AI for spinning →', '/solutions/procurement-ai/'] },
     { sample: 'ipTEnergy', kicker: 'Energy insight', h3: 'Power cost per kg of yarn (UKG), daily', p: 'Breaks power down by department and machine every day, so the biggest conversion cost is managed shift by shift instead of month by month.', chips: ['UKG', 'Conversion cost', 'Energy audit'], link: ['Explore Energy insight for spinning →', '/solutions/throughput-ai/'] },
   ],
-  note: ['Selling yarn too? ', ['Delivery AI', '/solutions/delivery-ai/'], ' tracks yarn orders to dispatch, and ', ['Revenue AI', '/solutions/revenue-ai/'], ' handles enquiries from weavers, knitters and agents.'],
+  note: ['Selling yarn too? ', ['Delivery AI', '/solutions/delivery-ai/'], ' tracks yarn orders to dispatch, and ', ['Revenue AI', '/solutions/revenue-ai/'], ' handles enquiries from weavers, knitters and agents. Hostel workers and festival absenteeism? ', ['HR AI', '/services/hr-ai/'], ' forecasts who will turn up.'],
 }
 
 export const CASE = {

@@ -23,6 +23,9 @@ export const SOLUTIONS = [
   { abbr: 'DAS', slug: 'delivery-ai',     name: 'Delivery AI',     desc: 'Fewer delays and better on-time delivery' },
   { abbr: 'RAS', slug: 'revenue-ai',      name: 'Revenue AI',      desc: 'More leads, conversions and revenue' },
   { abbr: 'PAS', slug: 'procurement-ai',  name: 'Procurement AI',  desc: 'Lower purchase cost and smarter sourcing' },
+  // Added 2026-12-22 (owner's mockup): a fixed page, not one of the five AI Advantage Systems, so it is NOT in SOLUTION_ORDER (src/lib/solutionsData.js);
+  // the page is src/app/solutions/engineering-drawing-ai/ and the sitemap lists it by hand. "EDA" is the menu badge, like QAS and TAS.
+  { abbr: 'EDA', slug: 'engineering-drawing-ai', name: 'Engineering Drawing AI', desc: 'Turn 2D drawings into 3D models, BOMs and quotes' },
 ]
 
 export const INDUSTRIES = [
@@ -47,6 +50,10 @@ const ALL_SERVICE_GROUPS = [
       { slug: 'autonomous-agent-systems', name: 'Autonomous Agent Systems',            desc: 'Custom multi-agent systems built on Claude, connected to ERP' },
       { slug: 'knowledge-architecture',   name: 'Manufacturing Knowledge Architecture', desc: 'Searchable AI knowledge bases from SOPs, catalogues and email' },
       { slug: 'zoho-crm-ai',              name: 'Zoho CRM AI',                         desc: 'Zoho implementations with AI scoring and pipeline forecasting' },
+      // Added 2026-12-22 (owner's mockup): a fixed page (src/app/services/hr-ai/), not a row in the `services` table, listed in the sitemap by hand.
+      // Also a card on the Services hub (components/services-hub/content.js) and on the home page Services row (components/homepage/content.js), where it comes last
+      // as "07 · Build" (the SEO spec for this page asks for both links); linked from the textile and garment industry pages too.
+      { slug: 'hr-ai',                    name: 'HR AI',                               desc: 'Attendance, attrition and hiring AI for factory workforces' },
     ],
   },
   {

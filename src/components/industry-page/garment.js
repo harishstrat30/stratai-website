@@ -143,7 +143,7 @@ export const SOLUTIONS = {
     { sample: 'ipGThroughput', kicker: 'Throughput AI', h3: 'Sewing line efficiency, line balancing and bottlenecks', p: 'Tracks hourly output against SAM by line and operation, spots the bottleneck operation early and suggests how to rebalance the line.', chips: ['Line efficiency', 'Line balancing', 'SAM / SMV'], link: ['Explore Throughput AI for garments →', '/solutions/throughput-ai/'] },
     { sample: 'ipGDocument', kicker: 'Document AI', h3: 'Tech packs, purchase orders and export documents, read automatically', p: 'Reads buyer POs, tech packs, packing lists and invoices, extracts the data into your systems and flags mismatches before the shipment leaves.', chips: ['PO automation', 'Tech pack extraction', 'Packing list checks'], link: ['Explore Document AI for garments →', '/services/'] },
   ],
-  note: ['Fabric and trims buying? ', ['Procurement AI', '/solutions/procurement-ai/'], '. Buyer enquiries and merchandising emails? ', ['Revenue AI', '/solutions/revenue-ai/'], ' and ', ['Zoho CRM AI', '/services/zoho-crm-ai/'], '.'],
+  note: ['Fabric and trims buying? ', ['Procurement AI', '/solutions/procurement-ai/'], '. Buyer enquiries and merchandising emails? ', ['Revenue AI', '/solutions/revenue-ai/'], ' and ', ['Zoho CRM AI', '/services/zoho-crm-ai/'], '. Seasonal hiring and contractor teams? ', ['HR AI', '/services/hr-ai/'], '.'],
 }
 
 export const CASE = {

@@ -14,13 +14,14 @@ export const META = {
 
 export const HERO = {
   sub: 'AI strategy, development and implementation services for manufacturers in India.',
-  intro: 'offers four AI services (strategy, Zoho CRM AI, marketing automation and e-commerce AI), delivered by one Coimbatore team from roadmap to a system your people use every day.',
+  intro: 'offers five AI services (strategy, Zoho CRM AI, HR AI, marketing automation and e-commerce AI), delivered by one Coimbatore team from roadmap to a system your people use every day.',
   askH: 'What do you need help with?',
   chips: [
     ['I need an AI roadmap', '#ai-strategy-consulting'],
     ['Build AI agents on our ERP', '#autonomous-agent-systems'],
     ['Make our SOPs searchable', '#knowledge-architecture'],
     ['Get more from Zoho CRM', '#zoho-crm-ai'],
+    ['Predict absences and attrition', '#hr-ai'],
     ['Automate WhatsApp & email', '#marketing-automation'],
     ['Grow Amazon / Shopify sales', '#ecommerce-ai'],
   ],
@@ -50,6 +51,7 @@ const SOL = {
   delivery: ['Delivery AI', '/solutions/delivery-ai/'],
   revenue: ['Revenue AI', '/solutions/revenue-ai/'],
   procurement: ['Procurement AI', '/solutions/procurement-ai/'],
+  throughput: ['Throughput AI', '/solutions/throughput-ai/'],
 }
 
 export const COMPARE = {
@@ -62,6 +64,7 @@ export const COMPARE = {
     ['Autonomous agent systems', 'autonomous-agent-systems', 'Work is stuck in email, Excel and ERP screens', 'AI agents running on your ERP', 'Delivery · Procurement AI'],
     ['Manufacturing knowledge architecture', 'knowledge-architecture', 'Answers live in people’s heads and old files', 'Searchable AI knowledge base', 'Quality · Revenue AI'],
     ['Zoho CRM AI', 'zoho-crm-ai', 'Leads slip, follow-up is manual', 'AI-scored Zoho pipeline', 'Revenue AI'],
+    ['HR AI', 'hr-ai', 'Absences and attrition surprise you', 'Forecasts, hiring and a WhatsApp HR helpdesk', 'Throughput AI'],
     ['AI marketing automation', 'marketing-automation', 'Customers don’t reorder', 'Automated WhatsApp & email journeys', 'Revenue AI'],
     ['E-commerce AI', 'ecommerce-ai', 'Marketplace growth eats margin', 'AI ads, pricing & stock control', 'Revenue · Delivery AI'],
   ],
@@ -126,6 +129,15 @@ export const SERVICES = {
       get: 'Marketplace growth you can see in contribution margin.',
       powers: [SOL.revenue, SOL.delivery],
       read: [['Shopify AI automation in India', post('shopify-ai-automation-india')], ['E-commerce customer intelligence case study', '/case-studies/ai-ecommerce-customer-intelligence-automation/']],
+    },
+    {
+      id: 'hr-ai', slug: 'hr-ai', stage: '07 · Build', name: 'HR AI', sample: 'hrforecast',
+      h3: 'HR AI: know who will show up, who might leave and who to hire next',
+      lead: 'We build HR AI for factories with large, shift-based workforces: absenteeism and attrition forecasts, faster blue-collar hiring and a WhatsApp helpdesk that answers workers in their own language. People make every decision.',
+      bullets: ['Absenteeism and attrition forecasts by line and shift', 'Blue-collar hiring and onboarding on WhatsApp', 'WhatsApp HR helpdesk in local languages'],
+      get: 'Fewer surprise gaps on the line, and an HR team that talks to workers instead of chasing registers.',
+      powers: [SOL.throughput],
+      read: [['Choosing the right AI champion in your factory', post('ai-transformation-manufacturing-champion-selection')], ['How culture shapes AI adoption in manufacturing', post('ai-consulting-services-culture-manufacturing')]],
     },
   ],
 }
