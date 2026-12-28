@@ -59,6 +59,8 @@ export const FORM_OPTIONS = [
 ]
 
 export const HERO = {
+  // The big brand headline (a paragraph with the look of the headline, as on the other Services and industry pages); the page's one H1 is the keyword line `h1` below it. Written by me 2026-12-28: the owner must confirm.
+  brand: ['A drawing at 4 pm. ', 'A quote by morning.'],
   h1: 'Engineering drawing AI that turns 2D drawings into 3D models, BOMs and quotes',
   lead: 'Your OEM sends a PDF drawing at 4 pm and wants a price by morning. Our AI reads the drawing, builds the 3D model, pulls out every dimension and part, and hands your engineer a draft to check. The quote goes out the same day — not next week.',
   buttons: [['Book my free AI audit →', 'audit'], ['WhatsApp us a sample drawing', WA_DRAWING]],

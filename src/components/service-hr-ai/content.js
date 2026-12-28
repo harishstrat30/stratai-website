@@ -65,6 +65,8 @@ export const FORM_OPTIONS = [
 export const FORM_SIZES = ['Under 200', '200 to 500', '500 to 1,000', 'More than 1,000']
 
 export const HERO = {
+  // The big brand headline (a paragraph with the look of the headline, as on the other Services and industry pages); the page's one H1 is the keyword line `h1` below it. Written by me 2026-12-28: the owner must confirm.
+  brand: ['Know on Saturday who will show up ', 'on Monday.'],
   h1: 'HR AI for manufacturing: know who will show up, who might leave, and who to hire next',
   lead: 'It’s 6 am on the Monday after a festival and your supervisor is counting heads at the gate. Our HR AI tells you on Saturday which lines will be short, flags workers who may be about to leave, and answers payslip and leave questions on WhatsApp in your workers’ own language.',
   buttons: [['Book my free AI audit →', 'audit'], ['WhatsApp us your HR headache', WA_HR]],

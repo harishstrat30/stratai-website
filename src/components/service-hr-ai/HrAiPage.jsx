@@ -64,7 +64,8 @@ function Hero() {
         <nav className="sp-crumb" aria-label="Breadcrumb"><Link href="/">Home</Link> › <Link href="/services/">Services</Link> › {NAME}</nav>
         <div className="sv-hero-grid">
           <div>
-            <h1 className="sp-h1 sp-h1-kw" id="sp-h1">{HERO.h1}</h1>
+            <p className="sp-h1">{HERO.brand[0]}<em>{HERO.brand[1]}</em></p>
+            <h1 className="sv-sub" id="sp-h1">{HERO.h1}</h1>
             <p className="sp-lead">{HERO.lead}</p>
             <div className="sp-btns">{HERO.buttons.map((b, i) => <Btn key={b[0]} b={b} line={i > 0} />)}</div>
             <ul className="hr-ticks">{HERO.ticks.map(t => <li key={t}>{t}</li>)}</ul>

@@ -5,6 +5,7 @@ import ArticleBody from './ArticleBody'
 import Toc from './Toc'
 import { CLOSING_CTA } from './models'
 import { imgProps } from '@/lib/imageUrl'
+import { PAGE_LINKS } from './pageLinks'
 
 // The blog post template used by every post (design from "Blog · AI Defect Detection (merged, new template).pdf").
 // `model` is built in ./models.js, either from a hand-built article file or from the database post's HTML.
@@ -113,6 +114,13 @@ export default function NewTemplatePost({ model: m }) {
                 <h2 id="faqs">{m.faqHeading}</h2>
                 {m.faqs.map(f => <article key={f.question}><h3>{f.question}</h3><p>{f.answer}</p></article>)}
               </section>
+            )}
+
+            {(PAGE_LINKS[m.slug] || []).length > 0 && (
+              <aside className="bt-pages" aria-label="Related on StratAI">
+                <small>Related on StratAI</small>
+                {PAGE_LINKS[m.slug].map(l => <p key={l.href}><Link href={l.href}>{l.label} →</Link> {l.text}</p>)}
+              </aside>
             )}
 
             {m.closingCta && <div className="bt-closing"><ArticleBody blocks={[CLOSING_CTA]} /></div>}

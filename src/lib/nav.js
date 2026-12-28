@@ -53,7 +53,7 @@ const ALL_SERVICE_GROUPS = [
       // Added 2026-12-22 (owner's mockup): a fixed page (src/app/services/hr-ai/), not a row in the `services` table, listed in the sitemap by hand.
       // Also a card on the Services hub (components/services-hub/content.js) and on the home page Services row (components/homepage/content.js), where it comes last
       // as "07 · Build" (the SEO spec for this page asks for both links); linked from the textile and garment industry pages too.
-      { slug: 'hr-ai',                    name: 'HR AI',                               desc: 'Attendance, attrition and hiring AI for factory workforces' },
+      { slug: 'hr-ai',                    name: 'HR AI for manufacturing',                               desc: 'Attendance, attrition and hiring AI for factory workforces' },
     ],
   },
   {

@@ -233,6 +233,11 @@ export const TEMPLATE_CSS = `
 .bt-gallery img{display:block;width:100%;height:auto;border-radius:var(--r-card);border:1px solid var(--border)}
 .bt-gallery figcaption{font-size:13px;color:var(--text2);margin-top:6px}
 
+.bt-pages{border:1px solid var(--border);border-radius:var(--r-card);background:var(--orange-light);padding:18px 22px;margin:28px 0 0}
+.bt-pages small{display:block;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:8px}
+.bt-pages p{margin:0 0 8px;font-size:15px;line-height:1.65;color:var(--text2)}
+.bt-pages p:last-child{margin:0}
+.bt-pages a{color:var(--orange-ink);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .bt-about{border:1px solid var(--border);border-radius:var(--r-card);background:#fff;padding:18px 22px;margin-top:16px}
 .bt-about small{display:block;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:8px}
 .bt-about p{margin:0 0 8px;font-size:15px;line-height:1.65;color:var(--text2)}
