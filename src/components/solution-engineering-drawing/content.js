@@ -34,7 +34,7 @@ export const VIDEO = {
   file: '/videos/engineering-drawing-ai.mp4',
   poster: '/videos/engineering-drawing-ai-poster.jpg',
   width: 1280, height: 720,
-  uploadDate: '2026-12-24',
+  uploadDate: '2026-12-24T12:00:00+05:30',   // full ISO 8601 with a time zone: Google Search Console flags a bare date ("missing a timezone")
   title: 'A 2D drawing becomes a 3D model: engineering drawing AI demo',
   caption: 'Watch: a 2D drawing becomes a 3D model in 20 seconds.',
   description: 'A 20-second StratAI trailer for engineering drawing AI: a 2D heat exchanger drawing is read, understood from the front, top and section views, and rebuilt as a part-by-part 3D model that links back to the drawing.',

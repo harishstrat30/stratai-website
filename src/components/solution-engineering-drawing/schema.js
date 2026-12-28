@@ -66,7 +66,7 @@ export function engineeringDrawingSchema() {
       name: VIDEO.title,
       description: VIDEO.description || VIDEO.caption,
       thumbnailUrl: `https://img.youtube.com/vi/${id}/maxresdefault.jpg`,
-      uploadDate: VIDEO.uploadDate || META.updatedISO,   // replace with the real YouTube upload date when the video is published
+      uploadDate: VIDEO.uploadDate || `${META.updatedISO}T12:00:00+05:30`,   // replace with the real YouTube upload date when the video is published
       duration: 'PT21S',
       embedUrl: `https://www.youtube-nocookie.com/embed/${id}`,
       contentUrl: VIDEO.url,

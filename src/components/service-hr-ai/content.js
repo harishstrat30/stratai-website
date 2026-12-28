@@ -39,7 +39,7 @@ export const VIDEO = {
   file: '/videos/hr-ai-intelligence.mp4',
   poster: '/videos/hr-ai-intelligence-poster.jpg',
   width: 1280, height: 720,
-  uploadDate: '2026-12-24',
+  uploadDate: '2026-12-24T12:00:00+05:30',   // full ISO 8601 with a time zone: Google Search Console flags a bare date ("missing a timezone")
   title: 'HR AI for manufacturing: HR intelligence for a factory workforce in 20 seconds',
   caption: 'Watch: HR intelligence for a factory workforce in 20 seconds.',
   description: 'A 20-second StratAI trailer for HR AI: attendance capture, policy-based leave decisions and an HR intelligence dashboard for a factory workforce. The dashboard figures in the video are illustrative.',
