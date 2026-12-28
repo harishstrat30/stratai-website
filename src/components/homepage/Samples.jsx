@@ -123,6 +123,16 @@ const SAMPLES = {
     </Frame>
   ),
 
+  // The Engineering Drawing AI card on the home page (made-up figures, like the other sample views)
+  drawing: () => (
+    <Frame title="Drawing to quote">
+      <Stat label="Quote turnaround · this month" value="1 day" delta="▼ from 4 days by hand" />
+      <Bars v={[100, 88, 74, 60, 48, 36, 25]} h={26} />
+      <Row2 a="Pump casing · rev C" b="3D model + BOM ready" pill="Review" tone="warn" />
+      <Row2 a="Shaft · rev A" b="Quote draft ready" pill="Approved" />
+    </Frame>
+  ),
+
   // ── Industries ──
   spinning: () => (
     <Frame title="Yarn quality">

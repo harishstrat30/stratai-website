@@ -172,7 +172,7 @@ function Solutions() {
     <section className="hp-cream hp-sec" id="solutions" aria-labelledby="hp-sol">
       <div className="hp-wrap">
         <Head eyebrow={SOLUTIONS.eyebrow} h2={SOLUTIONS.h2} p={SOLUTIONS.p} id="hp-sol" />
-        <div className="hp-grid hp-g5">
+        <div className="hp-grid hp-g3">
           {SOLUTIONS.items.map(s => (
             <article className="hp-card" key={s.code}>
               <Sample id={s.sample} />

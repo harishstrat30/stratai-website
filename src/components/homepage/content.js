@@ -89,16 +89,17 @@ export const DIFFERENT = {
 
 export const SOLUTIONS = {
   eyebrow: 'Solutions',
-  h2: 'Five AI Advantage Systems for manufacturing',
-  p: 'Each system targets one P&L line. Most clients start with the one where the loss is largest today.',
+  h2: 'AI solutions for manufacturing',
+  p: 'Five AI Advantage Systems, each targeting one P&L line, plus Engineering Drawing AI for plants that run on drawings. Most clients start with the one where the loss is largest today.',
   items: [
     { code: 'QAS', name: 'Quality AI', p: 'AI defect detection and quality control that cuts rejection rates.', link: 'AI for quality control →', href: '/solutions/quality-ai/', sample: 'quality' },
     { code: 'TAS', name: 'Throughput AI', p: 'Predictive maintenance and planning to raise output without adding cost.', link: 'AI for throughput →', href: '/solutions/throughput-ai/', sample: 'oee' },
     { code: 'DAS', name: 'Delivery AI', p: 'Order tracking and delay prediction for better on-time delivery.', link: 'AI for on-time delivery →', href: '/solutions/delivery-ai/', sample: 'tracker' },
     { code: 'RAS', name: 'Revenue AI', p: 'CRM intelligence and lead scoring to grow conversions.', link: 'AI for sales growth →', href: '/solutions/revenue-ai/', sample: 'leads' },
     { code: 'PAS', name: 'Procurement AI', p: 'Sourcing and purchase-cost intelligence across suppliers.', link: 'AI for procurement →', href: '/solutions/procurement-ai/', sample: 'quotes' },
+    { code: 'EDA', name: 'Engineering Drawing AI', p: 'Turn 2D drawings into 3D models, BOMs and quote drafts.', link: 'AI for engineering drawings →', href: '/solutions/engineering-drawing-ai/', sample: 'drawing' },
   ],
-  banner: { b: 'Not sure which system fits your plant?', t: 'The free audit ranks them for you.', compare: 'Compare all five systems', cta: 'Get my systems ranked' },
+  banner: { b: 'Not sure which system fits your plant?', t: 'The free audit ranks them for you.', compare: 'Compare all solutions', cta: 'Get my systems ranked' },
 }
 
 export const INDUSTRIES = {
