@@ -36,6 +36,7 @@ export default async function sitemap() {
     ['/free-ai-audit', 'monthly', 0.95],
     ['/services', 'monthly', 0.9],
     ['/services/hr-ai', 'monthly', 0.8],   // fixed page (added 2026-12-22), not a row in the `services` table, so it is listed by hand
+    ['/services/ai-production-planning-consulting', 'monthly', 0.8],   // fixed page (added 2026-12-29), listed by hand like hr-ai
     ['/engagement-model', 'monthly', 0.9],
     ['/claude-partner', 'monthly', 0.9],
     ['/claude-implementation', 'monthly', 0.85],

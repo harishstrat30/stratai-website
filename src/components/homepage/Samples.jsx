@@ -54,6 +54,29 @@ const Line = ({ pts, h = 40 }) => {
   )
 }
 
+// A small 2D engineering drawing for the Engineering Drawing AI card: a stepped shaft in side view with its centre line and an
+// orange dimension line, next to its end view (circles, bolt holes, centre cross). Plain SVG lines, no text, made-up part.
+const Drawing = ({ h = 26 }) => (
+  <svg className="hp-dwg" viewBox="0 0 240 70" preserveAspectRatio="xMidYMid meet" style={{ minHeight: h }} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round">
+    {/* side view: stepped shaft */}
+    <path d="M10 26 H34 V16 H46 V10 H104 V16 H116 V26 H152 V38 H116 V48 H104 V54 H46 V48 H34 V38 H10 Z" />
+    <path d="M46 10 V54 M104 10 V54" strokeWidth="1" />
+    {/* centre lines */}
+    <path d="M4 32 H158 M200 4 V60 M172 32 H228" strokeWidth=".9" strokeDasharray="8 2.5 1.5 2.5" />
+    {/* end view */}
+    <circle cx="200" cy="32" r="24" />
+    <circle cx="200" cy="32" r="11" />
+    <circle cx="200" cy="32" r="17.5" strokeWidth=".9" strokeDasharray="3 2.5" />
+    <circle cx="200" cy="14.5" r="2.4" strokeWidth="1" /><circle cx="200" cy="49.5" r="2.4" strokeWidth="1" />
+    <circle cx="182.5" cy="32" r="2.4" strokeWidth="1" /><circle cx="217.5" cy="32" r="2.4" strokeWidth="1" />
+    {/* dimension lines in orange */}
+    <g style={{ color: 'var(--orange-ink)' }} stroke="currentColor" strokeWidth="1.2">
+      <path d="M46 56.5 V67 M104 56.5 V67 M46 63 H104 M46 63 l4 -2.2 M46 63 l4 2.2 M104 63 l-4 -2.2 M104 63 l-4 2.2" />
+      <path d="M176 58 V67 M224 58 V67 M176 63 H224 M176 63 l4 -2.2 M176 63 l4 2.2 M224 63 l-4 -2.2 M224 63 l-4 2.2" />
+    </g>
+  </svg>
+)
+
 const HBars = ({ items }) => items.map(([label, v], i) => (
   <div className="hp-hb" key={label}>
     <span>{label}</span>
@@ -126,8 +149,8 @@ const SAMPLES = {
   // The Engineering Drawing AI card on the home page (made-up figures, like the other sample views)
   drawing: () => (
     <Frame title="Drawing to quote">
-      <Stat label="Quote turnaround · this month" value="1 day" delta="▼ from 4 days by hand" />
-      <Bars v={[100, 88, 74, 60, 48, 36, 25]} h={26} />
+      <small className="hp-cap">Quote turnaround · <b>1 day</b>, from 4 days by hand</small>
+      <Drawing h={26} />
       <Row2 a="Pump casing · rev C" b="3D model + BOM ready" pill="Review" tone="warn" />
       <Row2 a="Shaft · rev A" b="Quote draft ready" pill="Approved" />
     </Frame>
@@ -237,6 +260,14 @@ const SAMPLES = {
       <Row2 a="Ring frames, 6 am" b="38 likely to extend leave" pill="Plan cover" tone="warn" />
       <Row2 a="Doffers" b="3 on the attrition watchlist" pill="HR to talk" tone="info" />
       <Row2 a="Payslip questions" b="Answered on WhatsApp" pill="Done" />
+    </Frame>
+  ),
+
+  // The AI production planning consulting card on the home page (made-up figures, like the table on the service page)
+  planning: () => (
+    <Frame title="Production plan · load">
+      <TBars items={[['Cutting', 92, '92%', ''], ['Stitching', 100, '125%', 'r'], ['Finishing', 91, '91%', '']]} />
+      <Row2 a="Urgent order added" b="Stitching is over capacity" pill="Replan" tone="warn" />
     </Frame>
   ),
 

@@ -126,6 +126,7 @@ export const SERVICES = {
     { name: 'AI marketing automation', p: 'Lifecycle journeys on MoEngage, WATI, Interakt and Shopify.', href: '/services/marketing-automation/', sample: 'whatsapp' },
     { name: 'E-commerce AI', p: 'Amazon, Flipkart and Shopify ad, inventory and pricing AI.', href: '/services/ecommerce-ai/', sample: 'repricing' },
     { name: 'HR AI for manufacturing', p: 'Attendance, attrition and hiring AI for factory workforces.', href: '/services/hr-ai/', sample: 'hrforecast' },
+    { name: 'AI production planning consulting', p: 'Find the real bottleneck and keep your plan current with AI.', href: '/services/ai-production-planning-consulting/', sample: 'planning' },
   ],
 }
 

@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, Fragment } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import StratAILogo from '@/components/ui/StratAILogo'
@@ -156,14 +156,15 @@ function Panel({ k, go }) {
         <>
           <div>
             <div className="hn-cols">
-              {SERVICE_GROUPS.map(g => (
-                <div key={g.label} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  <p className="hn-eyebrow" style={{ margin: 0 }}>{g.label}</p>
+              {/* each group: its label across both columns, then its cards two to a row, so the groups line up with each other */}
+              {SERVICE_GROUPS.map((g, gi) => (
+                <Fragment key={g.label}>
+                  <p className="hn-eyebrow" style={{ gridColumn: '1 / -1', margin: gi ? '10px 0 0' : 0 }}>{g.label}</p>
                   {g.items.map(s => <Item key={s.slug} href={`/services/${s.slug}/`} name={s.name} desc={s.desc} onNavigate={go} />)}
-                </div>
+                </Fragment>
               ))}
             </div>
-            <Link href="/services/" className="hn-all" onClick={go} style={{ display: 'inline-block', marginTop: '22px', marginLeft: 'calc(50% + 18px)' }}>View all services →</Link>
+            <Link href="/services/" className="hn-all" onClick={go} style={{ display: 'inline-block', marginTop: '22px' }}>View all services →</Link>
           </div>
           <div className="hn-card plain">
             <p className="e">Looking for Claude agents?</p>

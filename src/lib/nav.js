@@ -54,6 +54,8 @@ const ALL_SERVICE_GROUPS = [
       // Also a card on the Services hub (components/services-hub/content.js) and on the home page Services row (components/homepage/content.js), where it comes last
       // as "07 · Build" (the SEO spec for this page asks for both links); linked from the textile and garment industry pages too.
       { slug: 'hr-ai',                    name: 'HR AI for manufacturing',                               desc: 'Attendance, attrition and hiring AI for factory workforces' },
+      // Added 2026-12-29 (owner's mockup "AI production planning consulting service page.pdf"): a fixed page (src/app/services/ai-production-planning-consulting/), listed in the sitemap by hand.
+      { slug: 'ai-production-planning-consulting', name: 'AI production planning consulting', desc: 'Find the real bottleneck and keep your plan current with AI' },
     ],
   },
   {

@@ -30,6 +30,7 @@ export const SAMPLE_CSS = `
 .hp-bars i{flex:1;border-radius:2px 2px 0 0;background:#D2D2D2}
 .hp-bars i.o{background:var(--orange)}
 .hp-line{flex:1;display:block;width:100%;margin:2px 0 4px;color:var(--orange-ink)}
+.hp-dwg{flex:none;display:block;width:100%;height:64px;margin:0 0 6px;color:var(--text2)}
 .hp-end{display:flex;justify-content:flex-end;margin-top:4px}
 .hp-hb{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:baseline;gap:3px 8px}
 .hp-hb span{grid-column:1;grid-row:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
