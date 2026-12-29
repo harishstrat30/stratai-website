@@ -267,7 +267,7 @@ export const GUIDES = {
     { tag: 'Shop floor', slug: 'ai-shop-floor-integration-manufacturing', t: 'AI shop-floor integration' },
     { tag: 'Quality', slug: 'ai-defect-detection-quality-control-manufacturing-india', t: 'AI defect detection for quality control in India' },
     { tag: 'Planning', slug: 'ai-in-manufacturing-production-planning-reimagined-with-ai', t: 'Production planning reimagined with AI' },
-    { tag: 'Lean', slug: 'ai-lean-manufacturing-nine-wastes', t: 'AI and the nine wastes of lean manufacturing' },
+    { tag: 'Late orders', slug: 'can-ai-flag-late-work-order-before-promise-date', t: 'Can AI flag a late work order in time?' },
     { tag: 'Pillar', slug: 'ai-for-manufacturing-companies-complete-guide', t: 'AI for manufacturing companies: the complete guide' },
   ],
 }

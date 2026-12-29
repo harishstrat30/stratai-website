@@ -83,12 +83,12 @@ export default function SolutionPage({ params }) {
       {s.cases.length > 0 && (
         <Section eyebrow="In practice" title="Related case studies" bg="var(--bg2)">
           <CaseCards slugs={s.cases} />
-          {s.blog && <p style={{ margin: '22px 0 0', fontSize: '15px' }}><Link href={s.blog.href} style={{ color: 'var(--orange-ink)', fontWeight: 600 }}>Read: {s.blog.title} →</Link></p>}
+          {[s.blog, ...(s.moreBlogs || [])].filter(Boolean).map(b => <p key={b.href} style={{ margin: '22px 0 0', fontSize: '15px' }}><Link href={b.href} style={{ color: 'var(--orange-ink)', fontWeight: 600 }}>Read: {b.title} →</Link></p>)}
         </Section>
       )}
       {s.cases.length === 0 && s.blog && (
         <Section eyebrow="Read more" title="From the Knowledge Hub" bg="var(--bg2)">
-          <p style={{ margin: 0, fontSize: '16px' }}><Link href={s.blog.href} style={{ color: 'var(--orange-ink)', fontWeight: 600 }}>{s.blog.title} →</Link></p>
+          {[s.blog, ...(s.moreBlogs || [])].map((b, i) => <p key={b.href} style={{ margin: i ? '10px 0 0' : 0, fontSize: '16px' }}><Link href={b.href} style={{ color: 'var(--orange-ink)', fontWeight: 600 }}>{b.title} →</Link></p>)}
         </Section>
       )}
 

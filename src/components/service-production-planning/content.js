@@ -146,7 +146,7 @@ export const PLANNER = {
   by: 'Palaniappan SN, Co-Founder, StratAI',
   worth: { h3: 'Worth it when', items: ['The plan is redone most days', 'Everything stops when one person is on leave', 'Orders share the same few machines', 'You hear about delays from customers'] },
   notYet: { h3: 'Not yet when', items: ['You run a few steady, repeat jobs', 'You rarely deliver late', 'Nobody can own the change inside your plant', 'Orders are not recorded anywhere yet'] },
-  foot: ['Not sure? Take the ', ['5-question readiness check', '/blog/ai-readiness-for-manufacturing-companies-5-questions/'], '.'],
+  foot: ['Not sure? Take the ', ['5-question readiness check', '/blog/ai-readiness-for-manufacturing-companies-5-questions/'], ', or read ', ['the research on AI versus an experienced planner', '/blog/ai-production-planning-experienced-planner/'], '.'],
 }
 
 // Three client cards. `tone` is the label colour: measured (green) or wip (amber). The jewellery card is a project that has only started: its numbers are targets.
@@ -228,7 +228,7 @@ export const FAQ = {
   eyebrow: 'FAQ',
   h2: 'AI in production planning: common questions',
   items: [
-    { q: 'Can AI flag a late work order before it misses the promise date?', a: ['Yes. It compares the work left on each order with the capacity left before its promise date, and flags orders that no longer fit. It can only be as early as your data, so live floor updates matter.'] },
+    { q: 'Can AI flag a late work order before it misses the promise date?', a: ['Yes. It compares the work left on each order with the capacity left before its promise date, and flags orders that no longer fit. It can only be as early as your data, so live floor updates matter. See ', ['a worked example and a one-hour test', '/blog/can-ai-flag-late-work-order-before-promise-date/'], '.'] },
     { q: 'Will AI replace our production planner?', a: ['No. AI prepares the options and shows the effect of each one. Your planner decides, and is involved from the first week.'] },
     { q: 'Do we need to replace our ERP or stop using Excel?', a: ['No. We build on top of what you have. Your ERP stays the record of orders and stock, and spreadsheets can feed the system at the start.'] },
     { q: 'How long does AI production planning take to build?', a: ['The first system usually goes live in months 4 to 5. A complete planning and simulation system takes about a year, and the early tools are useful along the way.'] },

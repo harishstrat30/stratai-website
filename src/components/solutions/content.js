@@ -85,7 +85,7 @@ export const SYSTEMS = {
       bullets: ['Predictive maintenance on bottleneck machines', 'OEE tracking by machine, line and shift', 'AI-assisted production planning'],
       runsOn: 'Machine and PLC data, maintenance logs, production plans',
       fit: [IND.garment, IND.spinning],
-      read: [['AI predictive maintenance explained', post('ai-predictive-maintenance-in-manufacturing-explained')], ['Production planning reimagined with AI', post('ai-in-manufacturing-production-planning-reimagined-with-ai')]],
+      read: [['AI predictive maintenance explained', post('ai-predictive-maintenance-in-manufacturing-explained')], ['Production planning reimagined with AI', post('ai-in-manufacturing-production-planning-reimagined-with-ai')], ['Can AI flag a late work order in time?', post('can-ai-flag-late-work-order-before-promise-date')]],
     },
     {
       id: 'das', slug: 'delivery-ai', abbr: 'DAS', system: 'Delivery Advantage System', name: 'Delivery AI', sample: 'tracker',
@@ -94,7 +94,7 @@ export const SYSTEMS = {
       bullets: ['Early warning on orders at risk of delay', 'One view of WIP across units and vendors', 'Auto-drafted buyer updates'],
       runsOn: 'ERP orders, WIP status, dispatch data, buyer emails',
       fit: [IND.garment, IND.d2c],
-      read: [['Ending the production black box', post('production-black-box-manufacturing-visibility')], ['AI shop-floor integration', post('ai-shop-floor-integration-manufacturing')]],
+      read: [['Ending the production black box', post('production-black-box-manufacturing-visibility')], ['AI shop-floor integration', post('ai-shop-floor-integration-manufacturing')], ['Can AI flag a late work order in time?', post('can-ai-flag-late-work-order-before-promise-date')]],
     },
     {
       id: 'ras', slug: 'revenue-ai', abbr: 'RAS', system: 'Revenue Advantage System', name: 'Revenue AI', sample: 'leads',

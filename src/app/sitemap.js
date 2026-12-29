@@ -3,6 +3,7 @@ import { INDUSTRIES, HIDDEN_SERVICES, SHOW_TEMPLATES } from '@/lib/nav'
 import { SOLUTION_ORDER } from '@/lib/solutionsData'
 import { servicePublicSlug } from '@/lib/serviceSlugs'
 import { canonicalUrl } from '@/lib/seo'
+import { standaloneSlugs, standalonePost } from '@/components/blog/registry'
 
 // Every address is listed in its final form (https, no www, closing slash), as the 301 Redirect Sheet asks.
 
@@ -54,6 +55,8 @@ export default async function sitemap() {
   return [
     ...staticPages,
     ...posts.map(r => entry(`/blog/${r.slug}`, r, 'monthly', 0.75)),
+    // posts that live only in the repo (no CMS row), see components/blog/registry.js
+    ...standaloneSlugs().filter(slug => !posts.some(r => r.slug === slug)).map(slug => entry(`/blog/${slug}`, standalonePost(slug), 'monthly', 0.75)),
     ...caseStudies.map(r => entry(`/case-studies/${r.slug}`, r, 'monthly', 0.8)),
     // Every service page, under its final slug. (The individual Claude Zone solution addresses are not pages: they redirect to /claude-solutions/.)
     // Services taken off the site (HIDDEN_SERVICES) redirect to /services/, so they are not listed.

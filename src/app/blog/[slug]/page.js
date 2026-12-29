@@ -3,14 +3,15 @@ import { ogImages } from '@/lib/og'
 import { supabase, getPost, getAllPostSlugs, getContentImages } from '@/lib/supabase'
 import { notFound } from 'next/navigation'
 import NewTemplatePost from '@/components/blog/NewTemplatePost'
-import { NEW_TEMPLATE_POSTS, withPostOverrides } from '@/components/blog/registry'
+import { NEW_TEMPLATE_POSTS, withPostOverrides, standalonePost, standaloneSlugs } from '@/components/blog/registry'
 import { modelFromEntry, modelFromPost } from '@/components/blog/models'
 import { polishText } from '@/lib/textFixes'
 import { fitMeta } from '@/lib/seoFit'
 
 export async function generateStaticParams() {
-  const slugs = await getAllPostSlugs()
-  return slugs || []
+  const slugs = (await getAllPostSlugs()) || []
+  const have = new Set(slugs.map(s => s.slug))
+  return [...slugs, ...standaloneSlugs().filter(s => !have.has(s)).map(slug => ({ slug }))]
 }
 
 const BLOG_SEO = {
@@ -51,18 +52,21 @@ const bundledCoverFor = slug => `/blog-covers/${slug}.webp`
 // Three posts were saved with the small square logo as their share image; those fall back to the site's share image (/og) like posts with none.
 const shareImage = u => (u && !/logo/i.test(u) ? u : null)
 
+// the CMS post, or - for a post that lives only in the repo (posts/lateWorkOrder.js) - the row built from its file
+const loadPost = async slug => (await getPost(slug).catch(() => null)) || standalonePost(slug)
+
 const fix = (s) => (s ? polishText(s) : s)   // the same word repairs as the page text (partner title, spellings) for the social cards
 const withBrandSuffix =(t) => `${t.replace(/(\s*\|\s*StratAI™?)+\s*$/i, '').trim()} | StratAI™`
 
 export async function generateMetadata({ params }) {
-  const p = await getPost(params.slug).catch(() => null)
+  const p = await loadPost(params.slug)
   if (!p) return { title: 'Post not found — StratAI' }
   // Always the address with the closing slash, whatever the CMS row stores
   const url  = canonicalUrl(p.canonical_url || `/blog/${p.slug}/`)
   const nt = NEW_TEMPLATE_POSTS[params.slug]?.POST
   const seoOverride = nt ? { title: nt.title, description: nt.metaDescription } : BLOG_SEO[params.slug]
   return fitMeta({
-    title:       { absolute: withBrandSuffix(fix(seoOverride?.title || p.meta_title || p.title)) },
+    title:       { absolute: nt?.metaTitle || withBrandSuffix(fix(seoOverride?.title || p.meta_title || p.title)) },
     description: fix(seoOverride?.description || p.meta_description || p.excerpt || ''),
     robots:      p.robots        || 'index,follow',
     alternates:  { canonical: url },
@@ -108,14 +112,14 @@ async function getRelatedPosts(post) {
 }
 
 export default async function BlogPostPage({ params }) {
-  const post = await getPost(params.slug).catch(() => null)
+  const post = await loadPost(params.slug)
   if (!post) notFound()
 
   // A hand-built article file (posts registered in components/blog/registry.js) wins over the database HTML.
   const entry = NEW_TEMPLATE_POSTS[params.slug]
   if (entry) {
     const model = modelFromEntry(post, entry)
-    return <NewTemplatePost model={{ ...model, hero: { src: post.featured_image_public_url || bundledCoverFor(params.slug), alt: entry.POST.title } }} />
+    return <NewTemplatePost model={{ ...model, hero: { src: post.featured_image_public_url || bundledCoverFor(params.slug), alt: entry.POST.heroImage?.alt || entry.POST.title } }} />
   }
 
   // Top image: CMS cover > the post's bundled cover (see bundledCoverFor).

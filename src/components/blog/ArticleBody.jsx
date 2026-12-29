@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { inline } from './inline'
+import OrderCheck from './OrderCheck'
+import PlanCheck from './PlanCheck'
 
 // Renders the article blocks from a post data file (see posts/aiDefectDetection.js).
 function Cell({ c }) {
@@ -43,6 +45,21 @@ function Block({ b }) {
       <aside className="bt-callout"><b>{b.label}</b><p>{inline(b.text)}</p>{b.source && <small>{b.source}{b.sourceLink && <> <a href={b.sourceLink.href} target="_blank" rel="noopener noreferrer">{b.sourceLink.label}</a></>}</small>}</aside>
     )
     case 'ul': return <ul>{b.items.map(i => <li key={i}>{inline(i)}</li>)}</ul>
+    case 'ol': return <ol>{b.items.map(i => <li key={i}>{inline(i)}</li>)}</ol>
+    case 'orderCheck': return <OrderCheck />
+    case 'planCheck': return <PlanCheck />
+    case 'bars': return (
+      <div className="bt-bars">{b.items.map(i => (
+        <div key={i.label}><p><span>{i.label}</span><b>{i.value}</b></p><u><i className={i.tone} style={{ width: `${i.pct}%` }} /></u></div>
+      ))}</div>
+    )
+    // an FAQ section placed inside the article text (same markup as the closing FAQ section), for posts whose FAQ is not the last thing
+    case 'faq': return (
+      <section className="bt-faq" aria-labelledby={b.id}>
+        <h2 id={b.id}>{b.heading}</h2>
+        {b.items.map(f => <article key={f.question}><h3>{f.question}</h3><p>{inline(f.answerMd || f.answer)}</p></article>)}
+      </section>
+    )
     case 'loop': return (
       <div className="bt-loop">{b.items.map((s, i) => (
         <div className={'bt-step' + (i === b.items.length - 1 ? ' last' : '')} key={s.h}><i>{i + 1}</i><b>{s.h}</b><p>{s.p}</p></div>
@@ -59,10 +76,12 @@ function Block({ b }) {
     )
     case 'cta': return (
       <div className="bt-cta">
-        <div><h3>{b.h}</h3><p>{b.p}</p></div>
+        <div><h3>{b.h}</h3>{b.p && <p>{b.p}</p>}</div>
         <div className="bt-btns">
           <Link href={b.primary.href} className="bt-btn bt-btn-primary">{b.primary.label}</Link>
-          {b.secondary.external
+          {!b.secondary
+            ? null
+            : b.secondary.external
             ? <a href={b.secondary.href} className="bt-btn bt-btn-light" target="_blank" rel="noopener noreferrer">{b.secondary.label}</a>
             : <Link href={b.secondary.href} className="bt-btn bt-btn-light">{b.secondary.label}</Link>}
         </div>

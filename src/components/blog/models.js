@@ -27,6 +27,7 @@ const SIDEBAR_CTA = { h: 'Where is your plant losing money?', p: 'Free half-day 
 // Hand-built article (see posts/aiDefectDetection.js): content comes from the file, the rest from the database row.
 export function modelFromEntry(post, entry) {
   const { POST: P, BLOCKS, FAQS, FAQ_HEADING } = entry
+  const faqInBody = BLOCKS.some(b => b.t === 'faq')
   return {
     post, slug: post.slug,
     title: P.title, intro: P.intro,
@@ -36,9 +37,10 @@ export function modelFromEntry(post, entry) {
     about: P.about || null,
     metaLine: `${P.author.credentials} · ${P.readMinutes} min read`,
     takeaways: P.takeaways,
-    blocks: BLOCKS,
-    toc: [...BLOCKS.filter(b => b.t === 'h2' && b.toc).map(b => ({ id: b.id, label: b.toc })), { id: 'faqs', label: 'FAQs' }],
-    faqs: FAQS, faqHeading: FAQ_HEADING, showFaqSection: true,
+    // a post can place its FAQ inside the text with a { t: 'faq' } block; then the closing FAQ section is not added a second time
+    blocks: faqInBody ? BLOCKS.map(b => (b.t === 'faq' ? { ...b, heading: b.heading || FAQ_HEADING, items: FAQS } : b)) : BLOCKS,
+    toc: [...BLOCKS.filter(b => (b.t === 'h2' || b.t === 'faq') && b.toc).map(b => ({ id: b.id, label: b.toc })), ...(faqInBody ? [] : [{ id: 'faqs', label: 'FAQs' }])],
+    faqs: FAQS, faqHeading: FAQ_HEADING, showFaqSection: !faqInBody,
     gallery: [],
     related: P.related,
     sidebarCta: P.sidebarCta,

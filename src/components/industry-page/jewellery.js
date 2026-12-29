@@ -266,7 +266,7 @@ export const GUIDES = {
     { tag: 'Revenue', slug: 'ai-use-cases-for-manufacturing-companies-revenue-side', t: 'AI use cases on the revenue side' },
     { tag: 'Zoho', slug: 'zoho-crm-ai-india', t: 'Zoho CRM with AI in India' },
     { tag: 'Visibility', slug: 'production-black-box-manufacturing-visibility', t: 'Ending the production black box' },
-    { tag: 'Measure', slug: 'how-to-measure-ai-success-manufacturing', t: 'How to measure AI success' },
+    { tag: 'Late orders', slug: 'can-ai-flag-late-work-order-before-promise-date', t: 'Can AI flag a late work order in time?' },
     { tag: 'Pillar', slug: 'ai-for-manufacturing-companies-complete-guide', t: 'AI for manufacturing companies: the complete guide' },
   ],
 }

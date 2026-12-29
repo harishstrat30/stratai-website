@@ -1,7 +1,7 @@
 import { withSocial } from '@/lib/seo'
 import Link from 'next/link'
 import { supabase as sb, getTestimonials } from '@/lib/supabase'
-import { withPostOverrides } from '@/components/blog/registry'
+import { withPostOverrides, withStandalonePosts } from '@/components/blog/registry'
 import HubHero from '@/components/knowledge-hub/HubHero'
 import { JsonLd } from '@/components/pages/blocks'
 import { breadcrumbSchema } from '@/lib/schema'
@@ -64,7 +64,7 @@ async function getBlogPosts() {
     .select('id,title,slug,excerpt,published_at,read_time_minutes,category_name,category_slug,featured_image_public_url')
     .order('published_at', { ascending: false, nullsFirst: false })
     .limit(100)
-  return withPostOverrides(data ?? []).map(p => ({
+  return withPostOverrides(withStandalonePosts(data ?? [])).map(p => ({
     ...p, type: 'blog',
     cover_image: p.featured_image_public_url || `/blog-covers/${p.slug}.webp`,
     duration: p.read_time_minutes ? `${p.read_time_minutes} min read` : null,

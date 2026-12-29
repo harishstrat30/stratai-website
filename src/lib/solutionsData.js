@@ -39,6 +39,7 @@ export const SOLUTION_PAGES = {
     keywords: ['ai predictive maintenance', 'ai oee improvement', 'ai downtime reduction'],
     cases: [],
     blog: { href: '/blog/ai-predictive-maintenance-in-manufacturing-explained/', title: 'AI predictive maintenance in manufacturing, explained' },
+    moreBlogs: [{ href: '/blog/can-ai-flag-late-work-order-before-promise-date/', title: 'Can AI flag a late work order in time?' }],   // further posts under the main one (solutions/[slug]/page.js)
   },
   'delivery-ai': {
     abbr: 'DAS', system: 'Delivery Advantage System', name: 'Delivery AI',
@@ -57,6 +58,7 @@ export const SOLUTION_PAGES = {
     seoDesc: 'Delivery AI (DAS): AI demand sensing and production planning that reduce delays and improve on-time delivery for manufacturers, measurable in your P&L within 6 months.',
     keywords: ['ai demand forecasting manufacturing', 'ai production planning', 'on-time delivery ai'],
     cases: ['jewellery-manufacturer-ai-catalogue-order-intelligence'],
+    blog: { href: '/blog/can-ai-flag-late-work-order-before-promise-date/', title: 'Can AI flag a late work order in time?' },
   },
   'revenue-ai': {
     abbr: 'RAS', system: 'Revenue Advantage System', name: 'Revenue AI',

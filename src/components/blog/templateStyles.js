@@ -78,6 +78,34 @@ export const TEMPLATE_CSS = `
 .bt-body [style*="bg-dark"]{--orange-ink:var(--orange)}
 .bt-body [style*="background:var(--orange);"] *,.bt-body [style*="background: var(--orange);"] *{color:var(--on-orange)!important}
 .bt-body ul{margin:0 0 20px;padding-left:22px}
+.bt-body ol{margin:0 0 20px;padding-left:24px}
+/* "Check one order now" (OrderCheck.jsx): four numbers and the result */
+.bt-check{margin:8px 0 24px;padding:22px 24px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--bg3)}
+.bt-check-h{display:block;margin-bottom:14px;font-family:var(--font-display);font-size:var(--fs-h3);letter-spacing:-.01em}
+.bt-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.bt-check-grid label{display:block;font-size:14px;font-weight:600;color:var(--text)}
+.bt-check-grid input{display:block;width:100%;margin-top:8px;padding:11px 12px;border:1px solid var(--border2);border-radius:var(--r-btn);background:#fff;font:inherit;font-size:16px;font-weight:400;color:var(--text)}
+.bt-check-out{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.bt-check-out strong{display:block;font-family:var(--font-display);font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--danger-ink)}
+.bt-check-out.ok strong{color:var(--ok)}
+.bt-check-out p{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--text2)}
+@media(max-width:560px){.bt-check-grid{grid-template-columns:1fr}}
+/* day breakdown bars (block 'bars') and the 6-question check (PlanCheck.jsx) */
+.bt-bars{margin:6px 0 22px;padding:20px 22px;border-radius:var(--r-card);background:var(--bg3);display:grid;gap:16px}
+.bt-bars p{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;max-width:none;font-size:14px;line-height:1.4}
+.bt-bars p b{flex:none;font-weight:700}
+.bt-bars u{display:block;height:12px;border-radius:3px;background:transparent;text-decoration:none}
+.bt-bars u i{display:block;height:100%;border-radius:3px;background:var(--bg-dark)}
+.bt-bars u i.grey{background:var(--text2)}
+.bt-bars u i.orange{background:var(--orange)}
+.bt-pcheck{margin:8px 0 8px;padding:22px 24px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--bg3)}
+.bt-pcheck-list{display:grid;gap:10px;margin-bottom:6px}
+.bt-pcheck-list label{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-btn);background:#fff;font-size:15px;cursor:pointer}
+.bt-pcheck-list label.on{border-color:var(--orange);background:var(--orange-light)}
+.bt-pcheck-list input{flex:none;width:18px;height:18px;accent-color:var(--orange)}
+.bt-pcheck-out{margin-top:14px}
+.bt-pcheck-out strong{display:block;font-family:var(--font-display);font-size:var(--fs-h3);letter-spacing:-.01em;color:var(--orange-ink)}
+.bt-pcheck-out p{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--text2)}
 .bt-body li{font-size:16px;line-height:1.7;margin-bottom:8px;color:#262626}
 .bt-answer{background:var(--bt-answer);border-radius:var(--r-card);padding:18px 22px;margin:0 0 22px;font-size:16px;line-height:1.7;font-weight:500;color:var(--text)}
 .bt-body p.bt-strong{font-weight:700;color:var(--text)}
