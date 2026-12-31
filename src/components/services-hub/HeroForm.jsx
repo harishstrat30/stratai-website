@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, goToThankYou } from '@/lib/crmLead'
 import { HERO, PHONE_TEL, WHATSAPP } from './content'
 
 // Short audit form in the hero card. It saves a row in the `leads` table like the contact form does; `email` is required
@@ -39,6 +39,7 @@ export default function HeroForm({ eyebrow = HERO.formEyebrow, heading = HERO.fo
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
     sendLeadToCrm(row)
     setState('success'); ref.current?.reset()
+    goToThankYou()   // the form's own thank-you message stays as the fallback
   }
 
   if (state === 'success') {

@@ -1,4 +1,6 @@
 import { withSocial } from '@/lib/seo'
+import { JsonLd } from '@/components/pages/blocks'
+import { breadcrumbSchema, webPageSchema } from '@/lib/schema'
 import { supabase, getFeaturedTestimonials } from '@/lib/supabase'
 import CaseStudiesView from './CaseStudiesView'
 import { FEATURED } from './content'
@@ -32,5 +34,10 @@ export default async function CaseStudiesPage() {
   // All client reviews with a quote, for the slideshow. The featured client's own review goes first.
   const own = t => (t.company && FEATURED.title.includes(t.company) ? 0 : 1)
   const quotes = testimonials.filter(t => t.quote).sort((a, b) => own(a) - own(b))
-  return <CaseStudiesView items={items} quotes={quotes} />
+  return (
+    <>
+      <JsonLd data={[webPageSchema({ path: '/case-studies/', name: 'AI case studies for manufacturers', description: "StratAI's AI case studies for manufacturing companies in India, with the baseline and the result for each project.", type: 'CollectionPage' }), breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Case studies', url: '/case-studies/' }])]} />
+      <CaseStudiesView items={items} quotes={quotes} />
+    </>
+  )
 }

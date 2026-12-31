@@ -1,6 +1,7 @@
 import { withSocial } from '@/lib/seo'
+import { AuditCta, Btn, Hero, InfoCard, JsonLd, Section } from '@/components/pages/blocks'
+import { breadcrumbSchema, webPageSchema } from '@/lib/schema'
 import { DEFAULT_OG_IMAGE } from '@/lib/og'
-import { Hero, Section, Btn, InfoCard, AuditCta } from '@/components/pages/blocks'
 import { AUDIT_HREF } from '@/lib/nav'
 
 export const metadata = withSocial({
@@ -55,6 +56,8 @@ const DEPLOYMENTS = [
 
 export default function ClaudePartnerPage() {
   return (
+    <>
+      <JsonLd data={[webPageSchema({ path: '/claude-partner/', name: 'Anthropic Registered Partner', description: 'StratAI is an Anthropic Registered Partner, delivering Claude-based AI consulting services and implementation for mid-market manufacturing companies in India.', type: 'WebPage', dateModified: '2026-12-21' }), breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Claude partner', url: '/claude-partner/' }])]} />
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
       <Hero dark
@@ -63,7 +66,6 @@ export default function ClaudePartnerPage() {
       >
         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
           <Btn href={AUDIT_HREF}>Book your free AI audit</Btn>
-          <Btn href="https://www.anthropic.com/news/services-track-partner-hub" ghost external dark>About the Claude Partner Network →</Btn>
         </div>
       </Hero>
 
@@ -96,5 +98,6 @@ export default function ClaudePartnerPage() {
         secondary={{ href: '/solutions/', label: 'Our AI Advantage Systems' }}
       />
     </div>
+    </>
   )
 }

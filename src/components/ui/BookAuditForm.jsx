@@ -2,7 +2,7 @@
 import { useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, goToThankYou } from '@/lib/crmLead'
 
 // "Book your free AI audit" form, taken from the form on handbook.stratai.io (same fields, note and thank-you), in this site's colours.
 // Used in the home hero and in the "Book your free AI audit" section of the How we work page. Saves a row in the `leads` table like
@@ -42,6 +42,7 @@ export default function BookAuditForm({ source = 'website', subject = 'Website',
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
     sendLeadToCrm(row)
     setState('success')
+    goToThankYou()   // the form's own thank-you message stays as the fallback
     ref.current?.reset()
   }
 

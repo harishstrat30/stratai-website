@@ -5,20 +5,22 @@ import HeroForm from '../services-hub/HeroForm'
 import MobileCta from '../services-hub/MobileCta'
 import { INDUSTRY_CSS } from './styles'
 import { Calculator, ClassTabs, ProcessMap, Readiness } from './Interactive'
+import { isOutsideLink } from '@/lib/outsideLinks'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 const PHONE_DISPLAY = '+91 89253 13148'
 const PHONE_TEL = 'tel:+918925313148'
 
 // A link to a source page: an outside page opens in a new tab, one of our own pages (a case study) stays in the same tab.
-const SrcLink = ({ s }) => (/^https?:/.test(s[1]) ? <a href={s[1]} {...ext}>{s[0]}</a> : <Link href={s[1]}>{s[0]}</Link>)
+// (outside pages are named as plain text, no link: see src/lib/outsideLinks.js)
+const SrcLink = ({ s }) => (isOutsideLink(s[1]) ? <>{s[0]}</> : /^https?:/.test(s[1]) ? <a href={s[1]} {...ext}>{s[0]}</a> : <Link href={s[1]}>{s[0]}</Link>)
 
 // Text pieces: a string, [label, href] for a link, { r: n } for a [n] link to the Sources list, { s: [label, href] } for a
 // "(Source: label)" link straight to the source, { b: 'text' } for bold.
 export function Pieces({ list }) {
   return list.map((p, i) => {
     if (typeof p === 'string') return p
-    if (Array.isArray(p)) return /^https?:/.test(p[1]) ? <a key={i} href={p[1]} className="sp-a" {...ext}>{p[0]}</a> : <Link key={i} href={p[1]} className="sp-a">{p[0]}</Link>
+    if (Array.isArray(p)) return isOutsideLink(p[1]) ? <span key={i}>{p[0]}</span> : /^https?:/.test(p[1]) ? <a key={i} href={p[1]} className="sp-a" {...ext}>{p[0]}</a> : <Link key={i} href={p[1]} className="sp-a">{p[0]}</Link>
     if (p.r) return <sup key={i} className="ip-r"><a href={`#src-${p.r}`} aria-label={`Source ${p.r}`}>[{p.r}]</a></sup>
     if (p.s) return <span key={i} className="ip-s">(Source: <SrcLink s={p.s} />)</span>
     return <b key={i}>{p.b}</b>
@@ -373,7 +375,7 @@ function Sources({ d: { SOURCES: S } }) {
         <h2 className="sp-h2" id="ip-sources" style={{ fontSize: 'var(--fs-h2-article)' }}>Sources</h2>
         <ol className="ip-src">
           {S.map(([t, u], i) => (
-            <li key={u} id={`src-${i + 1}`}>{/^https?:/.test(u) ? <a href={u} {...ext}>{t}</a> : <Link href={u}>{t}</Link>}</li>
+            <li key={u} id={`src-${i + 1}`}>{isOutsideLink(u) ? t : /^https?:/.test(u) ? <a href={u} {...ext}>{t}</a> : <Link href={u}>{t}</Link>}</li>
           ))}
         </ol>
       </div>

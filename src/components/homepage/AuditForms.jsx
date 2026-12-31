@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, goToThankYou } from '@/lib/crmLead'
 import { AUDIT } from './content'
 
 // Both forms on the home page save a row in the `leads` table, like the contact form does. `email` is required by that
@@ -35,6 +35,7 @@ function useSubmit(build) {
     const ok = await saveLead(out.row)
     if (!ok) { setState('error'); setErr('Something went wrong. Please try again, or WhatsApp us.'); return }
     setState('success'); ref.current?.reset()
+    goToThankYou()   // the form's own thank-you message stays as the fallback
   }
   return { ref, state, err, onSubmit }
 }

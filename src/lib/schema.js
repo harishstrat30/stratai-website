@@ -80,6 +80,24 @@ export function breadcrumbSchema(items) {
   }
 }
 
+// ── Plain page (WebPage / CollectionPage / ContactPage) ───────────────────────
+// For pages that have no richer schema of their own: names the page, says who publishes it and where it sits on the site.
+// dateModified is passed only where the page's last real content edit is known (from the git history).
+export function webPageSchema({ path, name, description, type = 'WebPage', dateModified }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': `${BASE_URL}${path}#page`,
+    url: `${BASE_URL}${path}`,
+    name,
+    description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${BASE_URL}/#website` },
+    publisher: { '@id': `${BASE_URL}/#organization` },
+    ...(dateModified ? { dateModified } : {}),
+  }
+}
+
 // ── Blog Post (Article) ───────────────────────────────────────────────────────
 export function blogPostSchema(post) {
   // Build full Person schema when author fields are available (from v_published_posts view)

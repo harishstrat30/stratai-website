@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase as sb } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, goToThankYou } from '@/lib/crmLead'
 import { FORM, PHONE_DISPLAY, WHATSAPP } from './content'
 
 // Hero form: "Tell us where it hurts". Saves a row in `leads` (email is NOT NULL there, so the PDF's
@@ -28,6 +28,7 @@ export default function AuditForm({ source = 'homepage' }) {
     if (error) { setState('error'); setErr('Something went wrong. Please try again, or WhatsApp us.'); return }
     sendLeadToCrm(row)
     setState('success'); ref.current?.reset()
+    goToThankYou()   // the form's own thank-you message stays as the fallback
   }
 
   if (state === 'success') {

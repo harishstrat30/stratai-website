@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, goToThankYou } from '@/lib/crmLead'
 import { AUDIT } from './content'
 import AuditProof from './AuditProof'
 
@@ -44,6 +44,7 @@ Notes: ${notes}` : ''}`,
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
     sendLeadToCrm(row)
     setState('success'); ref.current?.reset()
+    goToThankYou()   // the form's own thank-you message stays as the fallback
   }
 
   if (state === 'success') {

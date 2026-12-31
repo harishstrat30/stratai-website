@@ -1,4 +1,7 @@
 import { withSocial } from '@/lib/seo'
+import Link from 'next/link'
+import { FaqList, JsonLd, Section } from '@/components/pages/blocks'
+import { breadcrumbSchema, faqSchema, webPageSchema } from '@/lib/schema'
 import ContactForm from '@/components/ui/ContactForm'
 import MapPin, { MAP_GREY } from '@/components/ui/MapPin'
 
@@ -22,8 +25,23 @@ const HOURS = [
   { day: 'Sunday',          time: 'Closed',             open: false },
 ]
 
+const STEPS = [
+  { t: 'We reply within one working day', d: 'Send the form, email hello@stratai.io or message us on WhatsApp. We reply within one working day to fix a time for the audit.' },
+  { t: 'We spend a half day on your plant', d: 'The free half-day audit is held with your leadership team and your operations teams, so the business priorities and the shop-floor reality are both in the room.' },
+  { t: 'You get 3–5 ranked use cases', d: 'You leave with a shortlist of 3–5 AI use cases ranked by P&L impact. There is no fee and no commitment to go further.' },
+]
+
+const FAQS = [
+  { question: 'How soon will StratAI reply?', answer: 'Within one working day. You can reach us on the form, at hello@stratai.io or on WhatsApp at +91 89253 13148.' },
+  { question: 'Is the free AI audit really free?', answer: 'Yes. The half-day audit has no fee and no commitment. If you want to go further, the next step is a paid 1-month deep dive, and there is no obligation to take it.' },
+  { question: 'Where is StratAI based?', answer: 'In Coimbatore, Tamil Nadu: Viya Workspace, Saravanampatti. We work with manufacturers across India.' },
+  { question: 'Do you only work with manufacturers?', answer: 'Our AI consulting is for manufacturers. Claude training and Claude implementation are open to organisations in any industry.' },
+]
+
 export default function ContactPage() {
   return (
+    <>
+    <JsonLd data={[webPageSchema({ path: '/contact/', name: 'Contact StratAI', description: 'Contact StratAI to book your free half-day AI audit. We identify 3 to 5 high-value AI use cases for your manufacturing business, with no fee and no commitment.', type: 'ContactPage', dateModified: '2026-12-23' }), breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact/' }]), faqSchema(FAQS)]} />
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
       {/* ── Hero + Form ── */}
@@ -134,6 +152,27 @@ export default function ContactPage() {
         </div>
       </div>
 
+
+      <Section eyebrow="After you get in touch" title="What happens after you contact StratAI?">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: '16px', marginBottom: '20px' }}>
+          {STEPS.map((st, i) => (
+            <div key={st.t} style={{ padding: '24px', border: '1px solid var(--border)', borderRadius: 'var(--r-card)', background: 'var(--bg)' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, color: 'var(--orange-ink)', marginBottom: '12px' }}>{String(i + 1).padStart(2, '0')}</div>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--fs-h3-sm)', fontWeight: 600, letterSpacing: '-0.02em', margin: '0 0 8px', color: 'var(--text)' }}>{st.t}</h3>
+              <p style={{ fontSize: 'var(--fs-card)', lineHeight: 1.65, color: 'var(--text2)', margin: 0 }}>{st.d}</p>
+            </div>
+          ))}
+        </div>
+        <p style={{ fontSize: 'var(--fs-card)', lineHeight: 1.7, color: 'var(--text2)', margin: 0 }}>
+          Read how the full engagement runs on <Link href="/engagement-model/" style={{ color: 'var(--orange-ink)' }}>how we work</Link>, see what we have delivered in our <Link href="/case-studies/" style={{ color: 'var(--orange-ink)' }}>case studies</Link>, browse our <Link href="/services/" style={{ color: 'var(--orange-ink)' }}>services</Link>, or meet the team on <Link href="/about-us/" style={{ color: 'var(--orange-ink)' }}>about us</Link>.
+        </p>
+      </Section>
+
+      <Section bg="var(--bg2)" eyebrow="Questions" title="What do people ask before they contact us?">
+        <FaqList items={FAQS} />
+      </Section>
+
     </div>
+    </>
   )
 }

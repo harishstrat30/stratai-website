@@ -4,7 +4,7 @@ import HrAiPage from '@/components/service-hr-ai/HrAiPage'
 import { hrAiSchema } from '@/components/service-hr-ai/schema'
 import { META, PATH, VIDEO } from '@/components/service-hr-ai/content'
 
-// A fixed page for /services/hr-ai/. It sits next to the generic /services/[slug] page, which builds the other services from the database (this slug is in its
+// A fixed page for /services/hr-ai-for-manufacturing/. It sits next to the generic /services/[slug] page, which builds the other services from the database (this slug is in its
 // FIXED_PAGE_SLUGS list, so the production build never prerenders the address from there).
 // Built from "services hr-ai – page mockup.pdf" (22 Dec 2026), on the same template as the Engineering Drawing AI page. The mockup has no SEO spec, so the title (58 characters),
 // the description (under 160) and the JSON-LD (schema.js) were written to match the page; canonical is the page's own address; no meta keywords.

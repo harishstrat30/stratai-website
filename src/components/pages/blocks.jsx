@@ -81,6 +81,21 @@ export const Btn = ({ href, children, ghost, external, dark, audit }) => (
 )
 
 // The closing band. `primary` and `secondary` ({ href, label, external }) replace the default "Book your free AI audit" and "Chat on WhatsApp" buttons.
+// Visible question-and-answer list (h3 question, paragraph answer). Pair it with faqSchema() on the same array so the markup
+// and the page text say exactly the same thing.
+export function FaqList({ items }) {
+  return (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))', gap: '16px' }}>
+      {items.map(f => (
+        <article key={f.question} style={{ padding: '24px', border: '1px solid var(--border)', borderRadius: 'var(--r-card)', background: 'var(--bg)' }}>
+          <h3 style={{ ...display, fontSize: 'var(--fs-h3-sm)', fontWeight: 600, letterSpacing: '-0.02em', margin: '0 0 10px', color: 'var(--text)' }}>{f.question}</h3>
+          <p style={{ fontSize: 'var(--fs-card)', lineHeight: 1.65, color: 'var(--text2)', margin: 0 }}>{f.answer}</p>
+        </article>
+      ))}
+    </div>
+  )
+}
+
 export function AuditCta({ title = 'Where could AI move your P&L first?', text = 'A free half-day audit: 3–5 AI use cases ranked by P&L impact. No fee, no commitment.', primary, secondary }) {
   const p = primary || { href: AUDIT_HREF, label: 'Book your free AI audit' }
   const q = secondary || { href: WHATSAPP_HREF, label: 'Chat on WhatsApp', external: true }

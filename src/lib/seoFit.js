@@ -97,6 +97,11 @@ export const HAND_DESCS = {
   '/solutions/delivery-ai/': 'Delivery AI (DAS): AI demand sensing and production planning that reduce delays and improve on-time delivery, measurable in your P&L within 6 months.',
   '/testimonials/': "Hear from StratAI's manufacturing clients: video testimonials, audio interviews with transcripts and written reviews on the systems that moved their P&L.",
   '/vendor-domain-test/': 'Free scorecard for manufacturing leaders. Rate up to three AI vendors on five layers of domain knowledge and get a ranked verdict and your biggest domain risk.',
+  '/blog/ai-consulting-for-manufacturing-horizontal-relationships/': '70% of AI consulting engagements in manufacturing fail because the vendor sat above the client. Why a horizontal model works with all four levels of the plant.',
+  '/blog/ai-consulting-services-for-manufacturing-what-they-deliver/': 'Most Indian manufacturers buy the wrong thing when they buy AI consulting. What it should deliver: the right use case, Value Unlock and Follow the Pain.',
+  '/blog/ai-implementation-roadmap-manufacturing-it-teams/': '80% of AI projects fail, and most had a roadmap. Why the standard vendor roadmap breaks, and how the 80-20-80 model paces implementation for IT teams.',
+  '/solutions/quality-ai/': 'Quality AI (QAS): AI defect detection, vision inspection and quality control for manufacturers. Cut rejections and protect margins, measurable in your P&L.',
+  '/knowledge-hub/': "StratAI's Knowledge Hub: practical guides and insights on AI for manufacturing companies in India, from AI lean manufacturing to generative AI.",
 }
 
 function trimLoose(s) {

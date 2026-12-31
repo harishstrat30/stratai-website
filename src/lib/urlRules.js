@@ -11,6 +11,8 @@
 import { AUDIT_HREF, SHOW_TEMPLATES } from './nav'
 
 export const REDIRECTS = {
+  // The HR AI page moved to a longer address on 2026-12-31 (the old one went live on 2026-12-24)
+  '/services/hr-ai': '/services/hr-ai-for-manufacturing/',
   '/about': '/about-us/',
   '/advantage-systems': '/solutions/',
   '/services/ai-transformation-strategy': '/services/ai-strategy-consulting/',

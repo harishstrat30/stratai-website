@@ -2,6 +2,7 @@ import * as aiDefectDetection from './posts/aiDefectDetection'
 import * as aiPredictiveMaintenance from './posts/aiPredictiveMaintenance'
 import * as lateWorkOrder from './posts/lateWorkOrder'
 import * as experiencedPlanner from './posts/experiencedPlanner'
+import * as problemDetection from './posts/problemDetection'
 
 // Posts shown with a hand-built article. The key is the post slug; the database post is still used for
 // its category, author and canonical data, but the article text comes from the file in ./posts.
@@ -11,6 +12,7 @@ export const NEW_TEMPLATE_POSTS = {
   [aiPredictiveMaintenance.SLUG]: aiPredictiveMaintenance,
   [lateWorkOrder.SLUG]: lateWorkOrder,
   [experiencedPlanner.SLUG]: experiencedPlanner,
+  [problemDetection.SLUG]: problemDetection,
 }
 
 // Lists (Knowledge Hub, /blog, home page, "Keep reading") read titles from the database. For a post that has a

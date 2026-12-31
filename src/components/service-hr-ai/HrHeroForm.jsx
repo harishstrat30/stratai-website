@@ -2,7 +2,7 @@
 import { useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, goToThankYou } from '@/lib/crmLead'
 import { HERO, SOURCE, PAGE_LABEL, WA_HR } from './content'
 
 // The hero form of the HR AI page, made like the home page's "Book my free AI audit" form (homepage/HeroCard.jsx): a short white card,
@@ -41,6 +41,7 @@ export default function HrHeroForm() {
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
     sendLeadToCrm(row)   // creates the lead in Zoho CRM too; never waits, never shows an error (the row above is already saved)
     setState('success')
+    goToThankYou()   // the form's own thank-you message stays as the fallback
     formRef.current?.reset()
   }
 

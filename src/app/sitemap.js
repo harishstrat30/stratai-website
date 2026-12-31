@@ -36,7 +36,8 @@ export default async function sitemap() {
     ...INDUSTRIES.map(i => [`/industries/${i.slug}`, 'monthly', 0.85]),
     ['/free-ai-audit', 'monthly', 0.95],
     ['/services', 'monthly', 0.9],
-    ['/services/hr-ai', 'monthly', 0.8],   // fixed page (added 2026-12-22), not a row in the `services` table, so it is listed by hand
+    ['/services/hr-ai-for-manufacturing', 'monthly', 0.8],   // fixed page (added 2026-12-22), not a row in the `services` table, so it is listed by hand
+    ['/services/ai-pilot-to-production', 'monthly', 0.8],   // fixed page (added 2026-12-31), listed by hand like hr-ai
     ['/services/ai-production-planning-consulting', 'monthly', 0.8],   // fixed page (added 2026-12-29), listed by hand like hr-ai
     ['/engagement-model', 'monthly', 0.9],
     ['/claude-partner', 'monthly', 0.9],

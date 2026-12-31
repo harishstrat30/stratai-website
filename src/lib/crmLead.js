@@ -13,3 +13,10 @@ export function sendLeadToCrm({ name, email, phone, company, message, source }) 
     }).catch(() => {})
   } catch { /* never block the form */ }
 }
+
+// After a form has saved its lead (and handed it to sendLeadToCrm), take the visitor to the thank-you page.
+// The form's own in-place thank-you message stays in place as a fallback in case the navigation does not happen.
+export const THANK_YOU_PATH = '/free-ai-audit/thank-you/'
+export function goToThankYou() {
+  try { window.location.assign(THANK_YOU_PATH) } catch { /* the in-place thank-you message is already showing */ }
+}

@@ -90,6 +90,16 @@ export const TEMPLATE_CSS = `
 .bt-check-out.ok strong{color:var(--ok)}
 .bt-check-out p{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--text2)}
 @media(max-width:560px){.bt-check-grid{grid-template-columns:1fr}}
+/* cost check (CostCheck.jsx) and the shift timeline (block 'timeline') */
+.bt-check-out.cost strong{color:var(--orange-ink)}
+.bt-check-grid label:last-child:nth-child(odd){grid-column:1 / -1}
+.bt-timeline{list-style:none;margin:6px 0 24px;padding:0;border-left:3px solid var(--border);display:grid;gap:4px}
+.bt-timeline li{display:flex;gap:16px;padding:14px 16px 14px 18px;border-radius:0 var(--r-card) var(--r-card) 0}
+.bt-timeline li.hot{background:var(--orange-light)}
+.bt-timeline time{flex:none;width:76px;font-family:var(--font-mono,monospace);font-size:var(--fs-small);font-weight:700;color:var(--orange-ink)}
+.bt-timeline b{display:block;font-size:var(--fs-body)}
+.bt-timeline p{margin:4px 0 0;font-size:var(--fs-card);line-height:1.55;color:var(--text2);max-width:none}
+@media(max-width:560px){.bt-timeline li{flex-direction:column;gap:4px}.bt-timeline time{width:auto}}
 /* day breakdown bars (block 'bars') and the 6-question check (PlanCheck.jsx) */
 .bt-bars{margin:6px 0 22px;padding:20px 22px;border-radius:var(--r-card);background:var(--bg3);display:grid;gap:16px}
 .bt-bars p{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;max-width:none;font-size:14px;line-height:1.4}

@@ -1,5 +1,6 @@
 import { withSocial } from '@/lib/seo'
-import { Hero, Section, Btn, InfoCard, AuditCta, wrap } from '@/components/pages/blocks'
+import { AuditCta, Btn, Hero, InfoCard, JsonLd, Section, wrap } from '@/components/pages/blocks'
+import { breadcrumbSchema, webPageSchema, faqSchema } from '@/lib/schema'
 import { SOLUTIONS_CSS } from '@/components/solutions/styles'
 import TrainingSyllabus from '@/components/sections/TrainingSyllabus'
 
@@ -191,6 +192,8 @@ const STEPS = [
 
 export default function ClaudeTrainingPage() {
   return (
+    <>
+      <JsonLd data={[webPageSchema({ path: '/claude-training/', name: 'Claude AI training for corporate teams in India', description: 'Instructor-led Claude AI training for teams across any industry in India. Six modules, principles-first, practice throughout.', type: 'WebPage', dateModified: '2026-12-21' }), breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Claude training', url: '/claude-training/' }]), faqSchema(FAQS.map(f => ({ question: f.q, answer: f.a })))]} />
     <div className="sp" style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <style dangerouslySetInnerHTML={{ __html: SOLUTIONS_CSS }} />
 
@@ -293,5 +296,6 @@ export default function ClaudeTrainingPage() {
         secondary={{ href: '/claude-implementation/', label: 'See Claude implementation' }}
       />
     </div>
+    </>
   )
 }

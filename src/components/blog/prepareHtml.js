@@ -8,6 +8,7 @@
 //  - repairs text faults stored in the CMS without editing the CMS (src/lib/textFixes.js)
 
 import { rewriteInternalLinks } from '@/lib/urlRules'
+import { stripOutsideLinksHtml } from '@/lib/outsideLinks'
 import { repairEscapedHtml, polishHtml } from '@/lib/textFixes'
 import { isOptimisable, optimisedUrl, optimisedSrcSet } from '@/lib/imageUrl'
 
@@ -111,6 +112,7 @@ export function prepareArticleHtml(raw = '', { intro = '' } = {}) {
   html = wrapSvgs(html)
   // links to our own pages go straight to the final address (closing slash, renamed pages), without editing the CMS text
   html = rewriteInternalLinks(html)
+  html = stripOutsideLinksHtml(html)   // links to other people's websites become plain text
   // text repairs (lower-case link sentences, "usecases", spaced hyphens, US spellings) — words only, never tags or quotes
   html = polishHtml(html)
   html = optimiseImages(html)

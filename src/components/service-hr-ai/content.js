@@ -1,4 +1,4 @@
-// HR AI page (/services/hr-ai/), built 2026-12-22 from "services hr-ai – page mockup.pdf" (9 pages). Same template as the Engineering Drawing AI page.
+// HR AI page (/services/hr-ai-for-manufacturing/), built 2026-12-22 from "services hr-ai – page mockup.pdf" (9 pages). Same template as the Engineering Drawing AI page.
 // The text is the owner's, written as given, except:
 //  - the four "[Confirm ...]" notes in the mockup are filled in so the page has no open tags, from what the site already says elsewhere; the owner must CONFIRM them:
 //      * under the booking form: "Worker data is confidential." + "We sign your NDA before you share any attendance, payroll or hiring data." (the NDA wording the site's old
@@ -20,7 +20,7 @@
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/nav'
 
 const BASE = 'https://stratai.io'
-export const PATH = '/services/hr-ai/'
+export const PATH = '/services/hr-ai-for-manufacturing/'
 export const NAME = 'HR AI'
 export const SOURCE = 'services-hr-ai'
 export const PAGE_LABEL = 'HR AI page'

@@ -1,5 +1,6 @@
 import { withSocial } from '@/lib/seo'
-import { Hero, Section, Btn, InfoCard, AuditCta } from '@/components/pages/blocks'
+import { AuditCta, Btn, FaqList, Hero, InfoCard, JsonLd, Section } from '@/components/pages/blocks'
+import { breadcrumbSchema, faqSchema, webPageSchema } from '@/lib/schema'
 
 export const metadata = withSocial({
   title: { absolute: 'Claude AI Implementation for Organisations — Enterprise & Team Deployments | StratAI™' },
@@ -99,10 +100,31 @@ const WHAT_WE_BUILD = [
   },
 ]
 
+const FAQS = [
+  {
+    question: 'What is Claude implementation?',
+    answer: 'Claude implementation means building Claude into the way your team works, not leaving it as a chat tab. We build custom agents, shared project libraries, automated pipelines and connections to your tools, and embed them in your team.',
+  },
+  {
+    question: 'Should we start with Claude training or go straight to implementation?',
+    answer: 'Either works. Training is a good first step for teams that are new to Claude, and some organisations move directly to implementation. We begin with a conversation, not a pitch deck.',
+  },
+  {
+    question: 'Who owns what you build?',
+    answer: 'Your team does. The prompts, the agents and the project libraries are documented, transferable and yours, so you are not locked in to us.',
+  },
+  {
+    question: 'Which industries and company sizes do you work with?',
+    answer: 'Claude implementation is industry-agnostic and open to organisations of all sizes. Our AI consulting for manufacturers is a separate service.',
+  },
+]
+
 const chip = { display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', borderRadius: 'var(--r-pill)', border: '1px solid rgba(255,255,255,.28)', background: 'rgba(255,255,255,.06)', fontSize: '14px', color: '#fff' }
 
 export default function ClaudeImplementationPage() {
   return (
+    <>
+      <JsonLd data={[webPageSchema({ path: '/claude-implementation/', name: 'Claude AI implementation for organisations', description: 'Claude AI implementation for organisations that want AI embedded into how work gets done, not just available to use. Custom agents, shared project libraries, automated pipelines.', type: 'WebPage', dateModified: '2026-12-21' }), breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Claude implementation', url: '/claude-implementation/' }]), faqSchema(FAQS)]} />
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
 
       <Hero dark
@@ -122,20 +144,20 @@ export default function ClaudeImplementationPage() {
         </div>
       </Hero>
 
-      <Section dark eyebrow="Claude implementation: key benefits" title={<>What Claude implementation means <span style={{ color: 'var(--orange)' }}>for your organisation.</span></>}>
+      <Section dark eyebrow="Claude implementation: key benefits" title={<>What does Claude implementation mean <span style={{ color: 'var(--orange)' }}>for your organisation?</span></>}>
         <div className="cg">
           {BENEFITS.map(b => <InfoCard key={b.num} dark kicker={b.num} title={b.title} text={b.desc} />)}
         </div>
       </Section>
 
-      <Section eyebrow="Implementation levels" title="We meet you where you are."
+      <Section eyebrow="Implementation levels" title="Which level of Claude implementation fits your organisation?"
         lead="Implementation scaled to your current readiness, from individual power users to full organisational AI infrastructure.">
         <div className="cg">
           {LEVELS.map(lv => <InfoCard key={lv.level} kicker={lv.level} title={lv.title} text={lv.desc} points={lv.points} active={lv.active} />)}
         </div>
       </Section>
 
-      <Section bg="var(--bg2)" eyebrow="What we build" title="The Claude infrastructure your teams will use every day.">
+      <Section bg="var(--bg2)" eyebrow="What we build" title="What do we build when we implement Claude?">
         <div className="cg cg-text">
           {WHAT_WE_BUILD.map(w => <InfoCard key={w.icon} kicker={w.icon} title={w.title} text={w.desc} />)}
         </div>
@@ -161,6 +183,10 @@ export default function ClaudeImplementationPage() {
         <Btn href="/claude-partner/" ghost>View the full partner profile →</Btn>
       </Section>
 
+      <Section bg="var(--bg2)" eyebrow="Questions" title="What do organisations ask about Claude implementation?">
+        <FaqList items={FAQS} />
+      </Section>
+
       <AuditCta
         title={<>Stop using Claude like a search box. <span style={{ color: 'var(--orange)' }}>Start using it like infrastructure.</span></>}
         text="Whether you want to start with training or move directly to implementation, we begin with a conversation, not a pitch deck."
@@ -168,5 +194,6 @@ export default function ClaudeImplementationPage() {
         secondary={{ href: '/claude-training/', label: 'Explore Claude training' }}
       />
     </div>
+    </>
   )
 }

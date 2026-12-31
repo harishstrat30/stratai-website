@@ -50,12 +50,14 @@ const ALL_SERVICE_GROUPS = [
       { slug: 'autonomous-agent-systems', name: 'Autonomous Agent Systems',            desc: 'Custom multi-agent systems built on Claude, connected to ERP' },
       { slug: 'knowledge-architecture',   name: 'Manufacturing Knowledge Architecture', desc: 'Searchable AI knowledge bases from SOPs, catalogues and email' },
       { slug: 'zoho-crm-ai',              name: 'Zoho CRM AI',                         desc: 'Zoho implementations with AI scoring and pipeline forecasting' },
-      // Added 2026-12-22 (owner's mockup): a fixed page (src/app/services/hr-ai/), not a row in the `services` table, listed in the sitemap by hand.
+      // Added 2026-12-22 (owner's mockup): a fixed page (src/app/services/hr-ai-for-manufacturing/), not a row in the `services` table, listed in the sitemap by hand.
       // Also a card on the Services hub (components/services-hub/content.js) and on the home page Services row (components/homepage/content.js), where it comes last
       // as "07 · Build" (the SEO spec for this page asks for both links); linked from the textile and garment industry pages too.
-      { slug: 'hr-ai',                    name: 'HR AI for manufacturing',                               desc: 'Attendance, attrition and hiring AI for factory workforces' },
+      { slug: 'hr-ai-for-manufacturing',   name: 'HR AI for manufacturing',                               desc: 'Attendance, attrition and hiring AI for factory workforces' },
       // Added 2026-12-29 (owner's mockup "AI production planning consulting service page.pdf"): a fixed page (src/app/services/ai-production-planning-consulting/), listed in the sitemap by hand.
       { slug: 'ai-production-planning-consulting', name: 'AI production planning consulting', desc: 'Find the real bottleneck and keep your plan current with AI' },
+      // Added 2026-12-31 (owner's mockup "AI Pilot to Production Services for Manufacturers  StratAI.pdf"): a fixed page (src/app/services/ai-pilot-to-production/), listed in the sitemap by hand.
+      { slug: 'ai-pilot-to-production',   name: 'AI pilot to production',                                desc: 'Rescue a stuck AI pilot: fix it, restart it or stop it' },
     ],
   },
   {

@@ -49,6 +49,23 @@ export function modelFromEntry(post, entry) {
   }
 }
 
+// The questions and answers of the FAQ section written inside a post's own HTML (an h2 "Frequently asked questions" followed by
+// h3 question + paragraphs), in the words the visitor reads, for the FAQ schema.
+function faqsFromHtml(html) {
+  const strip = t => String(t || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim()
+  const start = html.search(/<h2\b[^>]*>\s*(frequently asked questions|faqs?\b)[^<]*<\/h2>/i)
+  if (start < 0) return []
+  const rest = html.slice(start).replace(/^<h2\b[\s\S]*?<\/h2>/i, '')
+  const end = rest.search(/<h2\b/i)
+  const section = end < 0 ? rest : rest.slice(0, end)
+  const out = []
+  for (const m of section.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3\b|$)/gi)) {
+    const question = strip(m[1]), answer = strip(m[2])
+    if (/\?$/.test(question) && answer) out.push({ question: polishText(question), answer })
+  }
+  return out
+}
+
 // Any other post: the CMS HTML is rendered inside the template.
 export function modelFromPost(post, { images = [], related = [], bundledCover = null } = {}) {
   const cover = post.featured_image_public_url || bundledCover
@@ -63,6 +80,12 @@ export function modelFromPost(post, { images = [], related = [], bundledCover = 
   const faqs = (Array.isArray(post.faqs) ? post.faqs : []).filter(f => f && f.question && f.answer)
     .map(f => ({ ...f, question: polishText(f.question), answer: polishHtml(f.answer) }))
   const showFaqSection = faqs.length > 0 && !prepared.hasFaq
+  // FAQ schema may only list questions a visitor can read on the page. When the post's own HTML carries its FAQ section, the
+  // structured FAQs are not shown, so keep in the schema only the ones the HTML actually asks.
+  const flat = t => String(t || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim()
+  const htmlFlat = prepared.hasFaq ? flat(prepared.html) : ''
+  const fromHtml = prepared.hasFaq ? faqsFromHtml(prepared.html) : []
+  const schemaFaqs = !prepared.hasFaq ? faqs : fromHtml.length ? fromHtml : faqs.filter(f => htmlFlat.includes(flat(f.question).slice(0, 45)))
 
   const published = fmtDate(post.published_at)
   const takeaways = (Array.isArray(post.key_takeaways) ? post.key_takeaways.filter(Boolean) : []).map(t => (typeof t === 'string' ? polishText(t) : t))
@@ -89,6 +112,6 @@ export function modelFromPost(post, { images = [], related = [], bundledCover = 
     related: relatedPolished,
     sidebarCta: SIDEBAR_CTA,
     schemaPost: post,
-    schemaFaqs: faqs,
+    schemaFaqs,
   }
 }

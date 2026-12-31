@@ -1,6 +1,6 @@
 import { INDUSTRY_CSS } from '../industry-page/styles'
 
-// The HR AI page (/services/hr-ai/) is built on the same template as the Engineering Drawing AI page (src/components/solution-engineering-drawing), so it uses the same
+// The HR AI page (/services/hr-ai-for-manufacturing/) is built on the same template as the Engineering Drawing AI page (src/components/solution-engineering-drawing), so it uses the same
 // building blocks and the website's own colours as the industry pages (sp-, sv-, mk- and ip- classes); this adds what only this template has (hr- classes): the "what is" card, key takeaways, stat strips, quote cards, call-to-action bands, capability cards,
 // numbered steps, the manual-vs-AI table head, benefit cards on black, sector cards, fit lists, the team card, proof cards, term cards and the closing band.
 export const HR_CSS = INDUSTRY_CSS + `

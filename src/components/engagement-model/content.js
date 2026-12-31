@@ -63,7 +63,7 @@ export const GLANCE = {
 export const ROADMAP = {
   h2: 'What is an AI implementation roadmap?',
   lead: 'An AI implementation roadmap is a sequenced plan of which AI systems to build, in what order, with what data, people and P&L targets, agreed by management before any build starts.',
-  p: ['It is the output of our deep dive. Read the ', ['AI implementation roadmap for manufacturing IT teams', post('ai-implementation-roadmap-manufacturing-it-teams')], ' and ', ['AI implementation strategy', post('ai-implementation-strategy-manufacturing')], '.'],
+  p: ['It is the output of our deep dive. Read the ', ['AI implementation roadmap for manufacturing IT teams', post('ai-implementation-roadmap-manufacturing-it-teams')], ' and ', ['AI implementation strategy', post('ai-implementation-strategy-manufacturing')], '. Already have an AI pilot that went quiet? See ', ['AI pilot to production', '/services/ai-pilot-to-production/'], '.'],
   card: {
     h3: 'What a StratAI roadmap contains',
     items: [

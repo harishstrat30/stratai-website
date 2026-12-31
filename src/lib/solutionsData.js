@@ -20,6 +20,7 @@ export const SOLUTION_PAGES = {
     keywords: ['ai defect detection', 'ai quality control services', 'ai vision inspection services', 'ai scrap reduction'],
     cases: ['tirupur-buying-house-ai-shop-floor-pl-impact'],
     blog: { href: '/blog/ai-defect-detection-quality-control-manufacturing-india/', title: 'AI defect detection in manufacturing: a practical guide' },
+    moreBlogs: [{ href: '/blog/ai-problem-detection-shop-floor/', title: 'AI problem detection on the shop floor' }],
   },
   'throughput-ai': {
     abbr: 'TAS', system: 'Throughput Advantage System', name: 'Throughput AI',
@@ -39,7 +40,7 @@ export const SOLUTION_PAGES = {
     keywords: ['ai predictive maintenance', 'ai oee improvement', 'ai downtime reduction'],
     cases: [],
     blog: { href: '/blog/ai-predictive-maintenance-in-manufacturing-explained/', title: 'AI predictive maintenance in manufacturing, explained' },
-    moreBlogs: [{ href: '/blog/can-ai-flag-late-work-order-before-promise-date/', title: 'Can AI flag a late work order in time?' }],   // further posts under the main one (solutions/[slug]/page.js)
+    moreBlogs: [{ href: '/blog/can-ai-flag-late-work-order-before-promise-date/', title: 'Can AI flag a late work order in time?' }, { href: '/blog/ai-problem-detection-shop-floor/', title: 'AI problem detection on the shop floor' }],   // further posts under the main one (solutions/[slug]/page.js)
   },
   'delivery-ai': {
     abbr: 'DAS', system: 'Delivery Advantage System', name: 'Delivery AI',
@@ -59,6 +60,7 @@ export const SOLUTION_PAGES = {
     keywords: ['ai demand forecasting manufacturing', 'ai production planning', 'on-time delivery ai'],
     cases: ['jewellery-manufacturer-ai-catalogue-order-intelligence'],
     blog: { href: '/blog/can-ai-flag-late-work-order-before-promise-date/', title: 'Can AI flag a late work order in time?' },
+    moreBlogs: [{ href: '/blog/ai-problem-detection-shop-floor/', title: 'AI problem detection on the shop floor' }],
   },
   'revenue-ai': {
     abbr: 'RAS', system: 'Revenue Advantage System', name: 'Revenue AI',

@@ -2,7 +2,7 @@
 import { useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
-import { sendLeadToCrm } from '@/lib/crmLead'
+import { sendLeadToCrm, goToThankYou } from '@/lib/crmLead'
 import { WHATSAPP } from './content'
 
 // The home hero's right-hand card (2026-12-15, from the owner's design image): the rejection calculator on top and the free-audit form
@@ -63,6 +63,7 @@ export default function HeroCard() {
     if (error) return fail('Something went wrong. Please try again, or WhatsApp us.')
     sendLeadToCrm(row)
     setState('success')
+    goToThankYou()   // the form's own thank-you message stays as the fallback
     formRef.current?.reset()
   }
 

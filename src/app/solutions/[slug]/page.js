@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { DEFAULT_OG_IMAGE } from '@/lib/og'
 import { SOLUTION_PAGES, SOLUTION_ORDER } from '@/lib/solutionsData'
 import { industriesForSolution } from '@/lib/industriesData'
-import { pageServiceSchema } from '@/lib/schema'
+import { pageServiceSchema, webPageSchema } from '@/lib/schema'
 import { Hero, Section, Btn, AuditCta, CaseCards, LinkCard, JsonLd } from '@/components/pages/blocks'
 import { AUDIT_HREF } from '@/lib/nav'
 
@@ -31,7 +31,10 @@ export default function SolutionPage({ params }) {
 
   return (
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
-      <JsonLd data={pageServiceSchema({ name: `${s.name} (${s.abbr}): ${s.heading}`, description: s.seoDesc, serviceType: s.serviceType, path: `/solutions/${params.slug}/` })} />
+      <JsonLd data={[
+        pageServiceSchema({ name: `${s.name} (${s.abbr}): ${s.heading}`, description: s.seoDesc, serviceType: s.serviceType, path: `/solutions/${params.slug}/` }),
+        webPageSchema({ path: `/solutions/${params.slug}/`, name: `${s.name} (${s.abbr}): ${s.heading}`, description: s.seoDesc, dateModified: '2026-12-21' }),
+      ]} />
 
       <Hero dark
         crumbs={[{ name: 'Solutions', url: '/solutions/' }, { name: s.name, url: `/solutions/${params.slug}/` }]}

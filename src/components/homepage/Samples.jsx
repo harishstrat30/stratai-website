@@ -146,6 +146,16 @@ const SAMPLES = {
     </Frame>
   ),
 
+  // The AI pilot to production card on the Services hub (made-up examples, like the other sample views)
+  pilot: () => (
+    <Frame title="Pilot check">
+      <small className="hp-cap">Pilots reviewed · <b>3</b> straight answers</small>
+      <Row2 a="Order reader · not in the ERP" b="Connect it, name an owner" pill="Fix it" />
+      <Row2 a="Defect camera · wrong data" b="Rebuild smaller" pill="Restart it" tone="warn" />
+      <Row2 a="Assistant · no clear job" b="A simple rule will do" pill="Stop it" tone="risk" />
+    </Frame>
+  ),
+
   // The Engineering Drawing AI card on the home page (made-up figures, like the other sample views)
   drawing: () => (
     <Frame title="Drawing to quote">

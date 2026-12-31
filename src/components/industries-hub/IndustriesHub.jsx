@@ -5,13 +5,14 @@ import MobileCta from '../services-hub/MobileCta'
 import { Pieces } from '../industry-page/IndustryPage'
 import { IH_CSS } from './styles'
 import LeakPicker from './LeakPicker'
+import { isOutsideLink } from '@/lib/outsideLinks'
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
 const PHONE_DISPLAY = '+91 89253 13148'
 const PHONE_TEL = 'tel:+918925313148'
 
 // A link to a source page: an outside page opens in a new tab, one of our own pages stays in the same tab.
-const Src = ({ s }) => (/^https?:/.test(s[1]) ? <a href={s[1]} {...ext}>{s[0]}</a> : <Link href={s[1]}>{s[0]}</Link>)
+const Src = ({ s }) => (isOutsideLink(s[1]) ? <>{s[0]}</> : /^https?:/.test(s[1]) ? <a href={s[1]} {...ext}>{s[0]}</a> : <Link href={s[1]}>{s[0]}</Link>)
 
 function Head({ eyebrow, h2, id, children }) {
   return (

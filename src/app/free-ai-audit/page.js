@@ -5,7 +5,7 @@ import { BOOK_AUDIT_CSS } from '@/components/ui/bookAuditStyles'
 import AuditNext from '@/components/solutions/AuditNext'
 import { AUDIT_NEXT_CSS } from '@/components/solutions/styles'
 import { Hero, Section, Btn, JsonLd, wrap } from '@/components/pages/blocks'
-import { pageServiceSchema, faqSchema } from '@/lib/schema'
+import { pageServiceSchema, faqSchema, webPageSchema } from '@/lib/schema'
 import { WHATSAPP_HREF } from '@/lib/nav'
 
 export const metadata = withSocial({
@@ -38,6 +38,7 @@ export default function FreeAuditPage() {
     <div style={{ background: 'var(--bg)', minHeight: '100vh' }}>
       <JsonLd data={[
         pageServiceSchema({ name: 'Free half-day AI audit', description: metadata.description, serviceType: 'AI Audit', path: '/free-ai-audit/' }),
+        webPageSchema({ path: '/free-ai-audit/', name: 'Free half-day AI audit', description: metadata.description, dateModified: '2026-12-21' }),
         faqSchema(FAQS),
       ]} />
 

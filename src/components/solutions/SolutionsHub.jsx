@@ -36,7 +36,7 @@ function Hero() {
         <div className="sp-chips">{HERO.chips.map(([t, h]) => <a key={t} href={h} className="sp-chip">{t}</a>)}</div>
         <div className="sp-btns">
           <a href="#audit" className="sp-btn">Find my first system — free audit</a>
-          <a href="#compare" className="sp-btn sp-btn-line">Compare all five</a>
+          <a href="#compare" className="sp-btn sp-btn-line">Compare all solutions</a>
         </div>
         <p className="sp-reviewed">
           <Link href="/claude-partner/">Anthropic Registered Partner</Link>

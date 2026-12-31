@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import { inline } from './inline'
+import { isOutsideLink } from '@/lib/outsideLinks'
 import OrderCheck from './OrderCheck'
 import PlanCheck from './PlanCheck'
+import CostCheck from './CostCheck'
 
 // Renders the article blocks from a post data file (see posts/aiDefectDetection.js).
 function Cell({ c }) {
@@ -20,7 +22,7 @@ function Block({ b }) {
     case 'note': return <p className="bt-note">{inline(b.text)}</p>
     case 'answer': return <div className="bt-answer">{inline(b.text)}</div>
     case 'stat': return (
-      <div className="bt-stat"><b>{b.value}</b><div><p>{b.text}</p><small>{b.source}{b.sourceLink && <> <a href={b.sourceLink.href} target="_blank" rel="noopener noreferrer">{b.sourceLink.label}</a></>}</small></div></div>
+      <div className="bt-stat"><b>{b.value}</b><div><p>{b.text}</p><small>{b.source}{b.sourceLink && !isOutsideLink(b.sourceLink.href) && <> <a href={b.sourceLink.href} target="_blank" rel="noopener noreferrer">{b.sourceLink.label}</a></>}</small></div></div>
     )
     case 'cards': return (
       <div className={'bt-cards' + (b.cols === 3 ? ' c3' : '')}>
@@ -42,12 +44,19 @@ function Block({ b }) {
       </div>
     )
     case 'callout': return (
-      <aside className="bt-callout"><b>{b.label}</b><p>{inline(b.text)}</p>{b.source && <small>{b.source}{b.sourceLink && <> <a href={b.sourceLink.href} target="_blank" rel="noopener noreferrer">{b.sourceLink.label}</a></>}</small>}</aside>
+      <aside className="bt-callout"><b>{b.label}</b><p>{inline(b.text)}</p>{b.source && <small>{b.source}{b.sourceLink && !isOutsideLink(b.sourceLink.href) && <> <a href={b.sourceLink.href} target="_blank" rel="noopener noreferrer">{b.sourceLink.label}</a></>}</small>}</aside>
     )
     case 'ul': return <ul>{b.items.map(i => <li key={i}>{inline(i)}</li>)}</ul>
     case 'ol': return <ol>{b.items.map(i => <li key={i}>{inline(i)}</li>)}</ol>
     case 'orderCheck': return <OrderCheck />
     case 'planCheck': return <PlanCheck />
+    case 'costCheck': return <CostCheck />
+    // a shift's timeline: time, what happened, what the system did (the first item is highlighted)
+    case 'timeline': return (
+      <ol className="bt-timeline">{b.items.map((i, k) => (
+        <li key={i.time} className={k === 0 ? 'hot' : undefined}><time>{i.time}</time><div><b>{i.h}</b><p>{inline(i.p)}</p></div></li>
+      ))}</ol>
+    )
     case 'bars': return (
       <div className="bt-bars">{b.items.map(i => (
         <div key={i.label}><p><span>{i.label}</span><b>{i.value}</b></p><u><i className={i.tone} style={{ width: `${i.pct}%` }} /></u></div>
@@ -80,6 +89,8 @@ function Block({ b }) {
         <div className="bt-btns">
           <Link href={b.primary.href} className="bt-btn bt-btn-primary">{b.primary.label}</Link>
           {!b.secondary
+            ? null
+            : b.secondary.external && isOutsideLink(b.secondary.href)
             ? null
             : b.secondary.external
             ? <a href={b.secondary.href} className="bt-btn bt-btn-light" target="_blank" rel="noopener noreferrer">{b.secondary.label}</a>

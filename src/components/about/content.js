@@ -116,13 +116,13 @@ export const TEAM = {
   p: 'Strategy, technology and people: the three skills AI in a factory needs, in one founding team.',
   members: [
     {
-      key: 'palani', name: 'Palaniappan SN', role: 'Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-stratai.webp', w: 401, h: 321, alt: 'Palaniappan SN, Strategy & Growth, StratAI',
+      key: 'palani', name: 'Palaniappan SN', role: 'Co-Founder · Strategy & Growth · MBA, IIM Bangalore', photo: '/team/palani-stratai.webp', w: 401, h: 321, alt: 'Palaniappan SN, Co-Founder, StratAI',
       bio: 'Scales SMEs with strategic interventions; finds high-ROI opportunities and removes friction from growth.',
       tags: ['AI strategy', 'Growth', 'Use-case prioritisation'],
       linkedin: 'https://www.linkedin.com/in/palaniappan-sn-b10820108/',
     },
     {
-      key: 'harish', name: 'Harish Kumaar Anandaraj', role: 'AI Tech Strategist · MS, University of South Wales', photo: '/team/harish-stratai.webp', w: 405, h: 397, alt: 'Harish Kumaar Anandaraj, AI Tech Strategist, StratAI',
+      key: 'harish', name: 'Harish Kumaar Anandaraj', role: 'Co-Founder · AI Tech Strategist · MS, University of South Wales', photo: '/team/harish-stratai.webp', w: 405, h: 397, alt: 'Harish Kumaar Anandaraj, Co-Founder, StratAI',
       bio: 'Architects AI-powered automation and tech stacks; builds autonomous agent systems for e-commerce and manufacturing.',
       tags: ['AI agents', 'Claude', 'Zoho & automation'],
       linkedin: 'https://www.linkedin.com/in/harish-kumaar-anandaraj-341b5721/',

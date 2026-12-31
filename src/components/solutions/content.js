@@ -21,6 +21,7 @@ export const HERO = {
     ['Orders shipping late', '#das'],
     ['Leads not converting', '#ras'],
     ['Purchase cost too high', '#pas'],
+    ['Quotes taking too long', '#drawing-ai'],
   ],
   reviewer: 'Harish Kumaar Anandaraj',
   reviewerRole: 'AI Tech Strategist',
@@ -51,6 +52,7 @@ export const COMPARE = {
     ['Delivery AI', 'delivery-ai', 'Late shipments, unclear status', 'ERP orders, WIP, buyer emails', 'Order-delay early warning', 'Penalties, air freight'],
     ['Revenue AI', 'revenue-ai', 'Slow follow-up, low conversion', 'CRM, enquiries, WhatsApp', 'AI lead scoring & follow-up', 'Revenue, conversion'],
     ['Procurement AI', 'procurement-ai', 'High purchase cost, stock-outs', 'POs, quotes, BOM/MRP', 'Supplier quote comparison', 'Material cost, inventory'],
+    ['Engineering Drawing AI', 'engineering-drawing-ai', 'Slow quotes, drawings read by hand', '2D drawings (PDF, scan, DXF)', '2D-to-3D model and BOM draft for one RFQ', 'Quote turnaround, engineer hours'],
   ],
 }
 
@@ -67,7 +69,7 @@ const post = slug => `/blog/${slug}/`
 export const SYSTEMS = {
   eyebrow: 'The five systems',
   h2: 'The five AI Advantage Systems, explained',
-  p: 'What each one does, what data it runs on, and where to read more.',
+  p: 'What each one does, what data it runs on, and where to read more. Engineering Drawing AI, below the five, is our system for drawings and quotes.',
   items: [
     {
       id: 'qas', slug: 'quality-ai', abbr: 'QAS', system: 'Quality Advantage System', name: 'Quality AI', sample: 'quality',
@@ -76,7 +78,7 @@ export const SYSTEMS = {
       bullets: ['Flags defects on camera images in real time', 'Links each defect to machine, shift and batch', 'Alerts supervisors before a whole lot is rejected'],
       runsOn: 'Inspection images, QC logs, process parameters',
       fit: [IND.spinning, IND.jewellery],
-      read: [['AI defect detection for quality control in India', post('ai-defect-detection-quality-control-manufacturing-india')], ['AI and the nine wastes of lean manufacturing', post('ai-lean-manufacturing-nine-wastes')]],
+      read: [['AI defect detection for quality control in India', post('ai-defect-detection-quality-control-manufacturing-india')], ['AI and the nine wastes of lean manufacturing', post('ai-lean-manufacturing-nine-wastes')], ['AI problem detection on the shop floor', post('ai-problem-detection-shop-floor')]],
     },
     {
       id: 'tas', slug: 'throughput-ai', abbr: 'TAS', system: 'Throughput Advantage System', name: 'Throughput AI', sample: 'oee',
@@ -85,7 +87,7 @@ export const SYSTEMS = {
       bullets: ['Predictive maintenance on bottleneck machines', 'OEE tracking by machine, line and shift', 'AI-assisted production planning'],
       runsOn: 'Machine and PLC data, maintenance logs, production plans',
       fit: [IND.garment, IND.spinning],
-      read: [['AI predictive maintenance explained', post('ai-predictive-maintenance-in-manufacturing-explained')], ['Production planning reimagined with AI', post('ai-in-manufacturing-production-planning-reimagined-with-ai')], ['Can AI flag a late work order in time?', post('can-ai-flag-late-work-order-before-promise-date')]],
+      read: [['AI predictive maintenance explained', post('ai-predictive-maintenance-in-manufacturing-explained')], ['Production planning reimagined with AI', post('ai-in-manufacturing-production-planning-reimagined-with-ai')], ['Can AI flag a late work order in time?', post('can-ai-flag-late-work-order-before-promise-date')], ['AI problem detection on the shop floor', post('ai-problem-detection-shop-floor')]],
     },
     {
       id: 'das', slug: 'delivery-ai', abbr: 'DAS', system: 'Delivery Advantage System', name: 'Delivery AI', sample: 'tracker',
@@ -94,7 +96,7 @@ export const SYSTEMS = {
       bullets: ['Early warning on orders at risk of delay', 'One view of WIP across units and vendors', 'Auto-drafted buyer updates'],
       runsOn: 'ERP orders, WIP status, dispatch data, buyer emails',
       fit: [IND.garment, IND.d2c],
-      read: [['Ending the production black box', post('production-black-box-manufacturing-visibility')], ['AI shop-floor integration', post('ai-shop-floor-integration-manufacturing')], ['Can AI flag a late work order in time?', post('can-ai-flag-late-work-order-before-promise-date')]],
+      read: [['Ending the production black box', post('production-black-box-manufacturing-visibility')], ['AI shop-floor integration', post('ai-shop-floor-integration-manufacturing')], ['Can AI flag a late work order in time?', post('can-ai-flag-late-work-order-before-promise-date')], ['AI problem detection on the shop floor', post('ai-problem-detection-shop-floor')]],
     },
     {
       id: 'ras', slug: 'revenue-ai', abbr: 'RAS', system: 'Revenue Advantage System', name: 'Revenue AI', sample: 'leads',
@@ -113,6 +115,15 @@ export const SYSTEMS = {
       runsOn: 'Purchase orders, quotes, BOM and MRP, supplier history',
       fit: [IND.jewellery, IND.d2c],
       read: [['ERP and AI integration in manufacturing', post('erp-ai-integration-manufacturing')], ['AI-enabled manufacturing ERP in India', post('ai-enabled-manufacturing-erp-india')]],
+    },
+    {
+      id: 'drawing-ai', slug: 'engineering-drawing-ai', abbr: 'EDA', system: 'Engineering Drawing AI', name: 'Engineering Drawing AI', sample: 'drawing',
+      h3: 'Engineering Drawing AI: a drawing at 4 pm, a quote by morning',
+      lead: 'Engineering Drawing AI reads your 2D drawings and drafts the 3D model, dimension sheet and BOM, so your engineer checks a draft instead of starting from scratch and the quote goes out the same day.',
+      bullets: ['2D to 3D CAD conversion, drafted for your engineer to check', 'BOMs and dimensions extracted into a sheet ready for ERP', 'Quote drafts for OEM requests in hours, not days'],
+      runsOn: '2D drawings (PDF, scans, DXF, DWG), your CAD, ERP and quoting process',
+      fit: [['Textile machinery & spares', '/industries/textile-spinning/'], IND.meddev],
+      read: [['The machine knowledge layer in AI manufacturing', post('machine-knowledge-layer-ai-manufacturing')], ['How OEMs drive AI in tier suppliers', post('ai-in-manufacturing-oems-drive-ai-adoption-tier-suppliers')]],
     },
   ],
 }
